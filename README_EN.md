@@ -1,64 +1,48 @@
 # TVbox-Configs
 
-[![update](https://img.shields.io/github/actions/workflow/status/looomix/TVbox-Configs/update.yml?label=update&style=flat-square)](https://github.com/looomix/TVbox-Configs/actions/workflows/update.yml)
-[![sites](https://img.shields.io/badge/sites-77-blue?style=flat-square)](https://github.com/looomix/TVbox-Configs/blob/main/api/tvbox.json)
-[![sources](https://img.shields.io/badge/sources-104-blue?style=flat-square)](https://github.com/looomix/TVbox-Configs/blob/main/sources/sources.json)
-[![links](https://img.shields.io/badge/links-30-blue?style=flat-square)](https://github.com/looomix/TVbox-Configs/blob/main/api/mirror.json)
-[![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+Aggregates public video endpoints, verifies each one against a real CMS response, deduplicates and classifies them, then publishes subscriptions that TVBox, YSC and MoonTV clients can import directly. Refreshed daily by GitHub Actions.
 
-Aggregates public video endpoints, probes and deduplicates them, and generates subscriptions that TVBox, YSC and MoonTV clients can import. Badges are a snapshot of the latest generation.
-
-[中文](README.md) · English · [Admin page](https://looomix.github.io/TVbox-Configs/) · [Live status](api/status.json)
+[中文](README.md) · [Admin page](https://looomix.github.io/TVbox-Configs/) · [Live status](api/status.json)
 
 ## Quick start
 
-Paste this URL into "Settings → Config URL" in TVBox / YSC:
+TVBox / YSC: Settings → Config URL, paste:
 
 ```
 https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
 ```
 
-Change routes in order if it fails:
+If it fails, switch routes in order: `gh-proxy.org` → `ghfast.top` → Raw direct → GitHub Pages. The admin page lists and copies every route.
 
-| Route | URL |
-| :-- | :-- |
-| gh-proxy | `https://gh-proxy.org/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json` |
-| ghfast | `https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json` |
-| Raw direct | `https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json` |
-| Pages | `https://looomix.github.io/TVbox-Configs/api/tvbox.json` |
-
-YSC: enable the repository in "Repository Management" after import; delete the old config and clear the cache before changing URLs; use Raw / Pages when a proxy is rejected.
+In YSC, enable the repository under "Repository Management" after import; delete the old config and clear the cache before changing the URL.
 
 ## Subscription files
 
-| File | Clients | How to import |
+| File | Clients | How to use |
 | :-- | :-- | :-- |
 | `api/tvbox.json` | TVBox / YSC | Single-repo config URL |
-| `api/tvbox.txt` | Multi-repo TVBox / YSC | Multi-repo TXT entry |
+| `api/tvbox.txt` | Multi-repo TVBox / YSC | Multi-repo TXT index |
 | `api/moontv.json` | MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus | Paste JSON |
-| `api/list.json` | OuonnkiTV / KVideo / LibreTV | JSON-array source list |
-| `api/sources.txt` | Clients accepting `name\|API` | Plain text |
+| `api/list.json` | OuonnkiTV / KVideo / LibreTV | JSON array of sources |
+| `api/sources.txt` | Clients accepting `name\|API` | Plain text list |
 | `api/healthy.json` | Scripts / dashboards | Verified sources only, with latency, group and searchable flag |
 
-`status.json`, `mirror.json`, `index.json` and `probe.json` are internal data — do not use them as a client config.
+`status.json`, `mirror.json` and `index.json` are internal data — do not use them as a client config. `probe.json` is produced on demand by the cloud check behind the page's "Test" button.
 
-## Features
+## Maintenance
 
-- Pulls endpoints from public lists and manual entries, verifying each against a real CMS response; Spider and remote-API sites that need a jar are skipped on import.
-- Probes, deduplicates and classifies (general / film / anime / variety / short drama / mature / kids / sports / news), keeping the last 8 checks and the failure streak.
-- One source list feeds six subscription formats.
-- Static admin page: add, bulk import, test, edit, delete, batch enable/disable, copy the filtered list, language switch.
-- Edits only write `sources/sources.json`; "Regenerate now" or the daily schedule publishes them via Actions. Read-only without a token.
+- Only endpoints that verify (a real vod list with playable links) reach the subscription.
+- The admin page can add, bulk import, test, edit, enable/disable and delete; edits are written to `sources/sources.json` and published on "Regenerate now" or the daily run. Read-only without a token.
+- Deletions are recorded in `removed`, so feeds never re-add them; `sources/feeds.json` is a one-shot queue that clears after a successful fetch.
 
-## Self-host
+## Deploy
 
 1. Fork the repo and enable the workflows under Actions.
 2. Settings → Pages: `Deploy from a branch`, branch `main`, folder `/ (root)`.
-3. Make the repo Public; create a fine-grained token with `Contents` and `Actions` read/write on this repo, then enter it in the admin page.
-4. Add or import sources and wait for `Update Configs`. Subscription URLs follow your repository automatically.
+3. Make the repo Public and enter a fine-grained token with `Contents` and `Actions` read/write for this repo in the admin page.
 
-Admin page: `https://<username>.github.io/<repo>/`
+Subscription URLs follow your own account and repository automatically.
 
 ## Disclaimer
 
-This is a config text generation and management tool. It only outputs JSON / TXT for clients to read and does not store, cache, proxy or distribute any audio or video content. Endpoints are entered by the user or fetched from third-party public lists configured by the user; the project does not own them and gives no warranty on their content, copyright status, legality or availability. Use at your own risk and make sure your usage complies with local law.
+This project only generates config text. It does not store, cache, proxy or distribute any audio or video content. Endpoints are entered by the user or come from third-party lists the user configures; the project does not own them and makes no warranty on their content, copyright status, legality or availability. Use at your own risk and comply with local law.

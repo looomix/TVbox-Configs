@@ -219,9 +219,10 @@
   }
 
   function loadMirrors() {
+    // 生成器只输出 raw / 代理 / Pages 三类线路；镜像文件缺字段时回退到内置地址。
     function clean(groups) {
       var valid = (groups || []).filter(function (g) {
-        return g.primary && g.primary.indexOf('jsdelivr') < 0 && g.mirrors && g.mirrors.length;
+        return g.primary && g.mirrors && g.mirrors.length;
       });
       return valid.length ? valid : defaultGroups();
     }
@@ -261,7 +262,10 @@
   // 四种对外状态：可用、未验证、失效、停用。
   // 停用是用户自己的选择，不是故障，必须和失效分开统计，否则「失效 N」会
   // 一直包含一批永远不会被探测的源。
-  function verdictOf(st) {
+  // enabled 取自源清单：刚添加的停用源还没有 status 记录，只看 status 会把
+  // 它算成「未验证」，筛选「仅停用」也找不到它。
+  function verdictOf(st, enabled) {
+    if (enabled === false) return 'off';
     if (st && st.enabled === false) return 'off';
     if (!st || !st.state) return 'pending';
     if (st.state === 'ok') return 'ok';
@@ -270,8 +274,8 @@
     return 'dead';
   }
 
-  function stateMeta(st) {
-    var v = verdictOf(st);
+  function stateMeta(st, enabled) {
+    var v = verdictOf(st, enabled);
     if (v === 'ok') return { cls: 'ok', label: t('可用') };
     if (v === 'limited' || v === 'pending') return { cls: 'warn', label: t('未验证') };
     if (v === 'off') return { cls: 'mute', label: t('停用') };
@@ -305,7 +309,7 @@
     var srcs = state.sourcesLoaded ? state.sources : (st ? (st.sources || []) : []);
     var alive = 0, unverified = 0, dead = 0, off = 0;
     srcs.forEach(function (s) {
-      var v = verdictOf(statusOf(s.id));
+      var v = verdictOf(statusOf(s.id), s.enabled);
       if (v === 'ok') alive++;
       else if (v === 'limited' || v === 'pending') unverified++;
       else if (v === 'off') off++;
@@ -343,7 +347,9 @@
     var st = state.status;
     var c = state.counts;
     setBadge('bdgSites', c ? String(c.alive) : '—', 'blue');
-    setBadge('bdgSources', c ? String((state.sources && state.sources.length) || (st && st.total) || 0) : '—', 'blue');
+    // 源清单是空的（用户删光了）就是 0，不能退回 status 里的旧总数。
+    var sourceCount = state.sourcesLoaded ? state.sources.length : ((st && st.total) || 0);
+    setBadge('bdgSources', c ? String(sourceCount) : '—', 'blue');
     var linkCount = state.groups.reduce(function (n, g) { return n + ((g.mirrors || []).length || 0); }, 0);
     setBadge('bdgLinks', linkCount ? String(linkCount) : '—', 'blue');
 
@@ -424,7 +430,7 @@
       var others = (g.mirrors || []).filter(function (m) { return m.url !== g.primary; });
       var rows = others.map(function (m) {
         return '<div class="mirror">' +
-          '<span class="tag ' + (m.kind === 'primary' ? 'primary' : '') + '">' + esc(t(m.name)) + '</span>' +
+          '<span class="tag">' + esc(t(m.name)) + '</span>' +
           '<span class="url" title="' + esc(m.url) + '">' + esc(m.url) + '</span>' +
           '<button class="btn tiny copy-url" data-url="' + esc(m.url) + '">' + esc(t('复制')) + '</button>' +
           '</div>';
@@ -464,7 +470,7 @@
       if (q && (s.name + ' ' + s.api).toLowerCase().indexOf(q) < 0) return false;
       if (state.filters.group !== 'all' && groupOf(s) !== state.filters.group) return false;
       if (fs === 'all') return true;
-      var v = verdictOf(st);
+      var v = verdictOf(st, s.enabled);
       if (fs === 'alive') return v === 'ok';
       if (fs === 'unverified') return v === 'limited' || v === 'pending';
       if (fs === 'down') return v === 'dead';
@@ -477,8 +483,8 @@
       // 组内再按延迟从低到高，最后按名称，保证顺序稳定。
       var sa = statusOf(a.id);
       var sb = statusOf(b.id);
-      var ra = statusRank(sa);
-      var rb = statusRank(sb);
+      var ra = statusRank(sa, a.enabled);
+      var rb = statusRank(sb, b.enabled);
       if (ra !== rb) return ra - rb;
       var la = latencyOf(sa);
       var lb = latencyOf(sb);
@@ -493,9 +499,9 @@
     return Infinity;
   }
 
-  function statusRank(st) {
+  function statusRank(st, enabled) {
     // 0 = 可用，1 = 未验证（含尚未检测），2 = 失效，3 = 停用：停用沉到最底。
-    var v = verdictOf(st);
+    var v = verdictOf(st, enabled);
     if (v === 'ok') return 0;
     if (v === 'limited' || v === 'pending') return 1;
     if (v === 'off') return 3;
@@ -515,7 +521,7 @@
     }
     $('#rows').innerHTML = list.map(function (s) {
       var st2 = statusOf(s.id);
-      var meta = stateMeta(st2);
+      var meta = stateMeta(st2, s.enabled);
       // 只有可用/未验证才是有意义的响应速度；失效不再显示探测耗时。
       var lat = (st2 && st2.enabled && (st2.state === 'ok' || st2.state === 'limited') && st2.latency_ms > 0)
         ? st2.latency_ms + ' ms' : '—';
@@ -528,7 +534,7 @@
         : res ? (res.ok ? 'ok' : (res.state === 'limited' ? 'warn' : 'bad')) : meta.cls;
       // 悬停显示原因：能区分“真失效”和“探测端到不了”。
       var hint = res && !res.ok ? (res.reason ? reasonText(res.reason) : (res.note || '')) : reasonText(st2 && st2.reason);
-      var verdict = verdictOf(st2);
+      var verdict = verdictOf(st2, s.enabled);
       if (!hint && verdict === 'off') hint = t('已停用：不参与探测，也不会写进订阅');
       if (!hint && verdict === 'pending') hint = t('尚未检测：点「立即重新生成」后才会验证并发布');
       // 连续失败是「即将掉出订阅」的早期信号，比单次状态更有用。
@@ -542,7 +548,7 @@
         ' aria-label="' + esc(t('选择')) + ' ' + esc(s.name) + '"></div>' +
         '<div class="name-cell"><div class="n"><span class="txt" title="' + esc(s.name) + '">' + esc(s.name) + '</span>' +
         (auto ? '<span class="badge on">' + esc(t('自动')) + '</span>' : '') +
-        (st2 && st2.searchable && verdictOf(st2) === 'ok' ? '<span class="badge on" title="' + esc(t('该源支持关键词搜索')) + '">' + esc(t('可搜')) + '</span>' : '') +
+        (st2 && st2.searchable && verdictOf(st2, s.enabled) === 'ok' ? '<span class="badge on" title="' + esc(t('该源支持关键词搜索')) + '">' + esc(t('可搜')) + '</span>' : '') +
         '</div></div>' +
         '<div class="api-cell" data-act="copy" data-url="' + esc(s.api) + '" title="' + esc(t('点击复制：')) + esc(s.api) + '">' + esc(s.api) + '</div>' +
         '<div><span class="badge">' + esc(t(groupOf(s))) + '</span></div>' +
