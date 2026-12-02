@@ -1,6 +1,6 @@
 # TVbox-Configs
 
-聚合公开视频接口，逐条按真实 CMS 响应探活、去重、分类，输出 TVBox / 影视仓 / MoonTV 等客户端可直接导入的订阅文件。GitHub Actions 每天检查一次，源有改动或距上次更新满 7 天时重新生成。
+聚合公开视频接口，逐条按真实 CMS 响应探活、去重、分类，输出 TVBox / 影视仓 / MoonTV 等客户端可直接导入的订阅文件。GitHub Actions 每周一 00:00（北京时间）重新生成一次；源有改动可在管理页立即触发。
 
 [English](README_EN.md) · [管理页](https://looomix.github.io/TVbox-Configs/) · [实时状态](api/status.json)
 
@@ -32,7 +32,7 @@ https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main
 ## 维护
 
 - 只有探测通过（返回真实片单且带可播链接）的源才会写进订阅。
-- 管理页支持新增、批量导入、测试、编辑、启停、删除；改动先写入 `sources/sources.json`，点「立即重新生成」或等每日任务后发布。未设令牌时为只读。
+- 管理页支持新增、批量导入、测试、编辑、启停、删除；改动先写入 `sources/sources.json`，点「立即重新生成」或等每周任务后发布。未设令牌时为只读。
 - 删除会记入 `removed`，源库不会把已删接口重新抓回；`sources/feeds.json` 是一次性队列，抓取成功即清空。
 
 ## 部署

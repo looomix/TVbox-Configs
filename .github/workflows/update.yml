@@ -2,8 +2,8 @@ name: Update Configs
 
 on:
   schedule:
-    # 每天 16:00 UTC（北京时间 00:00）检查一次；距上次成功更新不足 7 天时自动跳过
-    - cron: '0 16 * * *'
+    # 每周一 00:00（北京时间）= 每周日 16:00 UTC，每周重新生成一次
+    - cron: '0 16 * * 0'
   workflow_dispatch:
     inputs:
       force:
@@ -43,11 +43,17 @@ jobs:
       - name: Generate configs
         env:
           INPUT_FORCE: ${{ github.event.inputs.force || 'false' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          # 定时任务每周只跑一次，直接重新生成。工作流里的 7 天间隔只用于手动
+          # 触发：cron 抖动几秒就可能被 -interval 判成「不到 7 天」，白跑一轮。
+          FORCE="$INPUT_FORCE"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            FORCE=true
+          fi
           # 网页的增删改只写 sources/sources.json，导入源库只写 sources/feeds.json，
           # 两者都不触发工作流。这里补一条规则：只要源清单或订阅队列比已发布的
-          # status.json 更新，就忽略 7 天间隔、强制生成一次。
-          FORCE="$INPUT_FORCE"
+          # status.json 更新，手动触发时也强制生成一次。
           if [ "$FORCE" != "true" ]; then
             src_ts=$(git log -1 --format=%ct -- sources/sources.json 2>/dev/null || echo 0)
             feed_ts=$(git log -1 --format=%ct -- sources/feeds.json 2>/dev/null || echo 0)

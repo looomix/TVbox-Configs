@@ -1,6 +1,6 @@
 # TVbox-Configs
 
-Aggregates public video endpoints, verifies each one against a real CMS response, deduplicates and classifies them, then publishes subscriptions that TVBox, YSC and MoonTV clients can import directly. GitHub Actions checks daily and regenerates when sources change or 7 days have passed.
+Aggregates public video endpoints, verifies each one against a real CMS response, deduplicates and classifies them, then publishes subscriptions that TVBox, YSC and MoonTV clients can import directly. GitHub Actions regenerates every Monday 00:00 (UTC+8); edits can be published immediately from the admin page.
 
 [中文](README.md) · [Admin page](https://looomix.github.io/TVbox-Configs/) · [Live status](api/status.json)
 
@@ -32,7 +32,7 @@ In YSC, enable the repository under "Repository Management" after import; delete
 ## Maintenance
 
 - Only endpoints that verify (a real vod list with playable links) reach the subscription.
-- The admin page can add, bulk import, test, edit, enable/disable and delete; edits are written to `sources/sources.json` and published on "Regenerate now" or the daily run. Read-only without a token.
+- The admin page can add, bulk import, test, edit, enable/disable and delete; edits are written to `sources/sources.json` and published on "Regenerate now" or the weekly run. Read-only without a token.
 - Deletions are recorded in `removed`, so feeds never re-add them; `sources/feeds.json` is a one-shot queue that clears after a successful fetch.
 
 ## Deploy
