@@ -1,6 +1,6 @@
 # TVbox-Configs
 
-聚合公开视频接口，逐条按真实 CMS 响应探活、去重、分类，输出 TVBox / 影视仓 / MoonTV 等客户端可直接导入的订阅文件。每天由 GitHub Actions 自动刷新。
+聚合公开视频接口，逐条按真实 CMS 响应探活、去重、分类，输出 TVBox / 影视仓 / MoonTV 等客户端可直接导入的订阅文件。GitHub Actions 每天检查一次，源有改动或距上次更新满 7 天时重新生成。
 
 [English](README_EN.md) · [管理页](https://looomix.github.io/TVbox-Configs/) · [实时状态](api/status.json)
 

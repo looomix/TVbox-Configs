@@ -1,6 +1,6 @@
 # TVbox-Configs
 
-Aggregates public video endpoints, verifies each one against a real CMS response, deduplicates and classifies them, then publishes subscriptions that TVBox, YSC and MoonTV clients can import directly. Refreshed daily by GitHub Actions.
+Aggregates public video endpoints, verifies each one against a real CMS response, deduplicates and classifies them, then publishes subscriptions that TVBox, YSC and MoonTV clients can import directly. GitHub Actions checks daily and regenerates when sources change or 7 days have passed.
 
 [中文](README.md) · [Admin page](https://looomix.github.io/TVbox-Configs/) · [Live status](api/status.json)
 
