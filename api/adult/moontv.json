@@ -86,11 +86,6 @@
       "api": "http://fhapi9.com/api.php/provide/vod",
       "detail": "http://fhapi9.com"
     },
-    "gdlspcom0a36": {
-      "name": "香系源",
-      "api": "https://www.gdlsp.com/api/json.php",
-      "detail": "https://www.gdlsp.com"
-    },
     "heiliaozyapicom47f3": {
       "name": "黑料",
       "api": "https://heiliaozyapi.com/api.php/provide/vod",
@@ -121,25 +116,15 @@
       "api": "https://jyzyapi.com/provide/vod",
       "detail": "https://jyzyapi.com"
     },
-    "kxgavcomba11": {
-      "name": "白嫖",
-      "api": "https://www.kxgav.com/api/json.php",
-      "detail": "https://www.kxgav.com"
-    },
     "lbapi9com3ad0": {
       "name": "乐播",
       "api": "https://lbapi9.com/api.php/provide/vod",
       "detail": "https://lbapi9.com"
     },
-    "msniicom6305": {
-      "name": "美少女",
-      "api": "https://www.msnii.com/api/json.php",
-      "detail": "https://www.msnii.com"
-    },
-    "pgxdycom1404": {
-      "name": "X色A-V",
-      "api": "https://www.pgxdy.com/api/json.php",
-      "detail": "https://www.pgxdy.com"
+    "naixxzycom6e0f": {
+      "name": "奶香香",
+      "api": "https://naixxzy.com/api.php/provide/vod",
+      "detail": "https://naixxzy.com"
     },
     "shayuapicomceaf": {
       "name": "鲨鱼",
@@ -165,11 +150,12 @@
       "name": "杏吧 - NSFW",
       "api": "https://xingba222.com/api.php/provide/vod",
       "detail": "https://xingba222.com"
-    },
-    "xrbspcom047a": {
-      "name": "清水源",
-      "api": "https://www.xrbsp.com/api/json.php",
-      "detail": "https://www.xrbsp.com"
+    }
+  },
+  "lives": {
+    "iptv4": {
+      "name": "IPTV4 直播源",
+      "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   }
 }

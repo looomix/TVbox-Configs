@@ -1,0 +1,26 @@
+{
+  "name": "TVbox-Configs 精简订阅入口",
+  "updated_at": "2026-12-16T05:47:44Z",
+  "urls": [
+    {
+      "name": "jsDelivr CDN",
+      "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json"
+    },
+    {
+      "name": "Raw 直连",
+      "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json"
+    },
+    {
+      "name": "gh-proxy 加速",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json"
+    },
+    {
+      "name": "ghfast 加速",
+      "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json"
+    },
+    {
+      "name": "ghproxy 加速",
+      "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json"
+    }
+  ]
+}

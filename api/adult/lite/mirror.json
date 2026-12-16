@@ -1,0 +1,381 @@
+{
+  "updated_at": "2026-12-16T05:47:44Z",
+  "files": [
+    {
+      "file": "api/adult/lite/tvbox.json",
+      "label": "TVBox / 影视仓 单仓配置（type 1）",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/tvbox.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/tvbox.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/moontv.json",
+      "label": "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus 视频源",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/moontv.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/moontv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/libretv.json",
+      "label": "LibreTV / EchoTV 源清单（含直播源）",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/libretv.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/libretv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/echotv.json",
+      "label": "EchoTV 源清单（兼容 LibreTV-SourceList）",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/echotv.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/echotv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/list.json",
+      "label": "OuonnkiTV / KVideo / LibreTV 通用源清单",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/list.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/list.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/ouonnkitv.json",
+      "label": "OuonnkiTV 导入配置",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/ouonnkitv.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/ouonnkitv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/kvideo.json",
+      "label": "KVideo 源配置",
+      "kind": "config",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/kvideo.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/kvideo.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/base58/moontv.txt",
+      "label": "MoonTV 配置 Base58 订阅",
+      "kind": "data",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/base58/moontv.txt",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/base58/moontv.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/sources.txt",
+      "label": "纯文本源清单（可粘贴导入）",
+      "kind": "text",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/sources.txt",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/sources.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/tvbox.txt",
+      "label": "TVBox / 影视仓 多仓 TXT 入口",
+      "kind": "text",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/tvbox.txt",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/tvbox.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "api/adult/lite/healthy.json",
+      "label": "可用源健康清单（脚本 / 看板用，勿填进客户端）",
+      "kind": "data",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/healthy.json",
+      "mirrors": [
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/healthy.json",
+          "kind": "primary"
+        },
+        {
+          "name": "Raw 直连",
+          "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
+          "kind": "backup"
+        },
+        {
+          "name": "gh-proxy 加速",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
+          "kind": "backup"
+        },
+        {
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
+          "kind": "backup"
+        }
+      ]
+    },
+    {
+      "file": "live",
+      "label": "直播源（外部直连）",
+      "kind": "live",
+      "primary": "https://live.hacks.tools/tv/iptv4.txt",
+      "mirrors": [
+        {
+          "name": "IPTV4 直播源",
+          "url": "https://live.hacks.tools/tv/iptv4.txt",
+          "kind": "external"
+        }
+      ]
+    }
+  ]
+}

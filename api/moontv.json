@@ -346,5 +346,11 @@
       "api": "http://zuidazy.me/api.php/provide/vod",
       "detail": "http://zuidazy.me"
     }
+  },
+  "lives": {
+    "iptv4": {
+      "name": "IPTV4 直播源",
+      "url": "https://live.hacks.tools/tv/iptv4.txt"
+    }
   }
 }

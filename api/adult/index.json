@@ -1,22 +1,26 @@
 {
   "name": "TVbox-Configs 成人分组订阅入口",
-  "updated_at": "2026-12-16T03:58:15Z",
+  "updated_at": "2026-12-16T05:47:44Z",
   "urls": [
     {
-      "name": "ghproxy 加速",
-      "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
+      "name": "jsDelivr CDN",
+      "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/tvbox.json"
+    },
+    {
+      "name": "Raw 直连",
+      "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
     },
     {
       "name": "gh-proxy 加速",
-      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
     },
     {
       "name": "ghfast 加速",
       "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
     },
     {
-      "name": "Raw 直连",
-      "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
+      "name": "ghproxy 加速",
+      "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "caijimoduapicc-c774",
+      "name": "魔都动漫",
+      "type": 1,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "动漫"
+    }
+  ],
+  "lives": [
+    {
+      "group": "iptv4",
+      "name": "IPTV4 直播源",
+      "type": 0,
+      "url": "https://live.hacks.tools/tv/iptv4.txt",
+      "ua": "",
+      "epg": "",
+      "logo": ""
+    }
+  ],
+  "parses": [],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili"
+  ],
+  "version": "1.0"
+}

@@ -2,83 +2,6 @@
   "spider": "",
   "sites": [
     {
-      "key": "ckzyme-22a4",
-      "name": "CK-",
-      "type": 1,
-      "api": "https://ckzy.me/api.php/provide/vod",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "jkunzyapicom-0029",
-      "name": "JKUN",
-      "type": 1,
-      "api": "https://jkunzyapi.com/api.php/provide/vod",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "gdlspcom-0a36",
-      "name": "香系源",
-      "type": 1,
-      "api": "https://www.gdlsp.com/api/json.php",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "xrbspcom-047a",
-      "name": "清水源",
-      "type": 1,
-      "api": "https://www.xrbsp.com/api/json.php",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "aosikazycom-c8ae",
-      "name": "奥斯卡",
-      "type": 1,
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "pgxdycom-1404",
-      "name": "X色A-V",
-      "type": 1,
-      "api": "https://www.pgxdy.com/api/json.php",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "jyzyapicom-f2b1",
-      "name": "金鹰",
-      "type": 1,
-      "api": "https://jyzyapi.com/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
       "key": "hsckzyxyz-e46f",
       "name": "黄色仓库 - NSFW",
       "type": 1,
@@ -90,32 +13,10 @@
       "group": "成人"
     },
     {
-      "key": "apiyutucom-4aa7",
-      "name": "玉兔",
+      "key": "slapibfcom-0dc8",
+      "name": "森林",
       "type": 1,
-      "api": "https://apiyutu.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "91mdme-9ef4",
-      "name": "麻豆",
-      "type": 1,
-      "api": "https://91md.me/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "apilsbzy1com-d376",
-      "name": "老色X",
-      "type": 1,
-      "api": "https://apilsbzy1.com/api.php/provide/vod",
+      "api": "https://slapibf.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -145,28 +46,6 @@
       "group": "成人"
     },
     {
-      "key": "heiliaozyapicom-47f3",
-      "name": "黑料",
-      "type": 1,
-      "api": "https://heiliaozyapi.com/api.php/provide/vod",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "dadiapicom-1ad5",
-      "name": "大地资源网络",
-      "type": 1,
-      "api": "https://dadiapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
       "key": "apisouavzyvip-25f9",
       "name": "souav",
       "type": 1,
@@ -178,10 +57,10 @@
       "group": "成人"
     },
     {
-      "key": "slapibfcom-0dc8",
-      "name": "森林",
+      "key": "jyzyapicom-f2b1",
+      "name": "金鹰",
       "type": 1,
-      "api": "https://slapibf.com/api.php/provide/vod",
+      "api": "https://jyzyapi.com/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -200,23 +79,12 @@
       "group": "成人"
     },
     {
-      "key": "kxgavcom-ba11",
-      "name": "白嫖",
+      "key": "xingba222com-b774",
+      "name": "杏吧 - NSFW",
       "type": 1,
-      "api": "https://www.kxgav.com/api/json.php",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "msniicom-6305",
-      "name": "美少女",
-      "type": 1,
-      "api": "https://www.msnii.com/api/json.php",
-      "searchable": 0,
-      "quickSearch": 0,
+      "api": "https://xingba222.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
       "filterable": 1,
       "ext": "",
       "group": "成人"
@@ -233,32 +101,10 @@
       "group": "成人"
     },
     {
-      "key": "xingba111com-b73b",
-      "name": "杏吧",
-      "type": 1,
-      "api": "https://xingba111.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
       "key": "apixiaojizylive-5d90",
       "name": "小鸡",
       "type": 1,
       "api": "https://api.xiaojizy.live/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "xingba222com-b774",
-      "name": "杏吧 - NSFW",
-      "type": 1,
-      "api": "https://xingba222.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -288,65 +134,10 @@
       "group": "成人"
     },
     {
-      "key": "apiljcom-3802",
-      "name": "辣椒",
-      "type": 1,
-      "api": "https://apilj.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "shayuapicom-ceaf",
-      "name": "鲨鱼",
-      "type": 1,
-      "api": "https://shayuapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "lbapi9com-3ad0",
-      "name": "乐播",
-      "type": 1,
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
       "key": "dadiapicom-6f2f",
       "name": "大地 - NSFW",
       "type": 1,
       "api": "https://dadiapi.com/feifei",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "dadiapicom-4d3b",
-      "name": "大地 (dadiapi.com 2)",
-      "type": 1,
-      "api": "https://dadiapi.com/feifei2",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "成人"
-    },
-    {
-      "key": "jingpinxcom-d5f6",
-      "name": "精品X",
-      "type": 1,
-      "api": "https://www.jingpinx.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -374,9 +165,184 @@
       "filterable": 1,
       "ext": "",
       "group": "成人"
+    },
+    {
+      "key": "jkunzyapicom-0029",
+      "name": "JKUN",
+      "type": 1,
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "ckzyme-22a4",
+      "name": "CK-",
+      "type": 1,
+      "api": "https://ckzy.me/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "aosikazycom-c8ae",
+      "name": "奥斯卡",
+      "type": 1,
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "heiliaozyapicom-47f3",
+      "name": "黑料",
+      "type": 1,
+      "api": "https://heiliaozyapi.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "apiyutucom-4aa7",
+      "name": "玉兔",
+      "type": 1,
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "apilsbzy1com-d376",
+      "name": "老色X",
+      "type": 1,
+      "api": "https://apilsbzy1.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "dadiapicom-1ad5",
+      "name": "大地资源网络",
+      "type": 1,
+      "api": "https://dadiapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "lbapi9com-3ad0",
+      "name": "乐播",
+      "type": 1,
+      "api": "https://lbapi9.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "xingba111com-b73b",
+      "name": "杏吧",
+      "type": 1,
+      "api": "https://xingba111.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "dadiapicom-4d3b",
+      "name": "大地 (dadiapi.com 2)",
+      "type": 1,
+      "api": "https://dadiapi.com/feifei2",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "apiljcom-3802",
+      "name": "辣椒",
+      "type": 1,
+      "api": "https://apilj.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "shayuapicom-ceaf",
+      "name": "鲨鱼",
+      "type": 1,
+      "api": "https://shayuapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "91mdme-9ef4",
+      "name": "麻豆",
+      "type": 1,
+      "api": "https://91md.me/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "jingpinxcom-d5f6",
+      "name": "精品X",
+      "type": 1,
+      "api": "https://www.jingpinx.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
+    },
+    {
+      "key": "naixxzycom-6e0f",
+      "name": "奶香香",
+      "type": 1,
+      "api": "https://naixxzy.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "成人"
     }
   ],
-  "lives": [],
+  "lives": [
+    {
+      "group": "iptv4",
+      "name": "IPTV4 直播源",
+      "type": 0,
+      "url": "https://live.hacks.tools/tv/iptv4.txt",
+      "ua": "",
+      "epg": "",
+      "logo": ""
+    }
+  ],
   "parses": [],
   "flags": [
     "youku",

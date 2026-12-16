@@ -71,7 +71,10 @@
       "api": "http://zuidazy.me/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://zuidazy.me/api.php/provide/vod"
+      ]
     },
     {
       "id": "jszyapicom-1d31",
@@ -87,7 +90,10 @@
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://www.iqiyizyapi.com/api.php/provide/vod"
+      ]
     },
     {
       "id": "apiniuniuzyme-512b",
@@ -119,7 +125,10 @@
       "api": "http://hongniuzy2.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://www.hongniuzy2.com/api.php/provide/vod"
+      ]
     },
     {
       "id": "mtzy5com-9196",
@@ -167,7 +176,12 @@
       "api": "https://jyzyapi.com/provide/vod",
       "group": "成人",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
+        "https://jyzyapi.com/api.php/provide/vod",
+        "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
+      ]
     },
     {
       "id": "155apicom-b897",
@@ -231,7 +245,10 @@
       "api": "https://ikunzyapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8"
+      ]
     },
     {
       "id": "apidanaizicom-5808",
@@ -255,7 +272,10 @@
       "api": "https://naixxzy.com/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://Naixxzy.com/api.php/provide/vod"
+      ]
     },
     {
       "id": "apixiaojizylive-5d90",
@@ -423,7 +443,10 @@
       "api": "https://heiliaozyapi.com/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://www.heiliaozyapi.com/api.php/provide/vod"
+      ]
     },
     {
       "id": "apiokzycom-0b2f",
@@ -695,7 +718,10 @@
       "api": "https://hhzyapi.com/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json"
+      ]
     },
     {
       "id": "cjlziapicom-e175",
@@ -983,7 +1009,10 @@
       "api": "https://www.huyaapi.com/api.php/provide/vod/at/json",
       "group": "综合",
       "enabled": true,
-      "origin": "feed"
+      "origin": "feed",
+      "aliases": [
+        "https://www.huyaapi.com/api.php/provide/vod"
+      ]
     },
     {
       "id": "yhzycc-55e5",

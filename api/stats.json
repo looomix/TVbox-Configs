@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "points": [
+    {
+      "date": "2026-12-16",
+      "updated_at": "2026-12-16T05:47:44Z",
+      "total": 143,
+      "alive": 99,
+      "unverified": 43,
+      "dead": 1,
+      "general_sites": 69,
+      "adult_sites": 30,
+      "avg_latency_ms": 564,
+      "feeds_ok": 6,
+      "feeds_total": 6,
+      "live_ok": 1,
+      "live_total": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-16T05:47:44Z",
+  "categories": [
+    {
+      "group": "综合",
+      "file": "categories/general.json",
+      "count": 68
+    },
+    {
+      "group": "动漫",
+      "file": "categories/anime.json",
+      "count": 1
+    }
+  ]
+}
