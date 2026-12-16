@@ -36,7 +36,12 @@ import (
 	"time"
 
 	"github.com/looomix/tvbox-configs/internal/model"
+	"github.com/looomix/tvbox-configs/internal/safehttp"
 )
+
+// allowLoopback is flipped on only by unit tests that use httptest servers on
+// 127.0.0.1. Production code never reaches loopback/private addresses.
+var allowLoopback = false
 
 const (
 	ua      = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
@@ -46,7 +51,7 @@ const (
 	perSourceCap = 45 * time.Second
 )
 
-// Reason codes are machine readable and rendered as a hint in the admin page.
+// Reason codes are machine readable and printed by `tvboxgen -why` as a hint.
 const (
 	ReasonBadURL    = "bad_url"
 	ReasonNotAPI    = "not_api"     // answered, but not a vod api
@@ -78,41 +83,22 @@ type Result struct {
 	Reason     string // empty when ok
 }
 
-// NewClient builds one reusable http client for probing.
+// NewClient builds one reusable, SSRF-guarded http client for probing.
 func NewClient(timeout time.Duration) *http.Client {
-	return &http.Client{Timeout: timeout, Transport: newTransport(false)}
-}
-
-func newTransport(insecure bool) *http.Transport {
-	return &http.Transport{
-		MaxIdleConns:        128,
-		MaxIdleConnsPerHost: 4,
-		IdleConnTimeout:     30 * time.Second,
-		TLSHandshakeTimeout: 8 * time.Second,
-		// Some chinese CDNs stall on the http/2 upgrade, plain http/1.1 is safer.
-		ForceAttemptHTTP2: false,
-		// #nosec G402 -- only third-party video endpoints are probed; no
-		// credential or personal data is ever sent over this connection.
-		// Expired / self-signed certificates are common on these hosts and
-		// must not be reported as "dead".
-		TLSClientConfig: &tls.Config{InsecureSkipVerify: insecure},
-		DialContext: (&net.Dialer{
-			Timeout:   10 * time.Second,
-			KeepAlive: 30 * time.Second,
-		}).DialContext,
-	}
+	return safehttp.NewClient(timeout, false, allowLoopback)
 }
 
 // plainClient clones c with certificate verification disabled, used as a second
-// chance when the TLS handshake fails for a certificate reason.
+// chance when the TLS handshake fails for a certificate reason. It preserves
+// the guarded dialer so the fallback cannot bypass the SSRF check.
 func plainClient(c *http.Client) *http.Client {
 	tr, ok := c.Transport.(*http.Transport)
 	if !ok || tr == nil {
-		return &http.Client{Timeout: c.Timeout, Transport: newTransport(true)}
+		return safehttp.NewClient(c.Timeout, true, allowLoopback)
 	}
 	clone := tr.Clone()
-	clone.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} // #nosec G402 -- see newTransport
-	return &http.Client{Timeout: c.Timeout, Transport: clone}
+	clone.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} // #nosec G402 -- see safehttp.NewTransport
+	return &http.Client{Timeout: c.Timeout, Transport: clone, CheckRedirect: c.CheckRedirect}
 }
 
 type item struct {
@@ -273,6 +259,15 @@ func isCertError(err error) bool {
 
 // netOutcome classifies a transport error. None of these are reported as dead.
 func netOutcome(err error) outcome {
+	if err != nil {
+		low := strings.ToLower(err.Error())
+		if strings.Contains(low, "blocked address") ||
+			strings.Contains(low, "unsupported scheme") ||
+			strings.Contains(low, "missing host") ||
+			strings.Contains(low, "no such host") && strings.Contains(low, "invalid") {
+			return outcome{kind: "limited", reason: ReasonBadURL, rank: 4}
+		}
+	}
 	if isCertError(err) {
 		return outcome{kind: "unreachable", reason: ReasonTLS, rank: 1, ms: 0}
 	}
@@ -392,8 +387,7 @@ func fetchOnce(c, plain *http.Client, target string, deadline time.Time) outcome
 	body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxBody))
 	ms := int(time.Since(start).Milliseconds())
 	if ms < 1 {
-		// A response always means a measurable delay. 0 is reserved for
-		// "no response", which the admin page renders as "—".
+		// A response always means a measurable delay. 0 is reserved for "no response".
 		ms = 1
 	}
 	if readErr != nil {
@@ -432,12 +426,30 @@ func do(c *http.Client, ctx context.Context, target string) (*http.Response, err
 	return c.Do(req)
 }
 
-// Verify decides the state of one endpoint. It tries the candidate shapes in
-// order and stops at the first usable one. A non-zero deadline stops the
-// remaining requests, so a loose budget is never overshot by a single source.
+func validAPIURL(raw string) bool {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil || u.Hostname() == "" {
+		return false
+	}
+	scheme := strings.ToLower(u.Scheme)
+	return scheme == "http" || scheme == "https"
+}
+
+// Verify decides the state of one endpoint. It tries every candidate shape and
+// stops at the first usable one. A non-zero deadline stops the remaining
+// requests, so a loose budget is never overshot by a single source.
 func Verify(c *http.Client, api string, deadline time.Time) Result {
-	// An empty address is a broken record, not a station that refused to serve.
-	if strings.TrimSpace(api) == "" {
+	return verify(c, api, deadline, 0)
+}
+
+// verifyLimit probes with at most maxCandidates request shapes (0 = all).
+func verifyLimit(c *http.Client, api string, deadline time.Time, maxCandidates int) Result {
+	return verify(c, api, deadline, maxCandidates)
+}
+
+func verify(c *http.Client, api string, deadline time.Time, maxCandidates int) Result {
+	// An empty or malformed address is a broken record, not a refused station.
+	if !validAPIURL(api) {
 		return Result{State: "limited", Reason: ReasonBadURL}
 	}
 	start := time.Now()
@@ -451,7 +463,11 @@ func Verify(c *http.Client, api string, deadline time.Time) Result {
 	unreachable := 0
 	serverHits := 0
 	notFoundHits := 0
-	for _, target := range candidates(api) {
+	cands := candidates(api)
+	if maxCandidates > 0 && len(cands) > maxCandidates {
+		cands = cands[:maxCandidates]
+	}
+	for _, target := range cands {
 		if time.Now().After(deadline) {
 			break
 		}
@@ -539,6 +555,14 @@ func hostOf(raw string) string {
 // many paths and mirrors of one station, and letting all workers hit it at once
 // gets the run rate limited, which would then be reported as unverified.
 func Run(sources []model.Source, workers int, timeout time.Duration, deadline time.Time) []Result {
+	return RunMode(sources, workers, timeout, deadline, false, nil)
+}
+
+// RunMode is Run with a daily quick-check mode: sources that were ok on the
+// previous run are first probed with at most three request shapes; if that
+// fails (or the source was not ok before) the full verification runs so a
+// transient error never demotes a healthy source. prevOK is keyed by Source.ID.
+func RunMode(sources []model.Source, workers int, timeout time.Duration, deadline time.Time, quick bool, prevOK map[string]bool) []Result {
 	if workers < 1 {
 		workers = 1
 	}
@@ -585,7 +609,15 @@ func Run(sources []model.Source, workers int, timeout time.Duration, deadline ti
 					results[j] = Result{State: "limited", Reason: ReasonBudget}
 					continue
 				}
-				r := Verify(c, sources[j].API, deadline)
+				var r Result
+				if quick && prevOK[sources[j].ID] {
+					r = verifyLimit(c, sources[j].API, deadline, 3)
+					if r.State != "ok" && (deadline.IsZero() || time.Now().Before(deadline)) {
+						r = Verify(c, sources[j].API, deadline)
+					}
+				} else {
+					r = Verify(c, sources[j].API, deadline)
+				}
 				<-slot
 				if r.State != "ok" && !deadline.IsZero() && time.Now().After(deadline) {
 					// cut short by the budget: never report a partial probe as dead

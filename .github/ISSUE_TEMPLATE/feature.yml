@@ -1,0 +1,27 @@
+name: 功能建议
+description: 建议新的客户端格式、脚本能力或仓库改进
+title: "[建议] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决的问题
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 方案或参考项目
+      description: 可附上同类开源项目的格式文档或示例。
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 主要影响范围
+      options:
+        - 输出格式 / 客户端适配
+        - 探活与健康评分
+        - 上游抓取与去重
+        - 文档 / CI / 发布
+        - 其他
+    validations:
+      required: true

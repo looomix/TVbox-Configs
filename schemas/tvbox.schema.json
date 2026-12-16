@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TVbox-Configs TVBox config",
+  "type": "object",
+  "required": ["sites", "lives", "parses", "flags", "version"],
+  "properties": {
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "name", "type", "api", "group"],
+        "properties": {
+          "key": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "integer" },
+          "api": { "type": "string" },
+          "searchable": { "type": "integer" },
+          "quickSearch": { "type": "integer" },
+          "filterable": { "type": "integer" },
+          "ext": { "type": "string" },
+          "group": { "type": "string" }
+        }
+      }
+    },
+    "lives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "url"],
+        "properties": {
+          "group": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "integer", "enum": [0, 1] },
+          "url": { "type": "string" },
+          "ua": { "type": "string" },
+          "epg": { "type": "string" },
+          "logo": { "type": "string" }
+        }
+      }
+    }
+  }
+}

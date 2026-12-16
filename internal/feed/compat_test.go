@@ -1,6 +1,7 @@
 package feed
 
 import (
+	"encoding/base64"
 	"testing"
 )
 
@@ -101,5 +102,27 @@ func TestParseSkipsPluginSites(t *testing.T) {
 	}
 	if len(got) != 2 || names[0] != "CMS 站" || names[1] != "XML 站" {
 		t.Fatalf("want only the two CMS entries, got %v", names)
+	}
+}
+
+func TestParseBase64WrappedJSON(t *testing.T) {
+	raw := `[{"name":"编码站","url":"https://b64.example.com/api.php/provide/vod"}]`
+	body := base64.StdEncoding.EncodeToString([]byte(raw))
+	got := Parse([]byte(body))
+	if len(got) != 1 || got[0].Name != "编码站" || got[0].API != "https://b64.example.com/api.php/provide/vod" {
+		t.Fatalf("base64 parse = %+v", got)
+	}
+}
+
+func TestUsableURLRejectsNonHTTP(t *testing.T) {
+	for _, raw := range []string{"", "httpfoo", "ftp://example.com/a", "javascript:alert(1)", "http://", "https:///path"} {
+		if usableURL(raw) {
+			t.Fatalf("usableURL(%q) should be false", raw)
+		}
+	}
+	for _, raw := range []string{"http://example.com/api.php/provide/vod", "https://example.com:8443/a"} {
+		if !usableURL(raw) {
+			t.Fatalf("usableURL(%q) should be true", raw)
+		}
 	}
 }

@@ -7,42 +7,52 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/looomix/tvbox-configs/internal/gen"
 	"github.com/looomix/tvbox-configs/internal/model"
 )
 
-// testReport is a one-source report; writeArtifacts only needs the fields it
-// renders, so this keeps the test independent of the probe.
+const testLiveURL = "https://live.hacks.tools/tv/iptv4.txt"
+
+// testReport covers a verified general source, a lite-eligible source, an
+// unverified source and an adult source, plus one live playlist.
 func testReport(stamp string) *model.Report {
 	return &model.Report{
-		UpdatedAt:  stamp,
-		Total:      2,
-		Alive:      1,
-		Unverified: 1,
+		UpdatedAt:         stamp,
+		Total:             4,
+		Alive:             3,
+		Unverified:        1,
+		Mode:              "full",
+		DeepCheckedAt:     stamp,
+		DeepIntervalHours: 360,
 		Sources: []model.Status{
-			{Name: "甲站", API: "https://a.example.com/api.php/provide/vod", Group: "动漫", Enabled: true, State: "ok", LatencyMs: 88, Vods: 20, Searchable: true},
-			{Name: "乙站", API: "https://b.example.com/api.php/provide/vod", Group: "综合", Enabled: true, State: "limited", LatencyMs: 0},
-			{Name: "丙站", API: "https://c.example.com/api.php/provide/vod", Group: "成人", Enabled: true, State: "ok", LatencyMs: 60, Vods: 15, Searchable: true},
+			{ID: "jia", Name: "甲站", API: "https://a.example.com/api.php/provide/vod", Group: "动漫", Enabled: true, State: "ok", LatencyMs: 88, Vods: 20, Searchable: true, SuccessRate: 1, Score: 92.8, Priority: 1},
+			{ID: "yi", Name: "乙站", API: "https://b.example.com/api.php/provide/vod", Group: "综合", Enabled: true, State: "limited", LatencyMs: 0},
+			{ID: "bing", Name: "丙站", API: "https://c.example.com/api.php/provide/vod", Group: "成人", Enabled: true, State: "ok", LatencyMs: 60, Vods: 15, Searchable: true, SuccessRate: 0.95, Score: 98.9, Priority: 2},
+			{ID: "ding", Name: "丁站", API: "https://d.example.com/api.php/provide/vod", Group: "综合", Enabled: true, State: "ok", LatencyMs: 45, Vods: 30, Searchable: true, SuccessRate: 1, Score: 99.9, Priority: 3},
 		},
 	}
 }
 
-func TestWriteArtifactsFilesStayInSync(t *testing.T) {
+func testLives() []model.Live {
+	return []model.Live{{Key: "iptv4", Name: "IPTV4 直播源", URL: testLiveURL, Enabled: true}}
+}
+
+func TestWriteAllArtifactsFilesStayInSync(t *testing.T) {
 	dir := t.TempDir()
 	stamp := "2026-11-30T09:00:00Z"
-	if err := writeArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(stamp), false); err != nil {
+	if err := writeAllArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(stamp), testLives()); err != nil {
 		t.Fatal(err)
 	}
-	adultDir := filepath.Join(dir, "adult")
-	if err := writeArtifacts(adultDir, "looomix", "TVbox-Configs", "main", testReport(stamp), true); err != nil {
-		t.Fatal(err)
-	}
-	read := func(name string) string {
-		b, err := os.ReadFile(filepath.Join(dir, name))
+	readAt := func(base, name string) string {
+		t.Helper()
+		b, err := os.ReadFile(filepath.Join(base, name))
 		if err != nil {
 			t.Fatal(err)
 		}
 		return string(b)
 	}
+	read := func(name string) string { return readAt(dir, name) }
+
 	firstIndex := read("index.json")
 	var idx model.Index
 	if err := json.Unmarshal([]byte(firstIndex), &idx); err != nil {
@@ -51,8 +61,11 @@ func TestWriteArtifactsFilesStayInSync(t *testing.T) {
 	if idx.UpdatedAt != stamp {
 		t.Fatalf("index updated_at = %q, want %q", idx.UpdatedAt, stamp)
 	}
-	if len(idx.Urls) != 4 {
-		t.Fatalf("index urls = %d, want 4", len(idx.Urls))
+	if len(idx.Urls) != 5 {
+		t.Fatalf("index urls = %d, want 5 routes", len(idx.Urls))
+	}
+	if !strings.Contains(firstIndex, "jsdelivr") || strings.Contains(firstIndex, "github.io") {
+		t.Fatalf("index routes should include jsDelivr and never github.io: %s", firstIndex)
 	}
 	var mf model.MirrorFile
 	if err := json.Unmarshal([]byte(read("mirror.json")), &mf); err != nil {
@@ -70,8 +83,8 @@ func TestWriteArtifactsFilesStayInSync(t *testing.T) {
 	if !strings.Contains(firstTXT, "# 更新于 2026-11-30 09:00:00 UTC") {
 		t.Fatalf("tvbox.txt missing publish stamp: %q", firstTXT)
 	}
-	if lines := strings.Count(firstTXT, "\n"); lines != 6 {
-		t.Fatalf("tvbox.txt lines = %d, want 6 (2 comments + 4 routes)", lines)
+	if lines := strings.Count(firstTXT, "\n"); lines != 7 {
+		t.Fatalf("tvbox.txt lines = %d, want 7 (2 comments + 5 routes)", lines)
 	}
 	for _, m := range mf.Files[0].Mirrors {
 		if !strings.Contains(firstTXT, m.Name+","+m.URL) {
@@ -79,50 +92,85 @@ func TestWriteArtifactsFilesStayInSync(t *testing.T) {
 		}
 	}
 
-	// Only the verified source may reach any published artifact.
+	// Only verified general sources may reach the general artifacts.
 	tvbox := read("tvbox.json")
-	if strings.Contains(tvbox, "b.example.com") || strings.Contains(tvbox, "c.example.com") || !strings.Contains(tvbox, "a.example.com") {
+	if strings.Contains(tvbox, "b.example.com") || strings.Contains(tvbox, "c.example.com") || !strings.Contains(tvbox, "a.example.com") || !strings.Contains(tvbox, "d.example.com") {
 		t.Fatalf("tvbox.json published the wrong set: %s", tvbox)
+	}
+	// Live source must be present in every config family.
+	if !strings.Contains(tvbox, testLiveURL) {
+		t.Fatalf("tvbox.json missing live source: %s", tvbox)
+	}
+	for _, f := range []string{"moontv.json", "libretv.json", "echotv.json", "sources.txt", "mirror.json"} {
+		if !strings.Contains(read(f), testLiveURL) {
+			t.Fatalf("%s missing live source", f)
+		}
 	}
 	if strings.Contains(read("sources.txt"), "b.example.com") {
 		t.Fatalf("sources.txt published an unverified source")
 	}
-	// Adult sources live in the separate adult directory with their own links.
-	adultTVBox, err := os.ReadFile(filepath.Join(adultDir, "tvbox.json"))
-	if err != nil {
+	// Base58 subscription must exist and decode back to moontv config text.
+	b58 := read(filepath.Join("base58", "moontv.txt"))
+	if b58 == "" || strings.Contains(b58, "api") {
+		t.Fatalf("base58 subscription looks wrong: %q", b58[:min(len(b58), 40)])
+	}
+
+	// Lite bucket holds only searchable, high-success-rate sources.
+	liteTV := readAt(filepath.Join(dir, "lite"), "tvbox.json")
+	if !strings.Contains(liteTV, "a.example.com") || !strings.Contains(liteTV, "d.example.com") || strings.Contains(liteTV, "b.example.com") || strings.Contains(liteTV, "c.example.com") {
+		t.Fatalf("lite tvbox.json wrong set: %s", liteTV)
+	}
+
+	// Category configs for non-adult groups.
+	var catIdx model.CategoryIndex
+	if err := json.Unmarshal([]byte(readAt(filepath.Join(dir, "categories"), "index.json")), &catIdx); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(adultTVBox), "c.example.com") || strings.Contains(string(adultTVBox), "a.example.com") || strings.Contains(string(adultTVBox), "b.example.com") {
+	if len(catIdx.Categories) < 2 {
+		t.Fatalf("category index = %+v", catIdx)
+	}
+	anime := readAt(filepath.Join(dir, "categories"), "anime.json")
+	if !strings.Contains(anime, "a.example.com") || !strings.Contains(anime, testLiveURL) {
+		t.Fatalf("anime category config missing site or live: %s", anime)
+	}
+
+	adultDir := filepath.Join(dir, "adult")
+	adultTVBox := readAt(adultDir, "tvbox.json")
+	if !strings.Contains(adultTVBox, "c.example.com") || strings.Contains(adultTVBox, "a.example.com") || strings.Contains(adultTVBox, "b.example.com") || !strings.Contains(adultTVBox, testLiveURL) {
 		t.Fatalf("adult tvbox.json published the wrong set: %s", adultTVBox)
 	}
-	adultMirror, err := os.ReadFile(filepath.Join(adultDir, "mirror.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(adultMirror), "api/adult/tvbox.json") || strings.Contains(string(adultMirror), "github.io") {
+	adultMirror := readAt(adultDir, "mirror.json")
+	if !strings.Contains(adultMirror, "api/adult/tvbox.json") || strings.Contains(adultMirror, "github.io") {
 		t.Fatalf("adult mirror.json has wrong links: %s", adultMirror)
 	}
+	adultLite := readAt(filepath.Join(adultDir, "lite"), "tvbox.json")
+	if !strings.Contains(adultLite, "c.example.com") || strings.Contains(adultLite, "a.example.com") {
+		t.Fatalf("adult lite tvbox.json wrong set: %s", adultLite)
+	}
+
 	var healthy model.Healthy
 	if err := json.Unmarshal([]byte(read("healthy.json")), &healthy); err != nil {
 		t.Fatal(err)
 	}
-	if healthy.Total != 1 || len(healthy.Sites) != 1 {
-		t.Fatalf("healthy.json total=%d sites=%d, want 1/1", healthy.Total, len(healthy.Sites))
+	if healthy.Total != 2 || len(healthy.Sites) != 2 {
+		t.Fatalf("healthy.json total=%d sites=%d, want 2/2", healthy.Total, len(healthy.Sites))
 	}
-	if healthy.Sites[0].API != "https://a.example.com/api.php/provide/vod" || healthy.Sites[0].LatencyMs != 88 {
-		t.Fatalf("healthy.json lost the probe data: %+v", healthy.Sites[0])
+	found := false
+	for _, s := range healthy.Sites {
+		if s.API == "https://a.example.com/api.php/provide/vod" {
+			found = true
+			if s.LatencyMs != 88 || s.Group != "动漫" || s.Score == 0 {
+				t.Fatalf("healthy.json lost probe data: %+v", s)
+			}
+		}
 	}
-	if healthy.Sites[0].Group != "动漫" {
-		t.Fatalf("healthy.json group = %q, want 动漫", healthy.Sites[0].Group)
+	if !found {
+		t.Fatalf("healthy.json missing verified source: %+v", healthy.Sites)
 	}
 
-	// A later publish must change both entry files, so git shows one coherent
-	// refresh across every artifact instead of stale timestamps.
+	// A later publish must refresh every entry file coherently.
 	next := "2026-12-01T09:00:00Z"
-	if err := writeArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(next), false); err != nil {
-		t.Fatal(err)
-	}
-	if err := writeArtifacts(adultDir, "looomix", "TVbox-Configs", "main", testReport(next), true); err != nil {
+	if err := writeAllArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(next), testLives()); err != nil {
 		t.Fatal(err)
 	}
 	if second := read("index.json"); second == firstIndex || !strings.Contains(second, next) {
@@ -148,5 +196,45 @@ func TestStreakOf(t *testing.T) {
 		if got := streakOf(c.hist); got != c.want {
 			t.Fatalf("%s: streakOf = %d, want %d", c.name, got, c.want)
 		}
+	}
+}
+
+func TestScoreAndPriorities(t *testing.T) {
+	hist := []model.Check{{OK: true}, {OK: true}, {OK: false}, {OK: true}}
+	rate, score := scoreOf(hist, 500, true, true)
+	if rate != 0.75 {
+		t.Fatalf("rate = %v, want 0.75", rate)
+	}
+	if score <= 0 || score > 80 {
+		t.Fatalf("unexpected score %v", score)
+	}
+	list := []model.Status{
+		{Name: "a", Enabled: true, Score: 50, LatencyMs: 100},
+		{Name: "b", Enabled: true, Score: 90, LatencyMs: 300},
+		{Name: "off", Enabled: false, Score: 99},
+	}
+	assignPriorities(list)
+	if list[0].Priority != 2 || list[1].Priority != 1 || list[2].Priority != 0 {
+		t.Fatalf("priorities = %+v", list)
+	}
+}
+
+func TestApplyOverrides(t *testing.T) {
+	before := []model.Source{{Name: "raw", API: "https://a.example.com/api.php/provide/vod", Group: "综合", Enabled: true}}
+	list := append([]model.Source(nil), before...)
+	off := false
+	applyOverrides(before, list, []model.SourcePatch{{API: "https://a.example.com/api.php/provide/vod", Name: "新名字", Group: "动漫", Enabled: &off}})
+	if list[0].Name != "新名字" || list[0].Group != "动漫" || list[0].Enabled {
+		t.Fatalf("override not applied: %+v", list[0])
+	}
+}
+
+func TestLoadLivesDefault(t *testing.T) {
+	lives := loadLives(filepath.Join(t.TempDir(), "missing.json"))
+	if len(lives) != 1 || lives[0].URL != testLiveURL || !lives[0].Enabled {
+		t.Fatalf("default live fallback wrong: %+v", lives)
+	}
+	if gen.Base58Encode([]byte("hello world")) != "StV1DL6CwTryKyV" {
+		t.Fatalf("base58 vector mismatch: %s", gen.Base58Encode([]byte("hello world")))
 	}
 }

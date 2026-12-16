@@ -1,0 +1,13 @@
+TVbox-Configs
+Copyright (c) 2026 loonature, looomix, and contributors
+
+This repository's original code (cmd/, internal/ and supporting scripts) is
+licensed under the MIT License in LICENSE.
+
+Source list data aggregated under sources/ and api/ is derived from public
+upstream lists maintained by their respective authors; each source entry keeps
+its original API URL and attribution. No audio/video content is hosted here.
+
+Third-party client names (TVBox, 影视仓, MoonTV, LunaTV, LibreTV, EchoTV,
+OuonnkiTV, KVideo) are trademarks of their respective projects and are used
+only for format compatibility descriptions.

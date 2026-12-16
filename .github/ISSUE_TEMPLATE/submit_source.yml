@@ -1,0 +1,44 @@
+name: 提交新源
+description: 推荐一个可用的公开 CMS 视频源
+title: "[新源] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 源名称
+      placeholder: "不超过 30 个字符"
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: API 地址
+      description: 仅接受 http/https 公开 Apple CMS provide/vod 接口；不接受内网、插件(jar)或私有账号接口。
+      placeholder: "https://example.com/api.php/provide/vod"
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: 分组
+      options:
+        - 综合
+        - 动漫
+        - 短剧
+        - 综艺
+        - 纪录片
+        - 少儿
+        - 体育
+        - 资讯
+        - 4K
+        - 成人
+        - 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认该接口可公开访问，且不包含违法违规内容（成人分组除外，需符合当地法律）。
+          required: true

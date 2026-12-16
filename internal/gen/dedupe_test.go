@@ -42,7 +42,7 @@ func TestDedupeKeepsSameNameDifferentEndpoints(t *testing.T) {
 
 // Every group label feed.GroupFor can emit must survive publish. When the two
 // vocabularies drifted apart, 成人 / 少儿 / 体育 / 资讯 were all rewritten to
-// 综合 and the admin page filter could no longer find them.
+// 综合 and the group filter could no longer find them.
 func TestGroupOfKeepsEveryFeedGroup(t *testing.T) {
 	for _, g := range []string{"综合", "影视", "动漫", "综艺", "短剧", "成人", "少儿", "体育", "资讯", "其他"} {
 		if got := groupOf(g); got != g {
@@ -51,5 +51,21 @@ func TestGroupOfKeepsEveryFeedGroup(t *testing.T) {
 	}
 	if got := groupOf("未知分类"); got != "综合" {
 		t.Fatalf("unknown group = %q, want 综合", got)
+	}
+}
+
+// Duplicate endpoints keep their alternate URL as an alias for failover.
+func TestDedupeKeepsAliases(t *testing.T) {
+	in := []model.Source{
+		{Name: "甲", API: "https://a.example.com/api.php/provide/vod?ac=detail"},
+		{Name: "甲2", API: "https://a.example.com/api.php/provide/vod?ac=videolist"},
+		{Name: "甲3", API: "https://a.example.com/api.php/provide/vod/at/xml"},
+	}
+	out, removed := Dedupe(in)
+	if len(out) != 1 || removed != 2 {
+		t.Fatalf("kept %d removed %d, want 1/2", len(out), removed)
+	}
+	if len(out[0].Aliases) != 2 {
+		t.Fatalf("aliases = %v, want 2 alternates", out[0].Aliases)
 	}
 }

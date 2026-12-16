@@ -54,22 +54,33 @@ func ClientList(sites []model.Site) []ClientSource {
 	return out
 }
 
-// Artifacts maps each published config file to its content. MoonTV and its
-// rebrands share one schema, and the three array clients share one list.
-func Artifacts(sites []model.Site) map[string]any {
+// BuildArtifacts maps each published config file to its content for one
+// bucket (full/lite, general/adult). adult marks the bucket so LibreTV sets
+// isAdult correctly.
+func BuildArtifacts(sites []model.Site, lives []model.Live, adult bool, stamp string) map[string]any {
 	return map[string]any{
-		"tvbox.json":  TVBox(sites),
-		"moontv.json": MoonTV(sites),
-		"list.json":   ClientList(sites),
+		"tvbox.json":     TVBox(sites, lives),
+		"moontv.json":    MoonTV(sites, lives),
+		"libretv.json":   LibreTV(sites, lives, adult, stamp),
+		"echotv.json":    LibreTV(sites, lives, adult, stamp),
+		"list.json":      ClientList(sites),
+		"ouonnkitv.json": ClientList(sites),
+		"kvideo.json":    ClientList(sites),
 	}
 }
 
-// Labels are the human readable titles used by the web page and mirror.json.
+// Labels are the human readable titles used by mirror.json. Adults are
+// labelled separately in writeBucket.
 var Labels = map[string]string{
-	"tvbox.json":   "TVBox / 影视仓 单仓配置（type 1）",
-	"moontv.json":  "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus 视频源",
-	"list.json":    "OuonnkiTV / KVideo / LibreTV 通用源清单",
-	"sources.txt":  "纯文本源清单（可粘贴导入）",
-	"tvbox.txt":    "TVBox / 影视仓 多仓 TXT 入口",
-	"healthy.json": "可用源健康清单（脚本 / 看板用，勿填进客户端）",
+	"tvbox.json":        "TVBox / 影视仓 单仓配置（type 1）",
+	"moontv.json":       "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus 视频源",
+	"libretv.json":      "LibreTV / EchoTV 源清单（含直播源）",
+	"echotv.json":       "EchoTV 源清单（兼容 LibreTV-SourceList）",
+	"list.json":         "OuonnkiTV / KVideo / LibreTV 通用源清单",
+	"ouonnkitv.json":    "OuonnkiTV 导入配置",
+	"kvideo.json":       "KVideo 源配置",
+	"sources.txt":       "纯文本源清单（可粘贴导入）",
+	"tvbox.txt":         "TVBox / 影视仓 多仓 TXT 入口",
+	"healthy.json":      "可用源健康清单（脚本 / 看板用，勿填进客户端）",
+	"base58/moontv.txt": "MoonTV 配置 Base58 订阅",
 }

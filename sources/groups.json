@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "groups": ["综合", "影视", "动漫", "综艺", "短剧", "成人", "少儿", "体育", "资讯", "纪录片", "4K", "其他"],
+  "rules": [
+    {
+      "group": "成人",
+      "keywords": ["🔞", "nsfw", "成人", "福利", "番号", "麻豆", "杏吧", "黑料", "老色", "色猫", "aivin", "kxgav", "souav", "18av", "av网"],
+      "categories": ["nsfw", "adult", "18+"]
+    },
+    { "group": "动漫", "keywords": ["动漫", "动画", "番剧", "二次元"], "categories": ["anime", "动漫"] },
+    { "group": "综艺", "keywords": ["综艺", "真人秀"], "categories": ["variety", "综艺"] },
+    { "group": "短剧", "keywords": ["短剧", "微短剧"], "categories": ["short", "短剧"] },
+    { "group": "少儿", "keywords": ["少儿", "儿童", "儿歌"], "categories": ["kids", "少儿"] },
+    { "group": "体育", "keywords": ["体育", "足球", "篮球"], "categories": ["sports", "体育"] },
+    { "group": "资讯", "keywords": ["新闻", "资讯"], "categories": ["news", "资讯"] },
+    { "group": "纪录片", "keywords": ["纪录片", "纪实", "探索"], "categories": ["documentary", "纪录片"] },
+    { "group": "4K", "keywords": ["4k", "蓝光", "超清"], "categories": ["4k", "uhd"] }
+  ]
+}

@@ -78,23 +78,68 @@ func NormalizeAPI(raw string) string {
 // Dedupe removes repeated api endpoints, keeps the first occurrence (manual
 // entries are ordered before scraped ones) and makes ids and names unique.
 func Dedupe(list []model.Source) ([]model.Source, int) {
-	seen := make(map[string]bool, len(list))
+	index := make(map[string]int, len(list))
 	names := make(map[string]int, len(list))
 	ids := make(map[string]bool, len(list))
 	out := make([]model.Source, 0, len(list))
 	removed := 0
+	addAlias := func(dst *model.Source, alias string) {
+		alias = strings.TrimSpace(alias)
+		if alias == "" || alias == dst.API {
+			return
+		}
+		for _, a := range dst.Aliases {
+			if a == alias {
+				return
+			}
+		}
+		if len(dst.Aliases) < 4 {
+			dst.Aliases = append(dst.Aliases, alias)
+		}
+	}
+	mergeAliases := func(dst *model.Source, src model.Source) {
+		// Only keep alternates that map to the same endpoint identity; this
+		// preserves failover URLs without mixing unrelated stations.
+		if NormalizeAPI(src.API) == NormalizeAPI(dst.API) && strings.TrimSpace(src.API) != strings.TrimSpace(dst.API) {
+			addAlias(dst, src.API)
+		}
+		for _, a := range src.Aliases {
+			if NormalizeAPI(a) == NormalizeAPI(dst.API) {
+				addAlias(dst, a)
+			}
+		}
+	}
 
 	for _, s := range list {
 		key := NormalizeAPI(s.API)
-		if key == "" || seen[key] {
+		if key == "" {
 			removed++
 			continue
 		}
-		seen[key] = true
+		if idx, ok := index[key]; ok {
+			mergeAliases(&out[idx], s)
+			removed++
+			continue
+		}
+		index[key] = len(out)
 
-		name := strings.TrimSpace(s.Name)
+		name := sanitizeLine(s.Name)
 		if name == "" {
 			name = HostOf(s.API)
+		}
+		s.API = strings.TrimSpace(s.API)
+		if s.Aliases != nil {
+			cleaned := s.Aliases[:0]
+			for _, a := range s.Aliases {
+				a = strings.TrimSpace(a)
+				if a != "" && a != s.API && NormalizeAPI(a) == key {
+					cleaned = append(cleaned, a)
+				}
+			}
+			s.Aliases = cleaned
+			if len(s.Aliases) == 0 {
+				s.Aliases = nil
+			}
 		}
 		lower := strings.ToLower(name)
 		names[lower]++

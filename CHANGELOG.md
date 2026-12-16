@@ -1,0 +1,17 @@
+# Changelog
+
+## v2.0.0 — 2026-12-16
+
+开源版四阶段优化落地：
+
+- 安全：新增 `internal/safehttp` SSRF 防护（私有/回环/CGNAT/链路本地/元数据地址拦截、重定向逐跳校验、响应体与跳数限制），源/直播/镜像/Webhook 请求统一走安全客户端。
+- 生成：新增 `api/lite/`、`api/adult/lite/` 精简分层；新增 LibreTV / EchoTV、OuonnkiTV、KVideo 配置；新增 `base58/moontv.txt` 订阅；新增 `api/categories/` 分类配置与索引；新增 `api/stats.json` 每日趋势；新增直播源 `sources/live.json`（默认 `live.hacks.tools/tv/iptv4.txt`）并注入所有配置。
+- 健康：30 天滚动成功率、健康评分、优先级排序、白名单/自动黑名单（连续失败 3 次）、去重别名失败切换、Feed 状态记录与回退链路（raw → gh-proxy → jsDelivr）、每日轻量巡检 + 15 天全量深检、镜像实测排序与 jsDelivr 线路。
+- 配置化：`sources/overrides.json`（增删/屏蔽/补丁）、`sources/groups.json`（分类规则与词表）、`sources/live.json`。
+- CLI：新增 `-report`、`-why`、`-import`、`-version`、`-deep-interval`、`-blacklist-after`、`-probe-mirrors` 等。
+- 工程化：CI 门禁、Release 多平台二进制、Dockerfile、Makefile、Issue/PR 模板、Dependabot、贡献/安全/行为准则、架构/格式/自托管/FAQ 文档、Cloudflare Worker 模板。
+- 清理：删除 GitHub Pages 静态站点遗留逻辑与失效注释，修正 URL 校验、去重别名合并与冗余代码。
+
+## v1.x
+
+- 初始私有版本：6 个上游聚合、去重探活、TVBox/MoonTV 配置、15 天 Actions 更新、成人独立目录输出。

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TVbox-Configs client list (OuonnkiTV / KVideo)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "url", "baseUrl", "enabled", "isEnabled"],
+    "properties": {
+      "id": { "type": "string" },
+      "name": { "type": "string" },
+      "url": { "type": "string" },
+      "baseUrl": { "type": "string" },
+      "detailUrl": { "type": "string" },
+      "timeout": { "type": "integer" },
+      "group": { "type": "string" },
+      "enabled": { "type": "boolean" },
+      "isEnabled": { "type": "boolean" }
+    }
+  }
+}

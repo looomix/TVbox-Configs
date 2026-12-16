@@ -16,13 +16,30 @@ import (
 	"github.com/looomix/tvbox-configs/internal/model"
 )
 
-// allowedGroups is the single source of truth for group labels. It must match
-// feed.GroupFor exactly: when the two lists drifted apart, every 成人 / 少儿 /
-// 体育 / 资讯 source was silently rewritten to 综合 on publish and the admin
-// page filter no longer found its own groups.
+// allowedGroups is the single source of truth for group labels. The defaults
+// match sources/groups.json; main calls SetAllowedGroups with the configured
+// list so custom groups in that file are accepted as well.
 var allowedGroups = map[string]bool{
 	"综合": true, "影视": true, "动漫": true, "综艺": true, "短剧": true,
-	"成人": true, "少儿": true, "体育": true, "资讯": true, "其他": true,
+	"成人": true, "少儿": true, "体育": true, "资讯": true, "纪录片": true,
+	"4K": true, "其他": true,
+}
+
+// SetAllowedGroups replaces the accepted group vocabulary. Empty input is
+// ignored so callers without a groups file keep the defaults.
+func SetAllowedGroups(groups []string) {
+	if len(groups) == 0 {
+		return
+	}
+	m := make(map[string]bool, len(groups))
+	for _, g := range groups {
+		if g = strings.TrimSpace(g); g != "" {
+			m[g] = true
+		}
+	}
+	if len(m) > 0 {
+		allowedGroups = m
+	}
 }
 
 func boolInt(v bool) int {
@@ -110,16 +127,38 @@ func AdultSitesOf(rep *model.Report) []model.Site {
 	return sitesOf(rep, true)
 }
 
-func sitesOf(rep *model.Report, adult bool) []model.Site {
+// LiteSitesOf returns the strict subset of verified sites: searchable, high
+// historical success rate and not auto-blacklisted.
+func LiteSitesOf(rep *model.Report, adult bool) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && IsAdultGroup(s.Group) == adult {
+		if !s.Enabled || s.State != "ok" || s.Blacklisted || IsAdultGroup(s.Group) != adult {
+			continue
+		}
+		if s.Searchable && s.SuccessRate >= 0.8 {
 			list = append(list, s)
 		}
 	}
-	// Fastest first: every client shows this order, so the top of the list is
-	// the responsive part of the subscription.
+	return sitesFromStatuses(list)
+}
+
+func sitesOf(rep *model.Report, adult bool) []model.Site {
+	list := make([]model.Status, 0, len(rep.Sources))
+	for _, s := range rep.Sources {
+		if s.Enabled && s.State == "ok" && !s.Blacklisted && IsAdultGroup(s.Group) == adult {
+			list = append(list, s)
+		}
+	}
+	return sitesFromStatuses(list)
+}
+
+func sitesFromStatuses(list []model.Status) []model.Site {
+	// Health score first (success rate, latency, searchability), then latency,
+	// then name. Stable sources stay at the top of every client list.
 	sort.SliceStable(list, func(i, j int) bool {
+		if list[i].Score != list[j].Score {
+			return list[i].Score > list[j].Score
+		}
 		if list[i].LatencyMs != list[j].LatencyMs {
 			return list[i].LatencyMs < list[j].LatencyMs
 		}
@@ -129,12 +168,8 @@ func sitesOf(rep *model.Report, adult bool) []model.Site {
 	used := map[string]bool{}
 	for _, s := range list {
 		sites = append(sites, model.Site{
-			Key:  keyOf(s.ID, s.Name, s.API, used, false),
-			Name: s.Name,
-			// All sources here are Apple CMS provide/vod JSON endpoints.
-			// In TVBox, type 1 = CMS JSON API; type 3 = Spider plugin (needs a
-			// csp_* class + jar). Using 3 makes the app load these as plugins
-			// and show empty lists, so it must be 1.
+			Key:         keyOf(s.ID, s.Name, s.API, used, false),
+			Name:        s.Name,
 			Type:        1,
 			API:         s.API,
 			Searchable:  boolInt(s.Searchable),
@@ -145,6 +180,56 @@ func sitesOf(rep *model.Report, adult bool) []model.Site {
 		})
 	}
 	return sites
+}
+
+// GroupSites returns verified non-adult sites of one group, used for the
+// per-category TVBox configs.
+func GroupSites(rep *model.Report, group string) []model.Site {
+	list := make([]model.Status, 0, len(rep.Sources))
+	for _, s := range rep.Sources {
+		if s.Enabled && s.State == "ok" && !s.Blacklisted && !IsAdultGroup(s.Group) && groupOf(s.Group) == group {
+			list = append(list, s)
+		}
+	}
+	return sitesFromStatuses(list)
+}
+
+// CategorySlug returns the URL/file-safe slug for a group label.
+func CategorySlug(group string) string {
+	if s, ok := CategorySlugs[group]; ok {
+		return s
+	}
+	var b strings.Builder
+	for _, r := range group {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		} else if r >= 'A' && r <= 'Z' {
+			b.WriteRune(r + 32)
+		}
+	}
+	if s := b.String(); s != "" {
+		return s
+	}
+	return fmt.Sprintf("group-%08x", crc32.ChecksumIEEE([]byte(group)))
+}
+
+// ValidGroup reports whether g is in the configured group vocabulary.
+func ValidGroup(g string) bool { return allowedGroups[g] }
+
+// AllowedGroupsList returns the configured group labels in a stable order.
+func AllowedGroupsList() []string {
+	out := make([]string, 0, len(allowedGroups))
+	for g := range allowedGroups {
+		out = append(out, g)
+	}
+	sort.Strings(out)
+	return out
+}
+
+var CategorySlugs = map[string]string{
+	"综合": "general", "影视": "video", "动漫": "anime", "综艺": "variety",
+	"短剧": "short", "少儿": "kids", "体育": "sports", "资讯": "news",
+	"纪录片": "documentary", "4K": "4k", "其他": "other",
 }
 
 // Healthy renders a healthy.json from the verified entries of one bucket.
@@ -159,12 +244,16 @@ func Healthy(rep *model.Report, updatedAt string, sites []model.Site) *model.Hea
 	for _, s := range sites {
 		st := byAPI[s.API]
 		out.Sites = append(out.Sites, model.HealthySite{
-			Name:       s.Name,
-			API:        s.API,
-			Group:      s.Group,
-			LatencyMs:  st.LatencyMs,
-			Vods:       st.Vods,
-			Searchable: st.Searchable,
+			Name:        s.Name,
+			API:         s.API,
+			Group:       s.Group,
+			LatencyMs:   st.LatencyMs,
+			Vods:        st.Vods,
+			Searchable:  st.Searchable,
+			Score:       st.Score,
+			Priority:    st.Priority,
+			SuccessRate: st.SuccessRate,
+			Whitelisted: st.Whitelisted,
 		})
 	}
 	return out
@@ -174,14 +263,73 @@ func Healthy(rep *model.Report, updatedAt string, sites []model.Site) *model.Hea
 // type 1 = CMS JSON API (no jar). Both TVBox and 影视仓 share this kernel and
 // expect type 1 for Apple CMS provide/vod endpoints; type 3 means a Spider
 // plugin and needs a csp_* class + jar, so it must NOT be used here.
-func TVBox(sites []model.Site) *model.TVBox {
+func TVBox(sites []model.Site, lives []model.Live) *model.TVBox {
+	liveList := make([]model.TVBoxLive, 0, len(lives))
+	for _, l := range lives {
+		if !l.Enabled || strings.TrimSpace(l.URL) == "" {
+			continue
+		}
+		liveType := 0
+		if strings.HasSuffix(strings.ToLower(strings.SplitN(l.URL, "?", 2)[0]), ".m3u") ||
+			strings.HasSuffix(strings.ToLower(strings.SplitN(l.URL, "?", 2)[0]), ".m3u8") {
+			liveType = 1
+		}
+		group := l.Key
+		if group == "" {
+			group = "live"
+		}
+		liveList = append(liveList, model.TVBoxLive{
+			Group: group,
+			Name:  l.Name,
+			Type:  liveType,
+			URL:   l.URL,
+			UA:    l.UA,
+			EPG:   l.EPG,
+			Logo:  l.Logo,
+		})
+	}
 	return &model.TVBox{
 		Sites:   sites,
-		Lives:   []any{},
+		Lives:   liveList,
 		Parses:  []any{},
 		Flags:   []string{"youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv", "mgtv", "wasu", "bilibili"},
 		Version: "1.0",
 	}
+}
+
+// Base58Encode encodes data with the Bitcoin base58 alphabet, used by
+// MoonTV/LunaTV style subscription links.
+func Base58Encode(data []byte) string {
+	const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+	if len(data) == 0 {
+		return ""
+	}
+	// base58 long division on a little-endian digit slice
+	var digits []byte
+	for _, b := range data {
+		carry := int(b)
+		for i := 0; i < len(digits); i++ {
+			carry += int(digits[i]) << 8
+			digits[i] = byte(carry % 58)
+			carry /= 58
+		}
+		for carry > 0 {
+			digits = append(digits, byte(carry%58))
+			carry /= 58
+		}
+	}
+	leadingZeros := 0
+	for leadingZeros < len(data) && data[leadingZeros] == 0 {
+		leadingZeros++
+	}
+	var sb strings.Builder
+	for i := 0; i < leadingZeros; i++ {
+		sb.WriteByte(alphabet[0])
+	}
+	for i := len(digits) - 1; i >= 0; i-- {
+		sb.WriteByte(alphabet[digits[i]])
+	}
+	return sb.String()
 }
 
 // AppendCheck appends one check point and keeps only the newest limit points.
@@ -196,6 +344,10 @@ func AppendCheck(prev []model.Check, ok bool, ms int, now time.Time, limit int) 
 	}
 	return out
 }
+
+// MarshalJSON renders v exactly like WriteJSON so encoded subscriptions are
+// byte-identical to the published JSON file.
+func MarshalJSON(v any) ([]byte, error) { return encode(v) }
 
 // WriteJSON writes v with indentation through a temp file so runs never leave
 // half written artifacts behind.

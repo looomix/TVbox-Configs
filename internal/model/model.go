@@ -10,17 +10,66 @@ type Source struct {
 	Enabled bool   `json:"enabled"`
 	Origin  string `json:"origin,omitempty"` // manual | feed
 	AddedAt string `json:"added_at,omitempty"`
+	// Aliases keeps alternate URLs of the same endpoint that dedupe dropped, so
+	// probing can fail over when the primary URL stops working.
+	Aliases []string `json:"aliases,omitempty"`
 }
 
 type SourceFile struct {
-	Version int      `json:"version"`
-	Sources []Source `json:"sources"`
-	// UpdatedAt is written by the admin page on every edit. The generator only
-	// reads this file, so it must carry the value over: dropping it would make
-	// the file differ on every run and produce a commit that changes nothing.
-	UpdatedAt string `json:"updated_at,omitempty"`
+	Version   int      `json:"version"`
+	Sources   []Source `json:"sources"`
+	UpdatedAt string   `json:"updated_at,omitempty"`
 	// Removed keeps user deletions alive: feeds must never re-add these keys.
 	Removed []string `json:"removed,omitempty"`
+}
+
+// OverrideFile is the hand-maintained contribution entry in sources/overrides.json.
+// It lets contributors add, rename, re-group, disable or block sources without
+// touching the generated sources/sources.json file.
+type OverrideFile struct {
+	Version int           `json:"version"`
+	Blocked []string      `json:"blocked,omitempty"`
+	Sources []Source      `json:"sources,omitempty"`
+	Patch   []SourcePatch `json:"patch,omitempty"`
+}
+
+// SourcePatch edits an existing source matched by normalized API.
+type SourcePatch struct {
+	API     string `json:"api"`
+	Name    string `json:"name,omitempty"`
+	Group   string `json:"group,omitempty"`
+	Note    string `json:"note,omitempty"`
+	Enabled *bool  `json:"enabled,omitempty"`
+}
+
+// GroupRule classifies a source into a group from its raw name/key/category.
+type GroupRule struct {
+	Group      string   `json:"group"`
+	Keywords   []string `json:"keywords,omitempty"`
+	Categories []string `json:"categories,omitempty"`
+}
+
+// GroupConfig is sources/groups.json: the editable classification rule table.
+type GroupConfig struct {
+	Version int         `json:"version"`
+	Groups  []string    `json:"groups"`
+	Rules   []GroupRule `json:"rules"`
+}
+
+// Live is one live TV playlist source from sources/live.json.
+type Live struct {
+	Key     string `json:"key,omitempty"`
+	Name    string `json:"name"`
+	URL     string `json:"url"`
+	UA      string `json:"ua,omitempty"`
+	EPG     string `json:"epg,omitempty"`
+	Logo    string `json:"logo,omitempty"`
+	Enabled bool   `json:"enabled"`
+}
+
+type LiveFile struct {
+	Version int    `json:"version"`
+	Lives   []Live `json:"lives"`
 }
 
 // Check is one point of history for a source.
@@ -45,26 +94,95 @@ type Status struct {
 	Searchable bool   `json:"searchable"`
 	Vods       int    `json:"vods"`
 	CheckedAt  string `json:"checked_at"`
-	// Streak counts consecutive failed checks ending at CheckedAt, so the page
-	// can flag a source that is on its way out instead of only showing one bad
-	// result. Always 0 for a source that is currently alive.
+	// Streak counts consecutive failed checks ending at CheckedAt.
 	Streak  int     `json:"streak"`
 	History []Check `json:"history"`
+
+	// Health metrics computed from History (30 days of daily checks).
+	SuccessRate float64  `json:"success_rate"`
+	Score       float64  `json:"score"`
+	Priority    int      `json:"priority"`
+	Whitelisted bool     `json:"whitelisted,omitempty"`
+	Blacklisted bool     `json:"blacklisted,omitempty"`
+	FirstSeen   string   `json:"first_seen,omitempty"`
+	LastOKAt    string   `json:"last_ok_at,omitempty"`
+	Aliases     []string `json:"aliases,omitempty"`
+}
+
+// FeedStatus records the health of one upstream feed for api/status.json.
+type FeedStatus struct {
+	Name       string `json:"name"`
+	URL        string `json:"url"`
+	LastOKAt   string `json:"last_ok_at,omitempty"`
+	LastError  string `json:"last_error,omitempty"`
+	Count      int    `json:"count"`
+	DurationMs int64  `json:"duration_ms"`
+	Stale      bool   `json:"stale,omitempty"`
+	CheckedAt  string `json:"checked_at,omitempty"`
+}
+
+// LiveStatus records one live playlist check.
+type LiveStatus struct {
+	Name      string `json:"name"`
+	URL       string `json:"url"`
+	OK        bool   `json:"ok"`
+	Reason    string `json:"reason,omitempty"`
+	Channels  int    `json:"channels"`
+	LatencyMs int    `json:"latency_ms"`
+	CheckedAt string `json:"checked_at,omitempty"`
+}
+
+// MirrorStatus records one mirror route measurement.
+type MirrorStatus struct {
+	Name      string `json:"name"`
+	URL       string `json:"url"`
+	OK        bool   `json:"ok"`
+	LatencyMs int    `json:"latency_ms"`
+	Reason    string `json:"reason,omitempty"`
 }
 
 // Report is the whole api/status.json document.
 type Report struct {
-	UpdatedAt     string   `json:"updated_at"`
-	NextUpdateAt  string   `json:"next_update_at"`
-	IntervalHours int      `json:"interval_hours"`
-	Total         int      `json:"total"`
-	Alive         int      `json:"alive"`
-	Unverified    int      `json:"unverified"`
-	Dead          int      `json:"dead"`
-	FromFeed      int      `json:"from_feed"`
-	Deduped       int      `json:"deduped"`
-	DurationMs    int64    `json:"duration_ms"`
-	Sources       []Status `json:"sources"`
+	UpdatedAt         string         `json:"updated_at"`
+	NextUpdateAt      string         `json:"next_update_at"`
+	IntervalHours     int            `json:"interval_hours"`
+	Mode              string         `json:"mode,omitempty"`
+	DeepCheckedAt     string         `json:"deep_checked_at,omitempty"`
+	DeepIntervalHours int            `json:"deep_interval_hours,omitempty"`
+	NextDeepAt        string         `json:"next_deep_at,omitempty"`
+	Total             int            `json:"total"`
+	Alive             int            `json:"alive"`
+	Unverified        int            `json:"unverified"`
+	Dead              int            `json:"dead"`
+	FromFeed          int            `json:"from_feed"`
+	Deduped           int            `json:"deduped"`
+	DurationMs        int64          `json:"duration_ms"`
+	Feeds             []FeedStatus   `json:"feeds,omitempty"`
+	Live              []LiveStatus   `json:"live,omitempty"`
+	MirrorRoutes      []MirrorStatus `json:"mirror_routes,omitempty"`
+	Sources           []Status       `json:"sources"`
+}
+
+// StatPoint is one daily snapshot stored in api/stats.json.
+type StatPoint struct {
+	Date         string `json:"date"`
+	UpdatedAt    string `json:"updated_at"`
+	Total        int    `json:"total"`
+	Alive        int    `json:"alive"`
+	Unverified   int    `json:"unverified"`
+	Dead         int    `json:"dead"`
+	GeneralSites int    `json:"general_sites"`
+	AdultSites   int    `json:"adult_sites"`
+	AvgLatencyMs int    `json:"avg_latency_ms"`
+	FeedsOK      int    `json:"feeds_ok"`
+	FeedsTotal   int    `json:"feeds_total"`
+	LiveOK       int    `json:"live_ok"`
+	LiveTotal    int    `json:"live_total"`
+}
+
+type StatsHistory struct {
+	Version int         `json:"version"`
+	Points  []StatPoint `json:"points"`
 }
 
 // Site is one TVBox site entry.
@@ -80,17 +198,28 @@ type Site struct {
 	Group       string `json:"group"`
 }
 
-// TVBox is a single-repository config consumable by TVBox / TVBox-like clients.
-type TVBox struct {
-	Spider  string   `json:"spider"`
-	Sites   []Site   `json:"sites"`
-	Lives   []any    `json:"lives"`
-	Parses  []any    `json:"parses"`
-	Flags   []string `json:"flags"`
-	Version string   `json:"version"`
+// TVBoxLive is one entry of the TVBox lives array.
+type TVBoxLive struct {
+	Group string `json:"group"`
+	Name  string `json:"name"`
+	Type  int    `json:"type"` // 0 = txt playlist, 1 = m3u
+	URL   string `json:"url"`
+	UA    string `json:"ua"`
+	EPG   string `json:"epg"`
+	Logo  string `json:"logo"`
 }
 
-// ProbeResult is the single-source result written by the cloud probe workflow.
+// TVBox is a single-repository config consumable by TVBox / TVBox-like clients.
+type TVBox struct {
+	Spider  string      `json:"spider"`
+	Sites   []Site      `json:"sites"`
+	Lives   []TVBoxLive `json:"lives"`
+	Parses  []any       `json:"parses"`
+	Flags   []string    `json:"flags"`
+	Version string      `json:"version"`
+}
+
+// ProbeResult is the single-source result written by the probe command.
 type ProbeResult struct {
 	URL       string `json:"url"`
 	State     string `json:"state"`
@@ -103,7 +232,7 @@ type ProbeResult struct {
 type Mirror struct {
 	Name string `json:"name"`
 	URL  string `json:"url"`
-	Kind string `json:"kind"` // primary | backup | proxy
+	Kind string `json:"kind"` // primary | backup | proxy | external
 }
 
 type MirrorFile struct {
@@ -123,8 +252,6 @@ type Index struct {
 }
 
 // Feed is one remote source list that is merged into sources/sources.json.
-// Persistent feeds stay in the file and are re-fetched on every run; other
-// feeds are a one-shot import queue that is cleared after a successful fetch.
 type Feed struct {
 	Name       string `json:"name"`
 	URL        string `json:"url"`
@@ -144,36 +271,84 @@ type MoonSite struct {
 	Detail string `json:"detail,omitempty"`
 }
 
-// MoonConfig is the MoonTV config.json shape, importable in its 视频源配置 page.
+// MoonLive is one entry of the LunaTV lives object.
+type MoonLive struct {
+	Name string `json:"name"`
+	URL  string `json:"url"`
+	UA   string `json:"ua,omitempty"`
+	EPG  string `json:"epg,omitempty"`
+}
+
+// MoonConfig is the MoonTV/LunaTV config.json shape.
 type MoonConfig struct {
 	CacheTime int                 `json:"cache_time"`
 	APISite   map[string]MoonSite `json:"api_site"`
+	Lives     map[string]MoonLive `json:"lives,omitempty"`
+}
+
+// LibreSource is one entry of the LibreTV-SourceList format.
+type LibreSource struct {
+	Name    string `json:"name"`
+	URL     string `json:"url"`
+	Detail  string `json:"detail,omitempty"`
+	IsAdult bool   `json:"isAdult"`
+}
+
+// LibreLive is one liveSources entry of the LibreTV format.
+type LibreLive struct {
+	Name string `json:"name"`
+	URL  string `json:"url"`
+}
+
+// LibreTVConfig is the LibreTV-SourceList payload (points + liveSources).
+type LibreTVConfig struct {
+	Name         string        `json:"name"`
+	Version      int           `json:"version"`
+	SnapshotDate string        `json:"snapshotDate"`
+	PreparedDate string        `json:"preparedDate"`
+	Sources      []LibreSource `json:"sources"`
+	LiveSources  []LibreLive   `json:"liveSources"`
 }
 
 // MirrorGroup lists the mirrors of one published artifact.
 type MirrorGroup struct {
 	File    string   `json:"file"`
 	Label   string   `json:"label"`
-	Kind    string   `json:"kind"` // config | text | data
+	Kind    string   `json:"kind"` // config | text | data | live
 	Primary string   `json:"primary"`
 	Mirrors []Mirror `json:"mirrors"`
 }
 
 // HealthySite is one verified entry of api/healthy.json.
 type HealthySite struct {
-	Name       string `json:"name"`
-	API        string `json:"api"`
-	Group      string `json:"group"`
-	LatencyMs  int    `json:"latency_ms"`
-	Vods       int    `json:"vods"`
-	Searchable bool   `json:"searchable"`
+	Name        string  `json:"name"`
+	API         string  `json:"api"`
+	Group       string  `json:"group"`
+	LatencyMs   int     `json:"latency_ms"`
+	Vods        int     `json:"vods"`
+	Searchable  bool    `json:"searchable"`
+	Score       float64 `json:"score,omitempty"`
+	Priority    int     `json:"priority,omitempty"`
+	SuccessRate float64 `json:"success_rate,omitempty"`
+	Whitelisted bool    `json:"whitelisted,omitempty"`
 }
 
-// Healthy is api/healthy.json: a compact machine readable list of the sources
-// that actually verified, for scripts and self-hosted dashboards. It is not a
-// client config and must not be pasted into a player.
+// Healthy is api/healthy.json: a compact machine readable list of verified
+// sources for scripts and self-hosted dashboards.
 type Healthy struct {
 	UpdatedAt string        `json:"updated_at"`
 	Total     int           `json:"total"`
 	Sites     []HealthySite `json:"sites"`
+}
+
+// CategoryIndex is api/categories/index.json.
+type CategoryIndex struct {
+	UpdatedAt  string          `json:"updated_at"`
+	Categories []CategoryEntry `json:"categories"`
+}
+
+type CategoryEntry struct {
+	Group string `json:"group"`
+	File  string `json:"file"`
+	Count int    `json:"count"`
 }

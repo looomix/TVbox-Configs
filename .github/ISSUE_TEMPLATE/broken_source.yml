@@ -1,0 +1,38 @@
+name: 失效源反馈
+description: 报告某个视频源在客户端无法搜索或播放
+title: "[失效源] "
+body:
+  - type: markdown
+    attributes:
+      value: 提交前请先运行 `./bin/tvboxgen -why <源名称或API>` 或在 `api/status.json` 中确认状态。
+  - type: input
+    id: source
+    attributes:
+      label: 源名称或 API 地址
+      placeholder: "例如：某某资源 https://example.com/api.php/provide/vod"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: 使用的客户端
+      options:
+        - TVBox / 影视仓
+        - MoonTV / LunaTV
+        - LibreTV / EchoTV
+        - OuonnkiTV / KVideo
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 现象与复现步骤
+      description: 搜索不到、列表为空、播放失败，还是证书/超时问题？
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 网络环境
+      placeholder: "例如：广东电信 / 香港 / 海外"
