@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "feeds": [
+    {
+      "name": "资源组",
+      "url": "https://www.ziyuanzu.com/download/ziyuanzu-cms-interfaces.txt",
+      "enabled": true,
+      "persistent": true
+    },
+    {
+      "name": "puppet680 cms-config",
+      "url": "https://raw.githubusercontent.com/puppet680/cms-config/refs/heads/main/full_status.json",
+      "enabled": true,
+      "persistent": true
+    },
+    {
+      "name": "puppet680 KVideo-config",
+      "url": "https://raw.githubusercontent.com/puppet680/KVideo-config/main/KVideo-config.json",
+      "enabled": true,
+      "persistent": true
+    },
+    {
+      "name": "smallmain moontv-aggr-config",
+      "url": "https://raw.githubusercontent.com/smallmain/moontv-aggr-config/main/full.json",
+      "enabled": true,
+      "persistent": true
+    },
+    {
+      "name": "DaLongZhuaZi moontv-config",
+      "url": "https://raw.githubusercontent.com/DaLongZhuaZi/moontv-config/main/config.json",
+      "enabled": true,
+      "persistent": true
+    },
+    {
+      "name": "hailowell MoonTvConfig",
+      "url": "https://raw.githubusercontent.com/hailowell/MoonTvConfig/main/LunaTv-config.json",
+      "enabled": true,
+      "persistent": true
+    }
+  ]
+}

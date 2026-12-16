@@ -1,0 +1,79 @@
+name: Update Configs
+
+on:
+  schedule:
+    # 每天 00:00（北京时间）检查一次；生成器按 -interval=360h 判断，实际每 15 天更新一次
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制立即更新（忽略 15 天间隔）'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-configs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # 需要完整历史：下面用 git log 比较源清单与产物的最后提交时间
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          # 项目只用标准库、没有 go.sum，缓存既生成不了 key 也没东西可存，
+          # 关掉可以省掉一条 "Primary key was not generated" 警告。
+          cache: false
+
+      - name: Build
+        run: go build -o bin/tvboxgen ./cmd/tvboxgen
+
+      - name: Generate configs
+        env:
+          INPUT_FORCE: ${{ github.event.inputs.force || 'false' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          # 每天由 cron 唤起一次，是否真正生成由生成器的 15 天间隔决定。
+          # 手动触发时若源清单有改动，或勾选了强制更新，则立即生成。
+          FORCE="$INPUT_FORCE"
+          # 源清单或订阅队列比已发布的 status.json 更新时，也强制生成一次。
+          if [ "$FORCE" != "true" ]; then
+            src_ts=$(git log -1 --format=%ct -- sources/sources.json 2>/dev/null || echo 0)
+            feed_ts=$(git log -1 --format=%ct -- sources/feeds.json 2>/dev/null || echo 0)
+            api_ts=$(git log -1 --format=%ct -- api/status.json 2>/dev/null || echo 0)
+            : "${src_ts:=0}"; : "${feed_ts:=0}"; : "${api_ts:=0}"
+            if [ "$src_ts" -gt "$api_ts" ] || [ "$feed_ts" -gt "$api_ts" ]; then
+              FORCE=true
+              echo "源清单或源库有未发布的改动，强制生成一次"
+            fi
+          fi
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
+          ./bin/tvboxgen -force=$FORCE -interval=360h -workers=16 -timeout=10s -budget=240s -history=8 \
+            -owner="${GITHUB_REPOSITORY%%/*}" -repo="$REPO_NAME" -branch="$BRANCH_NAME"
+
+      - name: Commit and push
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A api sources
+          if git diff --staged --quiet; then
+            echo "no changes, nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore: 刷新视频源配置 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
+          git pull --rebase --autostash origin "$BRANCH_NAME"
+          git push origin "HEAD:$BRANCH_NAME"
