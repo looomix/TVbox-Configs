@@ -44,7 +44,7 @@ func main() {
 	overridesPath := flag.String("overrides", defaultOverrides, "manual overrides file")
 	livePath := flag.String("live", defaultLivePath, "live playlist list")
 	outDir := flag.String("out", "api", "output directory")
-	interval := flag.Duration("interval", 24*time.Hour, "minimum gap between two real updates")
+	interval := flag.Duration("interval", 360*time.Hour, "minimum gap between two real updates")
 	deepInterval := flag.Duration("deep-interval", 360*time.Hour, "minimum gap between full deep checks")
 	force := flag.Bool("force", false, "ignore the interval and run a full deep check now")
 	timeout := flag.Duration("timeout", 8*time.Second, "per request timeout")

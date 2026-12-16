@@ -558,10 +558,11 @@ func Run(sources []model.Source, workers int, timeout time.Duration, deadline ti
 	return RunMode(sources, workers, timeout, deadline, false, nil)
 }
 
-// RunMode is Run with a daily quick-check mode: sources that were ok on the
-// previous run are first probed with at most three request shapes; if that
+// RunMode is Run with an optional quick-check mode: sources that were ok on
+// the previous run are first probed with at most three request shapes; if that
 // fails (or the source was not ok before) the full verification runs so a
 // transient error never demotes a healthy source. prevOK is keyed by Source.ID.
+// The default 15-day workflow runs with quick=false.
 func RunMode(sources []model.Source, workers int, timeout time.Duration, deadline time.Time, quick bool, prevOK map[string]bool) []Result {
 	if workers < 1 {
 		workers = 1

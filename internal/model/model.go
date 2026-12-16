@@ -98,7 +98,7 @@ type Status struct {
 	Streak  int     `json:"streak"`
 	History []Check `json:"history"`
 
-	// Health metrics computed from History (30 days of daily checks).
+	// Health metrics computed from History (the last 30 checks).
 	SuccessRate float64  `json:"success_rate"`
 	Score       float64  `json:"score"`
 	Priority    int      `json:"priority"`
@@ -163,7 +163,7 @@ type Report struct {
 	Sources           []Status       `json:"sources"`
 }
 
-// StatPoint is one daily snapshot stored in api/stats.json.
+// StatPoint is one per-run snapshot stored in api/stats.json.
 type StatPoint struct {
 	Date         string `json:"date"`
 	UpdatedAt    string `json:"updated_at"`

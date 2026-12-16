@@ -4,25 +4,26 @@
 [![Update](https://github.com/looomix/TVbox-Configs/actions/workflows/update.yml/badge.svg)](https://github.com/looomix/TVbox-Configs/actions/workflows/update.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Aggregates public video source lists, deduplicates them, probes every endpoint and publishes multi-client configs. GitHub Actions runs a daily quick check and a full deep check every 15 days, regenerating `api/`.
+Aggregates 3 public video source lists, deduplicates them, probes every endpoint and publishes multi-client configs. GitHub Actions refreshes `api/` about once every 15 days.
 
-## Subscription links
+## Subscription links (with mirrors)
 
-| Client / Purpose | URL |
-| :-- | :-- |
-| TVBox / YSC | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json |
-| TVBox / YSC lite | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json |
-| TVBox / YSC multi-repo | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt |
-| MoonTV / LunaTV | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json |
-| LibreTV / EchoTV | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json |
-| OuonnkiTV / KVideo | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json |
-| Plain text list | https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt |
-| Live TV (embedded in every config) | https://live.hacks.tools/tv/iptv4.txt |
+| Client / Purpose | Raw | gh-proxy | jsDelivr | ghfast |
+| :-- | :-- | :-- | :-- | :-- |
+| TVBox / YSC | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) |
+| TVBox / YSC lite | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) |
+| TVBox / YSC multi-repo | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.txt) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) |
+| MoonTV / LunaTV | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/moontv.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) |
+| LibreTV / EchoTV | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/libretv.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) |
+| OuonnkiTV / KVideo | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/list.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) |
+| Plain text list | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/sources.txt) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) |
+| Live TV (embedded in every config) | [link](https://live.hacks.tools/tv/iptv4.txt) | - | - | - |
 
-If `raw.githubusercontent.com` is unreachable, prefix the URL with `https://gh-proxy.com/` or use `https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json`. All routes are listed in [api/mirror.json](api/mirror.json).
+More routes are listed in [api/mirror.json](api/mirror.json).
 
 ## Notes
 
+- Upstreams are limited to ziyuanzu, puppet680 cms-config and 25175 tvyuan (see [sources/feeds.json](sources/feeds.json)).
 - Only endpoints that pass verification (a real vod list with playable links) are published; every generated config embeds the live playlist above.
 - Sources marked "成人" or 🔞 are generated separately under `api/adult/` (plus `lite/`); their links are intentionally omitted here.
 - Source settings live in [sources/](sources/): `feeds.json`, `overrides.json`, `groups.json`, `live.json`.

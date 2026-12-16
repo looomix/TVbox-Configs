@@ -14,26 +14,8 @@
       "persistent": true
     },
     {
-      "name": "puppet680 KVideo-config",
-      "url": "https://raw.githubusercontent.com/puppet680/KVideo-config/main/KVideo-config.json",
-      "enabled": true,
-      "persistent": true
-    },
-    {
-      "name": "smallmain moontv-aggr-config",
-      "url": "https://raw.githubusercontent.com/smallmain/moontv-aggr-config/main/full.json",
-      "enabled": true,
-      "persistent": true
-    },
-    {
-      "name": "DaLongZhuaZi moontv-config",
-      "url": "https://raw.githubusercontent.com/DaLongZhuaZi/moontv-config/main/config.json",
-      "enabled": true,
-      "persistent": true
-    },
-    {
-      "name": "hailowell MoonTvConfig",
-      "url": "https://raw.githubusercontent.com/hailowell/MoonTvConfig/main/LunaTv-config.json",
+      "name": "25175 tvyuan",
+      "url": "https://raw.githubusercontent.com/25175/tvyuan/refs/heads/master/tvbox_full.json",
       "enabled": true,
       "persistent": true
     }

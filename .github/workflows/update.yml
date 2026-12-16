@@ -2,13 +2,13 @@ name: Update Configs
 
 on:
   schedule:
-    # Daily quick check at 00:00 Asia/Shanghai; the generator automatically runs
-    # a full deep check every 15 days (-deep-interval=360h).
-    - cron: '0 16 * * *'
+    # Every 15 days (1st/16th/31st at 00:00 Asia/Shanghai). The generator's
+    # -interval=360h guard skips a same-day/next-day run after a 31st.
+    - cron: '0 16 */15 * *'
   workflow_dispatch:
     inputs:
       force:
-        description: '强制立即全量深度更新（忽略间隔）'
+        description: '强制立即更新（忽略 15 天间隔）'
         type: boolean
         default: false
 
@@ -62,7 +62,7 @@ jobs:
           fi
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
           BRANCH_NAME="${GITHUB_REF_NAME:-main}"
-          ./bin/tvboxgen -force=$FORCE -interval=24h -deep-interval=360h \
+          ./bin/tvboxgen -force=$FORCE -interval=360h -deep-interval=360h \
             -workers=16 -timeout=10s -budget=300s -history=30 -blacklist-after=3 \
             -owner="${GITHUB_REPOSITORY%%/*}" -repo="$REPO_NAME" -branch="$BRANCH_NAME"
 

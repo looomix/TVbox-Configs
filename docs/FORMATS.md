@@ -38,5 +38,5 @@
 ### 状态与统计
 
 - `status.json`：`mode`（full/quick）、`deep_checked_at`、`next_deep_at`、`feeds[]`、`live[]`、`mirror_routes[]` 以及逐源状态。逐源新增：`success_rate`（最近 30 次）、`score`（成功率×100 − 延迟秒×2 + 可搜索 5）、`priority`（按分数排序）、`whitelisted`、`blacklisted`（连续失败 ≥3）、`first_seen`、`last_ok_at`、`aliases`。
-- `stats.json`：每日快照（最多 90 天），包含源数量、均值延迟、上游/直播可用数与成人/普通站点数。
+- `stats.json`：每次运行快照（最多保留 90 次），包含源数量、均值延迟、上游/直播可用数与成人/普通站点数。
 - 自动黑名单的源会从所有订阅配置中剔除，但仍保留在 `status.json`，探活恢复（state=ok 且 streak 清零）后自动回归。

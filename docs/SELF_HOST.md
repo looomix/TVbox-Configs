@@ -11,7 +11,7 @@
 ```bash
 go build -o bin/tvboxgen ./cmd/tvboxgen
 ./bin/tvboxgen -force                # 全量：抓取、探活、校验直播、生成 api/
-./bin/tvboxgen                       # 按 -interval / -deep-interval 自动决定 quick/full
+./bin/tvboxgen                       # 默认 360h 间隔，首次/到期时执行全量检查
 ./bin/tvboxgen -feed-only            # 只抓取上游并更新 sources/sources.json
 ```
 
@@ -27,7 +27,7 @@ go build -o bin/tvboxgen ./cmd/tvboxgen
 | `-overrides` | `sources/overrides.json` | 增删/屏蔽/补丁 |
 | `-live` | `sources/live.json` | 直播源列表 |
 | `-out` | `api` | 输出目录 |
-| `-interval` | `24h` | 距上次更新不足该间隔则跳过（`-force` 忽略） |
+| `-interval` | `360h` | 距上次更新不足该间隔则跳过（`-force` 忽略） |
 | `-deep-interval` | `360h` | 两次全量深检的最大间隔 |
 | `-timeout` / `-workers` / `-budget` | `8s` / `24` / `240s` | 单请求超时、并发、总预算（0 不限制） |
 | `-history` | `30` | 每源保留的检查历史点数，用于成功率/评分 |
@@ -51,7 +51,7 @@ docker run --rm -v "$PWD:/workspace" -w /workspace tvboxgen -force -workers=16 -
 
 仓库自带：
 
-- `.github/workflows/update.yml`：每日 00:00（北京时间）轻量巡检，满 15 天自动全量深检；提交 `api/` 与 `sources/`，并上传 14 天 API 快照。
+- `.github/workflows/update.yml`：每月 1/16/31 日附近（约每 15 天）全量更新一次，不再每日巡检；提交 `api/` 与 `sources/`，并上传 14 天 API 快照。
 - `.github/workflows/ci.yml`：PR/push 时执行 gofmt、vet、`go test -race`、build、JSON 校验。
 - `.github/workflows/release.yml`：推送 `v*` 标签时构建 Linux/macOS/Windows 二进制并发布 Release 与 `SHA256SUMS.txt`。
 
