@@ -21,6 +21,7 @@ func testReport(stamp string) *model.Report {
 		Sources: []model.Status{
 			{Name: "甲站", API: "https://a.example.com/api.php/provide/vod", Group: "动漫", Enabled: true, State: "ok", LatencyMs: 88, Vods: 20, Searchable: true},
 			{Name: "乙站", API: "https://b.example.com/api.php/provide/vod", Group: "综合", Enabled: true, State: "limited", LatencyMs: 0},
+			{Name: "丙站", API: "https://c.example.com/api.php/provide/vod", Group: "成人", Enabled: true, State: "ok", LatencyMs: 60, Vods: 15, Searchable: true},
 		},
 	}
 }
@@ -28,7 +29,11 @@ func testReport(stamp string) *model.Report {
 func TestWriteArtifactsFilesStayInSync(t *testing.T) {
 	dir := t.TempDir()
 	stamp := "2026-11-30T09:00:00Z"
-	if err := writeArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(stamp)); err != nil {
+	if err := writeArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(stamp), false); err != nil {
+		t.Fatal(err)
+	}
+	adultDir := filepath.Join(dir, "adult")
+	if err := writeArtifacts(adultDir, "looomix", "TVbox-Configs", "main", testReport(stamp), true); err != nil {
 		t.Fatal(err)
 	}
 	read := func(name string) string {
@@ -76,11 +81,26 @@ func TestWriteArtifactsFilesStayInSync(t *testing.T) {
 
 	// Only the verified source may reach any published artifact.
 	tvbox := read("tvbox.json")
-	if strings.Contains(tvbox, "b.example.com") || !strings.Contains(tvbox, "a.example.com") {
+	if strings.Contains(tvbox, "b.example.com") || strings.Contains(tvbox, "c.example.com") || !strings.Contains(tvbox, "a.example.com") {
 		t.Fatalf("tvbox.json published the wrong set: %s", tvbox)
 	}
 	if strings.Contains(read("sources.txt"), "b.example.com") {
 		t.Fatalf("sources.txt published an unverified source")
+	}
+	// Adult sources live in the separate adult directory with their own links.
+	adultTVBox, err := os.ReadFile(filepath.Join(adultDir, "tvbox.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(adultTVBox), "c.example.com") || strings.Contains(string(adultTVBox), "a.example.com") || strings.Contains(string(adultTVBox), "b.example.com") {
+		t.Fatalf("adult tvbox.json published the wrong set: %s", adultTVBox)
+	}
+	adultMirror, err := os.ReadFile(filepath.Join(adultDir, "mirror.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(adultMirror), "api/adult/tvbox.json") || strings.Contains(string(adultMirror), "github.io") {
+		t.Fatalf("adult mirror.json has wrong links: %s", adultMirror)
 	}
 	var healthy model.Healthy
 	if err := json.Unmarshal([]byte(read("healthy.json")), &healthy); err != nil {
@@ -99,7 +119,10 @@ func TestWriteArtifactsFilesStayInSync(t *testing.T) {
 	// A later publish must change both entry files, so git shows one coherent
 	// refresh across every artifact instead of stale timestamps.
 	next := "2026-12-01T09:00:00Z"
-	if err := writeArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(next)); err != nil {
+	if err := writeArtifacts(dir, "looomix", "TVbox-Configs", "main", testReport(next), false); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeArtifacts(adultDir, "looomix", "TVbox-Configs", "main", testReport(next), true); err != nil {
 		t.Fatal(err)
 	}
 	if second := read("index.json"); second == firstIndex || !strings.Contains(second, next) {

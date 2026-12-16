@@ -16,6 +16,6 @@ If `raw.githubusercontent.com` is unreachable, prefix the URL with `https://gh-p
 
 ## Notes
 
-- Only endpoints that pass verification (a real vod list with playable links) are published; the "adult" group is excluded by default.
+- Only endpoints that pass verification (a real vod list with playable links) are published; sources marked "成人" or 🔞 are generated separately under `api/adult/` and their links are not listed here.
 - Upstream lists live in `sources/feeds.json`; each run fetches, deduplicates, probes and regenerates everything under `api/`.
 - This project is a config text generator. It does not store or proxy any audio/video content. Read the [Disclaimer](DISCLAIMER_EN.md) ([中文](DISCLAIMER.md)) before use.

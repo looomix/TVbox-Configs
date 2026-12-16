@@ -40,13 +40,7 @@ func main() {
 	feedOnly := flag.Bool("feed-only", false, "only merge feeds into sources.json, do not probe")
 	probeURL := flag.String("probe", "", "probe one api url only and exit")
 	probeOut := flag.String("probe-out", "", "write the single probe result to this json file")
-	allowAdult := flag.Bool("allow-adult", false, "publish sources grouped 成人 as well (default: excluded)")
 	flag.Parse()
-
-	// Restricted groups stay in sources.json but never reach a client artifact
-	// unless the operator explicitly asks for it, here or via the environment a
-	// fork's workflow can set.
-	gen.IncludeAdult = *allowAdult || strings.TrimSpace(os.Getenv("TVBOX_ALLOW_ADULT")) == "1"
 
 	start := time.Now()
 	rel := func(name string) string { return filepath.Join(*outDir, name) }
@@ -132,12 +126,28 @@ func main() {
 	// one entry per endpoint: the link decides, display names are never merged
 	allList, dup := gen.Dedupe(kept)
 
+	// 同一接口可能只在部分上游被标为 🔞/NSFW：只要任一来源标注为成人，
+	// 合并后仍归入成人分组，避免去重保留的第一条（未标图标）把它降回综合。
+	adultKeys := make(map[string]bool)
+	for _, s := range kept {
+		if gen.IsAdultGroup(s.Group) {
+			adultKeys[gen.NormalizeAPI(s.API)] = true
+		}
+	}
+
 	// Re-classify scraped sources on every run so entries already stored in
 	// sources.json pick up the current buckets. Manual entries keep whatever
-	// group the user set; nothing is removed or excluded at this stage.
+	// group the user set; an adult source is never downgraded back to 综合.
 	for i := range allList {
+		if adultKeys[gen.NormalizeAPI(allList[i].API)] {
+			allList[i].Group = "成人"
+			continue
+		}
 		if allList[i].Origin == "feed" {
-			allList[i].Group = feed.GroupFor(allList[i].Name)
+			g := feed.GroupFor(allList[i].Name)
+			if g != "综合" || !gen.IsAdultGroup(allList[i].Group) {
+				allList[i].Group = g
+			}
 		}
 	}
 
@@ -231,9 +241,14 @@ func main() {
 	}
 	rep.DurationMs = time.Since(probeStart).Milliseconds()
 
-	sites := gen.SitesOf(rep)
-	if err := writeArtifacts(*outDir, *owner, *repo, *branch, rep); err != nil {
+	if err := writeArtifacts(*outDir, *owner, *repo, *branch, rep, false); err != nil {
 		fmt.Printf("write artifacts: %v\n", err)
+		os.Exit(1)
+	}
+	// Adult sources are not restricted; they are published into their own
+	// directory with their own link, separate from the main subscription files.
+	if err := writeArtifacts(filepath.Join(*outDir, "adult"), *owner, *repo, *branch, rep, true); err != nil {
+		fmt.Printf("write adult artifacts: %v\n", err)
 		os.Exit(1)
 	}
 	if err := gen.WriteJSON(rel("status.json"), rep); err != nil {
@@ -241,17 +256,8 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("done: %d verified / %d unverified / %d dead, %d sites published, %.1fs total\n",
-		rep.Alive, rep.Unverified, rep.Dead, len(sites), time.Since(start).Seconds())
-	if !gen.IncludeAdult {
-		held := 0
-		for _, s := range rep.Sources {
-			if gen.Restricted(s.Group) {
-				held++
-			}
-		}
-		fmt.Printf("restricted: %d 成人 entries kept in sources.json, none published\n", held)
-	}
+	fmt.Printf("done: %d verified / %d unverified / %d dead, %d sites + %d adult sites published, %.1fs total\n",
+		rep.Alive, rep.Unverified, rep.Dead, len(gen.SitesOf(rep)), len(gen.AdultSitesOf(rep)), time.Since(start).Seconds())
 	if reasons := reasonSummary(rep); reasons != "" {
 		fmt.Printf("not-ok reasons: %s\n", reasons)
 	}
@@ -415,10 +421,20 @@ func repoDefaults() (owner, repo, branch string) {
 	return owner, repo, branch
 }
 
-// writeArtifacts renders every published file from one verified report, so all
-// artifacts of a run describe exactly the same set of sites.
-func writeArtifacts(outDir, owner, repo, branch string, rep *model.Report) error {
+// writeArtifacts renders every published file of one bucket (general or adult)
+// from one verified report, so all artifacts of a run describe exactly the same
+// set of sites.
+func writeArtifacts(outDir, owner, repo, branch string, rep *model.Report, adult bool) error {
 	sites := gen.SitesOf(rep)
+	urlPrefix := "api/"
+	multiTitle := "# TVbox-Configs 多仓入口（名称,单仓配置地址）\n"
+	indexName := "TVbox-Configs 订阅总入口"
+	if adult {
+		sites = gen.AdultSitesOf(rep)
+		urlPrefix = "api/adult/"
+		multiTitle = "# TVbox-Configs 成人分组多仓入口（名称,单仓配置地址）\n"
+		indexName = "TVbox-Configs 成人分组订阅入口"
+	}
 	for name, v := range gen.Artifacts(sites) {
 		if err := gen.WriteJSON(filepath.Join(outDir, name), v); err != nil {
 			return err
@@ -431,9 +447,9 @@ func writeArtifacts(outDir, owner, repo, branch string, rep *model.Report) error
 	// the JSON index. Each line is "<name>,<config url>". The comment carries
 	// the publish time so the file is refreshed together with the other
 	// artifacts and users can tell whether their subscription is stale.
-	mirrors := mirror.List(owner, repo, branch, "api/tvbox.json")
+	mirrors := mirror.List(owner, repo, branch, urlPrefix+"tvbox.json")
 	var multi strings.Builder
-	multi.WriteString("# TVbox-Configs 多仓入口（名称,单仓配置地址）\n")
+	multi.WriteString(multiTitle)
 	stamp := strings.TrimSuffix(strings.ReplaceAll(rep.UpdatedAt, "T", " "), "Z")
 	multi.WriteString("# 更新于 " + stamp + " UTC\n")
 	for _, m := range mirrors {
@@ -445,7 +461,7 @@ func writeArtifacts(outDir, owner, repo, branch string, rep *model.Report) error
 	if err := gen.WriteText(filepath.Join(outDir, "tvbox.txt"), multi.String()); err != nil {
 		return err
 	}
-	if err := gen.WriteJSON(filepath.Join(outDir, "healthy.json"), gen.Healthy(rep, rep.UpdatedAt)); err != nil {
+	if err := gen.WriteJSON(filepath.Join(outDir, "healthy.json"), gen.Healthy(rep, rep.UpdatedAt, sites)); err != nil {
 		return err
 	}
 
@@ -459,11 +475,11 @@ func writeArtifacts(outDir, owner, repo, branch string, rep *model.Report) error
 	}
 	groups := make([]model.MirrorGroup, 0, len(files))
 	for _, f := range files {
-		groups = append(groups, mirror.Group(owner, repo, branch, "api/"+f.file, gen.Labels[f.file], f.kind))
+		groups = append(groups, mirror.Group(owner, repo, branch, urlPrefix+f.file, gen.Labels[f.file], f.kind))
 	}
 	mf := &model.MirrorFile{UpdatedAt: rep.UpdatedAt, Files: groups}
 	if err := gen.WriteJSON(filepath.Join(outDir, "mirror.json"), mf); err != nil {
 		return err
 	}
-	return gen.WriteJSON(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, "api/tvbox.json", rep.UpdatedAt))
+	return gen.WriteJSON(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, urlPrefix+"tvbox.json", rep.UpdatedAt, indexName))
 }

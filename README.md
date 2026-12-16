@@ -18,6 +18,6 @@ TVBox / 影视仓：设置 → 配置地址，粘贴 `api/tvbox.json` 的链接�
 
 ## 说明
 
-- 仅探活通过（返回真实片单与可播链接）的源进入订阅；「成人」分组默认不发布。
+- 仅探活通过（返回真实片单与可播链接）的源进入订阅；标注为「成人」或 🔞 的源单独输出在 `api/adult/` 目录，本页不列出其链接。
 - 上游清单维护在 `sources/feeds.json`，每次运行自动抓取、去重、探活并重新生成 `api/` 下全部文件：[tvbox.json](api/tvbox.json)、[moontv.json](api/moontv.json)、[list.json](api/list.json)、[sources.txt](api/sources.txt)、[healthy.json](api/healthy.json)。
 - 项目是配置文本生成器，不存储、不代理任何音视频内容。使用前请阅读 [免责声明](DISCLAIMER.md)（[English](DISCLAIMER_EN.md)）。

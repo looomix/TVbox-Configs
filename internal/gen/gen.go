@@ -91,35 +91,29 @@ func keyOf(id, name, api string, used map[string]bool, strict bool) string {
 	return k
 }
 
-// restrictedGroups lists the group labels that must not reach a client-facing
-// artifact by default. A ready-to-import config carrying adult endpoints is a
-// distribution act, so the safe default is to keep those entries in the source
-// library only, where they stay editable but are never published.
-var restrictedGroups = map[string]bool{
-	"成人": true,
+// IsAdultGroup reports whether a group label belongs to the adult bucket.
+// Adult sources are not restricted: they are published with the same probe
+// rules, into a separate directory and subscription link.
+func IsAdultGroup(group string) bool {
+	return strings.TrimSpace(group) == "成人"
 }
 
-// IncludeAdult lifts the default exclusion. It is set once from the command
-// line (-allow-adult) or TVBOX_ALLOW_ADULT=1; packages that never call it get
-// the safe behaviour.
-var IncludeAdult bool
-
-// Restricted reports whether a group label is excluded from published artifacts.
-func Restricted(group string) bool {
-	if IncludeAdult {
-		return false
-	}
-	return restrictedGroups[strings.TrimSpace(group)]
-}
-
-// SitesOf builds the site list shared by every published format: only sources
-// that were positively verified (state ok) are included, and restricted groups
-// are dropped unless the operator opted in. status.json keeps the full picture
-// for the admin page, so nothing is lost from the source library.
+// SitesOf builds the general (non-adult) site list shared by every published
+// format: only sources that were positively verified (state ok) are included.
+// status.json keeps the full picture, so nothing is lost from the source library.
 func SitesOf(rep *model.Report) []model.Site {
+	return sitesOf(rep, false)
+}
+
+// AdultSitesOf builds the verified adult site list published under api/adult/.
+func AdultSitesOf(rep *model.Report) []model.Site {
+	return sitesOf(rep, true)
+}
+
+func sitesOf(rep *model.Report, adult bool) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !Restricted(s.Group) {
+		if s.Enabled && s.State == "ok" && IsAdultGroup(s.Group) == adult {
 			list = append(list, s)
 		}
 	}
@@ -153,10 +147,10 @@ func SitesOf(rep *model.Report) []model.Site {
 	return sites
 }
 
-// Healthy renders api/healthy.json from the verified entries. Sorted by
-// latency, so a script can take the first N without parsing the full report.
-func Healthy(rep *model.Report, updatedAt string) *model.Healthy {
-	sites := SitesOf(rep)
+// Healthy renders a healthy.json from the verified entries of one bucket.
+// Sorted by latency, so a script can take the first N without parsing the
+// full report.
+func Healthy(rep *model.Report, updatedAt string, sites []model.Site) *model.Healthy {
 	byAPI := make(map[string]model.Status, len(rep.Sources))
 	for _, s := range rep.Sources {
 		byAPI[s.API] = s

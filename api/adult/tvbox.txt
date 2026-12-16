@@ -1,0 +1,6 @@
+# TVbox-Configs 成人分组多仓入口（名称,单仓配置地址）
+# 更新于 2026-12-16 03:56:04 UTC
+ghproxy 加速,https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
+gh-proxy 加速,https://gh-proxy.org/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
+ghfast 加速,https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
+Raw 直连,https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json

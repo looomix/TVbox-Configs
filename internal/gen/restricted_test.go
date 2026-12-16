@@ -6,8 +6,8 @@ import (
 	"github.com/looomix/tvbox-configs/internal/model"
 )
 
-// adultReport mixes one publishable source with two restricted ones, one of
-// which is the only entry that would otherwise be verified and enabled.
+// adultReport mixes one general source with adult ones, including one dead
+// entry and one group label padded with spaces.
 func adultReport() *model.Report {
 	return &model.Report{Sources: []model.Status{
 		{Name: "甲站", API: "https://a.example.com/api.php/provide/vod", Group: "综合", Enabled: true, State: "ok"},
@@ -17,36 +17,27 @@ func adultReport() *model.Report {
 	}}
 }
 
-func TestSitesOfHoldsRestrictedGroups(t *testing.T) {
-	IncludeAdult = false
-	t.Cleanup(func() { IncludeAdult = false })
-
-	sites := SitesOf(adultReport())
-	if len(sites) != 1 {
-		t.Fatalf("published %d sites, want 1: %+v", len(sites), sites)
+func TestSitesOfSplitsAdultIntoOwnBucket(t *testing.T) {
+	general := SitesOf(adultReport())
+	if len(general) != 1 || general[0].Group != "综合" {
+		t.Fatalf("general sites = %+v, want only 综合", general)
 	}
-	if sites[0].Group != "综合" || sites[0].API != "https://a.example.com/api.php/provide/vod" {
-		t.Fatalf("wrong survivor: %+v", sites[0])
+	adult := AdultSitesOf(adultReport())
+	if len(adult) != 2 {
+		t.Fatalf("adult sites = %d, want 2: %+v", len(adult), adult)
 	}
-}
-
-func TestSitesOfIncludesRestrictedGroupsWhenOptedIn(t *testing.T) {
-	IncludeAdult = true
-	t.Cleanup(func() { IncludeAdult = false })
-
-	// The dead 成人 entry still stays out: only verified sources publish.
-	sites := SitesOf(adultReport())
-	if len(sites) != 3 {
-		t.Fatalf("published %d sites, want 3: %+v", len(sites), sites)
+	for _, s := range adult {
+		if s.Group != "成人" {
+			t.Fatalf("adult site has wrong group: %+v", s)
+		}
 	}
 }
 
-func TestRestrictedNormalizesWhitespace(t *testing.T) {
-	IncludeAdult = false
+func TestIsAdultGroupNormalizesWhitespace(t *testing.T) {
 	cases := map[string]bool{"成人": true, " 成人 ": true, "综合": false, "": false, "NSFW": false}
 	for group, want := range cases {
-		if got := Restricted(group); got != want {
-			t.Fatalf("Restricted(%q) = %v, want %v", group, got, want)
+		if got := IsAdultGroup(group); got != want {
+			t.Fatalf("IsAdultGroup(%q) = %v, want %v", group, got, want)
 		}
 	}
 }

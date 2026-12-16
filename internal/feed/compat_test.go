@@ -7,7 +7,7 @@ import (
 func TestNormalizeFeedURL(t *testing.T) {
 	cases := map[string]string{
 		"https://github.com/puppet680/cms-config/blob/main/full_status.json": "https://raw.githubusercontent.com/puppet680/cms-config/main/full_status.json",
-		"https://github.com/loonature/box/raw/main/20260610.json":              "https://raw.githubusercontent.com/loonature/box/main/20260610.json",
+		"https://github.com/loonature/box/raw/main/20260610.json":            "https://raw.githubusercontent.com/loonature/box/main/20260610.json",
 		"https://raw.githubusercontent.com/a/b/main/x.json":                  "https://raw.githubusercontent.com/a/b/main/x.json",
 		"https://github.com/a/b/tree/main":                                   "https://github.com/a/b/tree/main",
 	}
@@ -40,6 +40,23 @@ func TestParsePipeWithExtraColumns(t *testing.T) {
 	}
 }
 
+// 🔞 is stripped from display names, so classification must happen on the raw
+// upstream label; NSFW categories must also survive a generic display name.
+func TestParseAdultMarkersBeforeCleaning(t *testing.T) {
+	got := Parse([]byte(`[{"name":"🔞155-资源","url":"https://a.example.com/api.php/provide/vod","category":"General"}]`))
+	if len(got) != 1 || got[0].Group != "成人" || got[0].Name != "155-" {
+		t.Fatalf("adult icon parse = %+v", got)
+	}
+	got = Parse([]byte(`[{"name":"普通站","url":"https://b.example.com/api.php/provide/vod","category":"NSFW"}]`))
+	if len(got) != 1 || got[0].Group != "成人" {
+		t.Fatalf("NSFW category parse = %+v", got)
+	}
+	got = Parse([]byte(`{"api_site":{"kxgav":{"name":"普通站","api":"https://c.example.com/api.php/provide/vod"}}}`))
+	if len(got) != 1 || got[0].Group != "成人" {
+		t.Fatalf("adult map key parse = %+v", got)
+	}
+}
+
 func TestParseStringBooleanDisabled(t *testing.T) {
 	body := `[{"name":"one","url":"https://a.com/api.php/provide/vod","isEnabled":"false"},{"name":"two","url":"https://b.com/api.php/provide/vod","enabled":1}]`
 	got := Parse([]byte(body))
@@ -55,6 +72,9 @@ func TestGroupFor(t *testing.T) {
 		"动漫花园":      "动漫",
 		"体育直播":      "体育",
 		"普通影视":      "综合",
+		"🔞155-资源":   "成人",
+		"🔞-老色逼-":    "成人",
+		"某站 - NSFW": "成人",
 	}
 	for name, want := range cases {
 		if got := GroupFor(name); got != want {

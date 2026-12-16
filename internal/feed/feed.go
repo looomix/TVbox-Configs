@@ -121,6 +121,7 @@ type item struct {
 	URL      string `json:"url"`
 	API      string `json:"api"`
 	BaseURL  string `json:"baseUrl"`
+	Category string `json:"category"`
 	Type     int    `json:"type"`
 	Ext      any    `json:"ext"`
 	Enabled  any    `json:"enabled"`
@@ -205,7 +206,7 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 			if !usableURL(api) {
 				continue
 			}
-			out = append(out, source(it.label(), api))
+			out = append(out, sourceWith(it.label(), it.Key, it.Category, api))
 		}
 		return out
 	}
@@ -252,7 +253,7 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 					if label == "" {
 						label = key
 					}
-					out = append(out, source(label, api))
+					out = append(out, sourceWith(label, key, it.Category, api))
 				}
 				return out, true
 			}
@@ -318,11 +319,26 @@ func usableURL(raw string) bool {
 }
 
 func source(name, api string) model.Source {
+	return sourceWith(name, "", "", api)
+}
+
+// sourceWith classifies before cleaning the display name: markers such as 🔞
+// and MoonTV map keys are stripped by cleanName, so they must be checked on
+// the raw upstream labels.
+func sourceWith(name, key, category, api string) model.Source {
+	rawName := strings.TrimSpace(name)
+	if rawName == "" {
+		rawName = strings.TrimSpace(key)
+	}
+	group := GroupFor(rawName)
+	if group != "成人" && (GroupFor(key) == "成人" || GroupFor(category) == "成人") {
+		group = "成人"
+	}
 	name = cleanName(name, api)
 	return model.Source{
 		Name:    name,
 		API:     api,
-		Group:   GroupFor(name),
+		Group:   group,
 		Enabled: true,
 		Origin:  "feed",
 	}
@@ -358,16 +374,21 @@ func cleanName(name, api string) string {
 	return name
 }
 
-// GroupFor gives the admin page useful buckets. Mature sources are only
-// labelled, never removed or excluded from the published configs — the user
-// decides what to watch. The label lets people filter them out in one click.
+// GroupFor classifies a source label. Adult markers (成人 / NSFW / 🔞 and the
+// well-known adult station names) are checked first, because those entries are
+// published into the separate adult directory.
 func GroupFor(name string) string {
 	lower := strings.ToLower(name)
+	// 🔞 is not a letter and is stripped by cleanName, keep it in the marker list
+	// for callers that pass raw upstream names.
+	if strings.Contains(lower, "🔞") {
+		return "成人"
+	}
 	groups := []struct {
 		words []string
 		group string
 	}{
-		{[]string{"nsfw", "成人", "福利", "番号", "麻豆", "杏吧", "黑料", "老色", "色猫", "aivin"}, "成人"},
+		{[]string{"nsfw", "成人", "福利", "番号", "麻豆", "杏吧", "黑料", "老色", "色猫", "aivin", "kxgav", "souav"}, "成人"},
 		{[]string{"动漫", "动画", "番剧", "二次元"}, "动漫"},
 		{[]string{"综艺", "真人秀"}, "综艺"},
 		{[]string{"短剧", "微短剧"}, "短剧"},

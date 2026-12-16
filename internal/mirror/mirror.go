@@ -34,14 +34,14 @@ func Group(owner, repo, branch, file, label, kind string) model.MirrorGroup {
 
 // Index is the public entry point: it carries the publish time and every route
 // of the TVBox config, matching the multi-repo TXT and mirror.json exactly.
-func Index(owner, repo, branch, file, updatedAt string) *model.Index {
+func Index(owner, repo, branch, file, updatedAt, name string) *model.Index {
 	ms := List(owner, repo, branch, file)
 	urls := make([]model.IndexEntry, 0, len(ms))
 	for _, m := range ms {
 		urls = append(urls, model.IndexEntry{Name: m.Name, URL: m.URL})
 	}
 	return &model.Index{
-		Name:      "TVbox-Configs 订阅总入口",
+		Name:      name,
 		UpdatedAt: updatedAt,
 		Urls:      urls,
 	}
