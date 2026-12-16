@@ -1,14 +1,14 @@
 {
   "name": "TVbox-Configs 成人分组精简订阅入口",
-  "updated_at": "2026-12-16T05:47:44Z",
+  "updated_at": "2026-12-16T06:18:34Z",
   "urls": [
-    {
-      "name": "jsDelivr CDN",
-      "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/tvbox.json"
-    },
     {
       "name": "Raw 直连",
       "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json"
+    },
+    {
+      "name": "jsDelivr CDN",
+      "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/lite/tvbox.json"
     },
     {
       "name": "gh-proxy 加速",

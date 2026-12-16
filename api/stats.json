@@ -3,16 +3,16 @@
   "points": [
     {
       "date": "2026-12-16",
-      "updated_at": "2026-12-16T05:47:44Z",
-      "total": 143,
-      "alive": 99,
-      "unverified": 43,
-      "dead": 1,
-      "general_sites": 69,
-      "adult_sites": 30,
-      "avg_latency_ms": 564,
-      "feeds_ok": 6,
-      "feeds_total": 6,
+      "updated_at": "2026-12-16T06:18:34Z",
+      "total": 164,
+      "alive": 110,
+      "unverified": 52,
+      "dead": 2,
+      "general_sites": 84,
+      "adult_sites": 26,
+      "avg_latency_ms": 666,
+      "feeds_ok": 3,
+      "feeds_total": 3,
       "live_ok": 1,
       "live_total": 1
     }

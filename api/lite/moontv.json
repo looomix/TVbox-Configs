@@ -2,7 +2,7 @@
   "cache_time": 7200,
   "api_site": {
     "1542191172327c08": {
-      "name": "建安",
+      "name": "67msvv 影视 建安",
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "detail": "http://154.219.117.232:9981"
     },
@@ -21,6 +21,11 @@
       "api": "https://api.apibdzy.com/api.php/provide/vod",
       "detail": "https://api.apibdzy.com"
     },
+    "apichangzhangtvcd39": {
+      "name": "1447msxn--6orr3pi6g9uu 厂长二号",
+      "api": "https://api.changzhang.tv/api.php/provide/vod/",
+      "detail": "https://api.changzhang.tv"
+    },
     "apiffzyapicom18ee": {
       "name": "非凡 (api.ffzyapi.com 2)",
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
@@ -31,19 +36,29 @@
       "api": "https://api.guangsuapi.com/api.php/provide/vod",
       "detail": "https://api.guangsuapi.com"
     },
+    "apiheiapicc7db8": {
+      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "api": "https://api.heiapi.cc/api.php/provide/vod/",
+      "detail": "https://api.heiapi.cc"
+    },
+    "apijulianglive84c8": {
+      "name": "67msvv 影视 巨量",
+      "api": "https://api.juliang.live/api/provide/vod/",
+      "detail": "https://api.juliang.live"
+    },
     "apiukuapi88com5c8f": {
       "name": "U酷影视",
       "api": "https://api.ukuapi88.com/api.php/provide/vod",
       "detail": "https://api.ukuapi88.com"
     },
     "apiwujinapiccd14a": {
-      "name": "wujinapi无尽",
+      "name": "213ms我的 无尽CC",
       "api": "https://api.wujinapi.cc/api.php/provide/vod",
       "detail": "https://api.wujinapi.cc"
     },
     "apiwujinapicom6886": {
-      "name": "无尽影视",
-      "api": "https://api.wujinapi.com/api.php/provide/vod",
+      "name": "67msvv 影视 无尽",
+      "api": "https://api.wujinapi.com/api.php/provide/vod/",
       "detail": "https://api.wujinapi.com"
     },
     "apiwujinapime5b17": {
@@ -52,9 +67,14 @@
       "detail": "https://api.wujinapi.me"
     },
     "apiwujinapinet6c23": {
-      "name": "无尽资源3",
+      "name": "213ms我的 无尽NET",
       "api": "https://api.wujinapi.net/api.php/provide/vod",
       "detail": "https://api.wujinapi.net"
+    },
+    "apiyyzytvvip53cf": {
+      "name": "1447msxn--6orr3pi6g9uu 优质采集",
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "detail": "https://api.yyzy-tv.vip"
     },
     "apiyyzytvvip7720": {
       "name": "优质库1080zyk",
@@ -66,10 +86,30 @@
       "api": "https://api.zuidapi.com/api.php/provide/vod",
       "detail": "https://api.zuidapi.com"
     },
+    "bfxoxowin86cisyapcom735d": {
+      "name": "213ms我的 暴风资源2",
+      "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
+      "detail": "http://bf.xoxowin86cisyap.com"
+    },
+    "bfzy2tv1e6f": {
+      "name": "1447msxn--6orr3pi6g9uu 暴风镜像",
+      "api": "https://bfzy2.tv/api.php/provide/vod/",
+      "detail": "https://bfzy2.tv"
+    },
     "bhziyuancom9ae9": {
       "name": "百花",
       "api": "https://bhziyuan.com/api.php/provide/vod",
       "detail": "https://bhziyuan.com"
+    },
+    "bybfzyapicom847b": {
+      "name": "204ms5 暴风影视",
+      "api": "http://by.bfzyapi.com/api.php/provide/vod/at/xml",
+      "detail": "http://by.bfzyapi.com"
+    },
+    "caijijjzyapicom63e2": {
+      "name": "1447msxn--6orr3pi6g9uu 巨量",
+      "api": "http://caiji.jjzyapi.com/api.php/provide/vod/",
+      "detail": "http://caiji.jjzyapi.com"
     },
     "caijimoduapiccc774": {
       "name": "魔都动漫",
@@ -77,14 +117,24 @@
       "detail": "https://caiji.moduapi.cc"
     },
     "cdndzzyapicom33ca": {
-      "name": "大众资源采集接口",
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "name": "101msapple 大众",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/",
       "detail": "https://cdn.dzzyapi.com"
     },
-    "dadiapicomc875": {
-      "name": "大地",
-      "api": "https://dadiapi.com/api.php",
-      "detail": "https://dadiapi.com"
+    "ddjzcbedxyz7f20": {
+      "name": "1447msxn--6orr3pi6g9uu DD",
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod/",
+      "detail": "https://dd.jzcbed.xyz"
+    },
+    "dyttzy5tv1555": {
+      "name": "1447msxn--6orr3pi6g9uu 天堂弹幕",
+      "api": "http://dyttzy5.tv/api.php/provide/vod/",
+      "detail": "http://dyttzy5.tv"
+    },
+    "ffzytv69cd": {
+      "name": "67msvv 影视 非凡直连",
+      "api": "http://ffzy.tv/api.php/provide/vod/",
+      "detail": "http://ffzy.tv"
     },
     "fqzyme3689": {
       "name": "番茄",
@@ -96,15 +146,15 @@
       "api": "https://haohuazy.com/api.php/provide/vod",
       "detail": "https://haohuazy.com"
     },
+    "hhzyapicom0fd9": {
+      "name": "豪华 (hhzyapi.com 2)",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "detail": "https://hhzyapi.com"
+    },
     "hongniuzy2comc32e": {
       "name": "红牛",
       "api": "http://hongniuzy2.com/api.php/provide/vod",
       "detail": "http://hongniuzy2.com"
-    },
-    "hongniuzy3com086d": {
-      "name": "红牛 (hongniuzy3.com 3)",
-      "api": "https://www.hongniuzy3.com/api.php/provide/vod",
-      "detail": "https://www.hongniuzy3.com"
     },
     "hsckzy888comc558": {
       "name": "X色仓库",
@@ -112,8 +162,8 @@
       "detail": "https://hsckzy888.com"
     },
     "huyaapicom6b2c": {
-      "name": "虎牙 (huyaapi.com 2)",
-      "api": "https://www.huyaapi.com/api.php/provide/vod/at/json",
+      "name": "382ms123 虎牙",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
       "detail": "https://www.huyaapi.com"
     },
     "huyazynet1b8a": {
@@ -131,25 +181,35 @@
       "api": "https://jipinvip1.com/api.php/provide/vod",
       "detail": "https://jipinvip1.com"
     },
-    "maoyanzycom804e": {
-      "name": "猫眼 (maoyanzy.com 2)",
-      "api": "https://maoyanzy.com/api.php/provide/vod",
-      "detail": "https://maoyanzy.com"
+    "jisuziyuancom1d11": {
+      "name": "1447msxn--6orr3pi6g9uu 极速二号",
+      "api": "http://www.jisuziyuan.com/api.php/provide/vod/",
+      "detail": "http://www.jisuziyuan.com"
+    },
+    "jyzyapicomf2b1": {
+      "name": "金鹰",
+      "api": "https://jyzyapi.com/provide/vod",
+      "detail": "https://jyzyapi.com"
+    },
+    "lzizy8com7bd7": {
+      "name": "1447msxn--6orr3pi6g9uu 量子二号",
+      "api": "https://lzizy8.com/api.php/provide/vod/",
+      "detail": "https://lzizy8.com"
     },
     "mdzyapicomf19e": {
       "name": "魔都",
       "api": "https://www.mdzyapi.com/api.php/provide/vod",
       "detail": "https://www.mdzyapi.com"
     },
-    "pzv88qzzio7c56": {
-      "name": "艾旦影视",
-      "api": "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod",
-      "detail": "https://pz.v88.qzz.io"
+    "qlyscc7ece": {
+      "name": "1447msxn--6orr3pi6g9uu 麒麟影音",
+      "api": "https://www.qlys.cc/api.php/provide/vod/",
+      "detail": "https://www.qlys.cc"
     },
-    "pzv88qzzioc708": {
-      "name": "百度云zy",
-      "api": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
-      "detail": "https://pz.v88.qzz.io"
+    "slapibfcom0dc8": {
+      "name": "森林",
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "detail": "https://slapibf.com"
     },
     "subocjcom7ee9": {
       "name": "速播",
@@ -161,15 +221,10 @@
       "api": "https://www.suboziyuan.net/api.php/provide/vod",
       "detail": "https://www.suboziyuan.net"
     },
-    "yhzycc55e5": {
-      "name": "樱花资源ᴴ",
-      "api": "https://yhzy.cc/api.php/provide/vod",
-      "detail": "https://yhzy.cc"
-    },
-    "yonghuffzyapi8com6ce7": {
-      "name": "无广1线 非凡",
-      "api": "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json",
-      "detail": "https://yonghu.ffzyapi8.com"
+    "xkykmoviecom7851": {
+      "name": "67msvv 影视 星光4K直连",
+      "api": "https://xkykmovie.com/api/maccms",
+      "detail": "https://xkykmovie.com"
     },
     "zuidazymee023": {
       "name": "最大",

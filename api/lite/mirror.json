@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-16T05:47:44Z",
+  "updated_at": "2026-12-16T06:18:34Z",
   "files": [
     {
       "file": "api/lite/tvbox.json",
       "label": "TVBox / 影视仓 单仓配置（type 1）",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json",
           "kind": "backup"
         },
         {
@@ -38,16 +38,16 @@
       "file": "api/lite/moontv.json",
       "label": "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus 视频源",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/moontv.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/moontv.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/moontv.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/moontv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/moontv.json",
           "kind": "backup"
         },
         {
@@ -71,16 +71,16 @@
       "file": "api/lite/libretv.json",
       "label": "LibreTV / EchoTV 源清单（含直播源）",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/libretv.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/libretv.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/libretv.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/libretv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/libretv.json",
           "kind": "backup"
         },
         {
@@ -104,16 +104,16 @@
       "file": "api/lite/echotv.json",
       "label": "EchoTV 源清单（兼容 LibreTV-SourceList）",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/echotv.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/echotv.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/echotv.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/echotv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/echotv.json",
           "kind": "backup"
         },
         {
@@ -137,16 +137,16 @@
       "file": "api/lite/list.json",
       "label": "OuonnkiTV / KVideo / LibreTV 通用源清单",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/list.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/list.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/list.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/list.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/list.json",
           "kind": "backup"
         },
         {
@@ -170,16 +170,16 @@
       "file": "api/lite/ouonnkitv.json",
       "label": "OuonnkiTV 导入配置",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/ouonnkitv.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/ouonnkitv.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/ouonnkitv.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/ouonnkitv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/ouonnkitv.json",
           "kind": "backup"
         },
         {
@@ -203,16 +203,16 @@
       "file": "api/lite/kvideo.json",
       "label": "KVideo 源配置",
       "kind": "config",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/kvideo.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/kvideo.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/kvideo.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/kvideo.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/kvideo.json",
           "kind": "backup"
         },
         {
@@ -236,16 +236,16 @@
       "file": "api/lite/base58/moontv.txt",
       "label": "MoonTV 配置 Base58 订阅",
       "kind": "data",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/base58/moontv.txt",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/base58/moontv.txt",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/base58/moontv.txt",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/base58/moontv.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/base58/moontv.txt",
           "kind": "backup"
         },
         {
@@ -269,16 +269,16 @@
       "file": "api/lite/sources.txt",
       "label": "纯文本源清单（可粘贴导入）",
       "kind": "text",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/sources.txt",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/sources.txt",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/sources.txt",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/sources.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/sources.txt",
           "kind": "backup"
         },
         {
@@ -302,16 +302,16 @@
       "file": "api/lite/tvbox.txt",
       "label": "TVBox / 影视仓 多仓 TXT 入口",
       "kind": "text",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.txt",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.txt",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.txt",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.txt",
           "kind": "backup"
         },
         {
@@ -335,16 +335,16 @@
       "file": "api/lite/healthy.json",
       "label": "可用源健康清单（脚本 / 看板用，勿填进客户端）",
       "kind": "data",
-      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/healthy.json",
+      "primary": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/healthy.json",
       "mirrors": [
-        {
-          "name": "jsDelivr CDN",
-          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/healthy.json",
-          "kind": "primary"
-        },
         {
           "name": "Raw 直连",
           "url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/healthy.json",
+          "kind": "primary"
+        },
+        {
+          "name": "jsDelivr CDN",
+          "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/healthy.json",
           "kind": "backup"
         },
         {

@@ -1,32 +1,21 @@
 [
   {
-    "id": "hsckzyxyze46f",
-    "name": "黄色仓库 - NSFW",
-    "url": "https://hsckzy.xyz/api.php/provide/vod",
-    "baseUrl": "https://hsckzy.xyz/api.php/provide/vod",
-    "detailUrl": "https://hsckzy.xyz",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "slapibfcom0dc8",
-    "name": "森林",
-    "url": "https://slapibf.com/api.php/provide/vod",
-    "baseUrl": "https://slapibf.com/api.php/provide/vod",
-    "detailUrl": "https://slapibf.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
     "id": "beiyongslapibfcom7cb2",
     "name": "森林 - NSFW",
     "url": "https://beiyong.slapibf.com/api.php/provide/vod",
     "baseUrl": "https://beiyong.slapibf.com/api.php/provide/vod",
     "detailUrl": "https://beiyong.slapibf.com",
+    "timeout": 5000,
+    "group": "normal",
+    "enabled": true,
+    "isEnabled": true
+  },
+  {
+    "id": "hsckzyxyze46f",
+    "name": "黄色仓库 - NSFW",
+    "url": "https://hsckzy.xyz/api.php/provide/vod",
+    "baseUrl": "https://hsckzy.xyz/api.php/provide/vod",
+    "detailUrl": "https://hsckzy.xyz",
     "timeout": 5000,
     "group": "normal",
     "enabled": true,
@@ -44,50 +33,6 @@
     "isEnabled": true
   },
   {
-    "id": "apisouavzyvip25f9",
-    "name": "souav",
-    "url": "https://api.souavzy.vip/api.php/provide/vod",
-    "baseUrl": "https://api.souavzy.vip/api.php/provide/vod",
-    "detailUrl": "https://api.souavzy.vip",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "jyzyapicomf2b1",
-    "name": "金鹰",
-    "url": "https://jyzyapi.com/provide/vod",
-    "baseUrl": "https://jyzyapi.com/provide/vod",
-    "detailUrl": "https://jyzyapi.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "hhzyapicom0fd9",
-    "name": "豪华 (hhzyapi.com 2)",
-    "url": "https://hhzyapi.com/api.php/provide/vod",
-    "baseUrl": "https://hhzyapi.com/api.php/provide/vod",
-    "detailUrl": "https://hhzyapi.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "xingba222comb774",
-    "name": "杏吧 - NSFW",
-    "url": "https://xingba222.com/api.php/provide/vod",
-    "baseUrl": "https://xingba222.com/api.php/provide/vod",
-    "detailUrl": "https://xingba222.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
     "id": "fhapi9comdd5b",
     "name": "番号",
     "url": "http://fhapi9.com/api.php/provide/vod",
@@ -99,11 +44,11 @@
     "isEnabled": true
   },
   {
-    "id": "apixiaojizylive5d90",
-    "name": "小鸡",
-    "url": "https://api.xiaojizy.live/provide/vod",
-    "baseUrl": "https://api.xiaojizy.live/provide/vod",
-    "detailUrl": "https://api.xiaojizy.live",
+    "id": "xingba222comb774",
+    "name": "杏吧 - NSFW",
+    "url": "https://xingba222.com/api.php/provide/vod",
+    "baseUrl": "https://xingba222.com/api.php/provide/vod",
+    "detailUrl": "https://xingba222.com",
     "timeout": 5000,
     "group": "normal",
     "enabled": true,
@@ -132,11 +77,66 @@
     "isEnabled": true
   },
   {
+    "id": "dadiapicom9edc",
+    "name": "101msapple 大地av",
+    "url": "https://dadiapi.com/apple_m3u8.php",
+    "baseUrl": "https://dadiapi.com/apple_m3u8.php",
+    "detailUrl": "https://dadiapi.com",
+    "timeout": 5000,
+    "group": "normal",
+    "enabled": true,
+    "isEnabled": true
+  },
+  {
+    "id": "dadiapicomc875",
+    "name": "大地",
+    "url": "https://dadiapi.com/api.php",
+    "baseUrl": "https://dadiapi.com/api.php",
+    "detailUrl": "https://dadiapi.com",
+    "timeout": 5000,
+    "group": "normal",
+    "enabled": true,
+    "isEnabled": true
+  },
+  {
+    "id": "shayuapicom3d65",
+    "name": "101msapple 鲨鱼影视",
+    "url": "https://shayuapi.com/api.php/Seacms/vod/at/xml",
+    "baseUrl": "https://shayuapi.com/api.php/Seacms/vod/at/xml",
+    "detailUrl": "https://shayuapi.com",
+    "timeout": 5000,
+    "group": "normal",
+    "enabled": true,
+    "isEnabled": true
+  },
+  {
+    "id": "apixiaojizylive5d90",
+    "name": "小鸡",
+    "url": "https://api.xiaojizy.live/provide/vod",
+    "baseUrl": "https://api.xiaojizy.live/provide/vod",
+    "detailUrl": "https://api.xiaojizy.live",
+    "timeout": 5000,
+    "group": "normal",
+    "enabled": true,
+    "isEnabled": true
+  },
+  {
     "id": "dadiapicom6f2f",
     "name": "大地 - NSFW",
     "url": "https://dadiapi.com/feifei",
     "baseUrl": "https://dadiapi.com/feifei",
     "detailUrl": "https://dadiapi.com",
+    "timeout": 5000,
+    "group": "normal",
+    "enabled": true,
+    "isEnabled": true
+  },
+  {
+    "id": "apisouavzyvip25f9",
+    "name": "164mshttpscluntopfunjson souav 采集",
+    "url": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
+    "baseUrl": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
+    "detailUrl": "https://api.souavzy.vip",
     "timeout": 5000,
     "group": "normal",
     "enabled": true,
@@ -170,17 +170,6 @@
     "url": "https://jkunzyapi.com/api.php/provide/vod",
     "baseUrl": "https://jkunzyapi.com/api.php/provide/vod",
     "detailUrl": "https://jkunzyapi.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "ckzyme22a4",
-    "name": "CK-",
-    "url": "https://ckzy.me/api.php/provide/vod",
-    "baseUrl": "https://ckzy.me/api.php/provide/vod",
-    "detailUrl": "https://ckzy.me",
     "timeout": 5000,
     "group": "normal",
     "enabled": true,
@@ -231,44 +220,11 @@
     "isEnabled": true
   },
   {
-    "id": "dadiapicom1ad5",
-    "name": "大地资源网络",
-    "url": "https://dadiapi.com/api.php/provide/vod",
-    "baseUrl": "https://dadiapi.com/api.php/provide/vod",
-    "detailUrl": "https://dadiapi.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
     "id": "lbapi9com3ad0",
     "name": "乐播",
     "url": "https://lbapi9.com/api.php/provide/vod",
     "baseUrl": "https://lbapi9.com/api.php/provide/vod",
     "detailUrl": "https://lbapi9.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "xingba111comb73b",
-    "name": "杏吧",
-    "url": "https://xingba111.com/api.php/provide/vod",
-    "baseUrl": "https://xingba111.com/api.php/provide/vod",
-    "detailUrl": "https://xingba111.com",
-    "timeout": 5000,
-    "group": "normal",
-    "enabled": true,
-    "isEnabled": true
-  },
-  {
-    "id": "dadiapicom4d3b",
-    "name": "大地 (dadiapi.com 2)",
-    "url": "https://dadiapi.com/feifei2",
-    "baseUrl": "https://dadiapi.com/feifei2",
-    "detailUrl": "https://dadiapi.com",
     "timeout": 5000,
     "group": "normal",
     "enabled": true,

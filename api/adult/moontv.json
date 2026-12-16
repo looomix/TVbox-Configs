@@ -42,8 +42,8 @@
       "detail": "https://apilsbzy1.com"
     },
     "apisouavzyvip25f9": {
-      "name": "souav",
-      "api": "https://api.souavzy.vip/api.php/provide/vod",
+      "name": "164mshttpscluntopfunjson souav 采集",
+      "api": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
       "detail": "https://api.souavzy.vip"
     },
     "apixiaojizylive5d90": {
@@ -61,24 +61,19 @@
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
       "detail": "https://beiyong.slapibf.com"
     },
-    "ckzyme22a4": {
-      "name": "CK-",
-      "api": "https://ckzy.me/api.php/provide/vod",
-      "detail": "https://ckzy.me"
-    },
-    "dadiapicom1ad5": {
-      "name": "大地资源网络",
-      "api": "https://dadiapi.com/api.php/provide/vod",
-      "detail": "https://dadiapi.com"
-    },
-    "dadiapicom4d3b": {
-      "name": "大地 (dadiapi.com 2)",
-      "api": "https://dadiapi.com/feifei2",
-      "detail": "https://dadiapi.com"
-    },
     "dadiapicom6f2f": {
       "name": "大地 - NSFW",
       "api": "https://dadiapi.com/feifei",
+      "detail": "https://dadiapi.com"
+    },
+    "dadiapicom9edc": {
+      "name": "101msapple 大地av",
+      "api": "https://dadiapi.com/apple_m3u8.php",
+      "detail": "https://dadiapi.com"
+    },
+    "dadiapicomc875": {
+      "name": "大地",
+      "api": "https://dadiapi.com/api.php",
       "detail": "https://dadiapi.com"
     },
     "fhapi9comdd5b": {
@@ -90,11 +85,6 @@
       "name": "黑料",
       "api": "https://heiliaozyapi.com/api.php/provide/vod",
       "detail": "https://heiliaozyapi.com"
-    },
-    "hhzyapicom0fd9": {
-      "name": "豪华 (hhzyapi.com 2)",
-      "api": "https://hhzyapi.com/api.php/provide/vod",
-      "detail": "https://hhzyapi.com"
     },
     "hsckzyxyze46f": {
       "name": "黄色仓库 - NSFW",
@@ -111,11 +101,6 @@
       "api": "https://jkunzyapi.com/api.php/provide/vod",
       "detail": "https://jkunzyapi.com"
     },
-    "jyzyapicomf2b1": {
-      "name": "金鹰",
-      "api": "https://jyzyapi.com/provide/vod",
-      "detail": "https://jyzyapi.com"
-    },
     "lbapi9com3ad0": {
       "name": "乐播",
       "api": "https://lbapi9.com/api.php/provide/vod",
@@ -126,25 +111,20 @@
       "api": "https://naixxzy.com/api.php/provide/vod",
       "detail": "https://naixxzy.com"
     },
+    "shayuapicom3d65": {
+      "name": "101msapple 鲨鱼影视",
+      "api": "https://shayuapi.com/api.php/Seacms/vod/at/xml/",
+      "detail": "https://shayuapi.com"
+    },
     "shayuapicomceaf": {
       "name": "鲨鱼",
       "api": "https://shayuapi.com/api.php/provide/vod",
       "detail": "https://shayuapi.com"
     },
-    "slapibfcom0dc8": {
-      "name": "森林",
-      "api": "https://slapibf.com/api.php/provide/vod",
-      "detail": "https://slapibf.com"
-    },
     "thzy1me83c3": {
       "name": "桃花",
       "api": "https://thzy1.me/api.php/provide/vod",
       "detail": "https://thzy1.me"
-    },
-    "xingba111comb73b": {
-      "name": "杏吧",
-      "api": "https://xingba111.com/api.php/provide/vod",
-      "detail": "https://xingba111.com"
     },
     "xingba222comb774": {
       "name": "杏吧 - NSFW",
