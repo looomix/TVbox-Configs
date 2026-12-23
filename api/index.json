@@ -1,6 +1,6 @@
 {
   "name": "TVbox-Configs 订阅总入口",
-  "updated_at": "2026-12-16T06:18:34Z",
+  "updated_at": "2026-12-23T06:15:42Z",
   "urls": [
     {
       "name": "Raw 直连",
@@ -15,12 +15,12 @@
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json"
     },
     {
-      "name": "ghfast 加速",
-      "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json"
-    },
-    {
       "name": "ghproxy 加速",
       "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json"
+    },
+    {
+      "name": "ghfast 加速",
+      "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json"
     }
   ]
 }

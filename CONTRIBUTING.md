@@ -6,9 +6,9 @@
 
 1. **推荐新源**：在 `sources/overrides.json` 的 `sources` 数组添加条目，或通过 Issue 模板提交。
 2. **修正/禁用源**：在 `sources/overrides.json` 的 `patch` 中按 `api` 修改名称、分组、备注或 `enabled`；整条屏蔽用 `blocked`（支持 API 或归一化 key）。
-3. **调整分类**：编辑 `sources/groups.json` 的 `keywords` / `categories`；「成人」规则始终优先匹配。
+3. **调整分类**：编辑 `sources/groups.json` 的 `keywords` / `categories`；受限分组 `成人`、`18+` 始终优先于普通分组匹配。
 4. **直播源**：编辑 `sources/live.json`。所有生成的配置都会自动带上其中启用的直播源。
-5. **上游清单**：编辑 `sources/feeds.json`；`persistent: true` 表示每次运行都抓取，否则视为一次性导入队列。
+5. **上游清单**：编辑 `sources/feeds.json`；`persistent: true` 表示每次运行都抓取，否则视为一次性导入队列。需要把整个清单固定到受限分组时，给该 feed 增加 `"group": "18+"` 或 `"group": "成人"`。
 
 > 不要直接手改 `sources/sources.json`——它是每次运行的合并结果，可能被自动刷新覆盖；`api/` 同理，由 Actions 生成。
 
@@ -28,7 +28,7 @@ go build -o bin/tvboxgen ./cmd/tvboxgen
 
 - 不引入内网/回环/元数据地址，不引入需要 jar 插件或私有登录的源。
 - 只做广义 CMS JSON/XML 探活；不要为了「好看」伪造可用率或绕过探活。
-- README 保持精简；成人目录 `api/adult/` 的链接不写进 README。
+- README 保持精简；受限目录 `api/18plus/`、`api/adult/` 的链接不写进 README。
 - 改变输出格式时同步更新 `docs/FORMATS.md`、相关测试和 `CHANGELOG.md`。
 
 ## 提交与发布

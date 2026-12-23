@@ -1,9 +1,33 @@
 {
   "name": "TVbox-Configs",
   "version": 1,
-  "snapshotDate": "2026-12-16",
-  "preparedDate": "2026-12-16",
+  "snapshotDate": "2026-12-23",
+  "preparedDate": "2026-12-23",
   "sources": [
+    {
+      "name": "百花",
+      "url": "https://bhziyuan.com/api.php/provide/vod",
+      "detail": "https://bhziyuan.com",
+      "isAdult": true
+    },
+    {
+      "name": "大地 - NSFW",
+      "url": "https://dadiapi.com/feifei",
+      "detail": "https://dadiapi.com",
+      "isAdult": true
+    },
+    {
+      "name": "小鸡",
+      "url": "https://api.xiaojizy.live/provide/vod",
+      "detail": "https://api.xiaojizy.live",
+      "isAdult": true
+    },
+    {
+      "name": "魔都",
+      "url": "https://www.mdzyapi.com/api.php/provide/vod",
+      "detail": "https://www.mdzyapi.com",
+      "isAdult": true
+    },
     {
       "name": "森林 - NSFW",
       "url": "https://beiyong.slapibf.com/api.php/provide/vod",
@@ -17,15 +41,27 @@
       "isAdult": true
     },
     {
-      "name": "155",
-      "url": "https://155api.com/api.php/provide/vod",
-      "detail": "https://155api.com",
+      "name": "豆豆",
+      "url": "https://api.douapi.cc/api.php/provide/vod",
+      "detail": "https://api.douapi.cc",
       "isAdult": true
     },
     {
-      "name": "番号",
-      "url": "http://fhapi9.com/api.php/provide/vod",
-      "detail": "http://fhapi9.com",
+      "name": "新极品",
+      "url": "https://jipinvip1.com/api.php/provide/vod",
+      "detail": "https://jipinvip1.com",
+      "isAdult": true
+    },
+    {
+      "name": "杏吧资源站黄",
+      "url": "https://json.xingba222.com/api.php/provide/vod",
+      "detail": "https://json.xingba222.com",
+      "isAdult": true
+    },
+    {
+      "name": "X色仓库",
+      "url": "https://hsckzy888.com/api.php/provide/vod",
+      "detail": "https://hsckzy888.com",
       "isAdult": true
     },
     {
@@ -35,57 +71,9 @@
       "isAdult": true
     },
     {
-      "name": "豆豆",
-      "url": "https://api.douapi.cc/api.php/provide/vod",
-      "detail": "https://api.douapi.cc",
-      "isAdult": true
-    },
-    {
-      "name": "滴滴",
-      "url": "https://api.ddapi.cc/api.php/provide/vod",
-      "detail": "https://api.ddapi.cc",
-      "isAdult": true
-    },
-    {
-      "name": "101msapple 大地av",
-      "url": "https://dadiapi.com/apple_m3u8.php",
-      "detail": "https://dadiapi.com",
-      "isAdult": true
-    },
-    {
-      "name": "大地",
-      "url": "https://dadiapi.com/api.php",
-      "detail": "https://dadiapi.com",
-      "isAdult": true
-    },
-    {
-      "name": "101msapple 鲨鱼影视",
-      "url": "https://shayuapi.com/api.php/Seacms/vod/at/xml/",
-      "detail": "https://shayuapi.com",
-      "isAdult": true
-    },
-    {
-      "name": "小鸡",
-      "url": "https://api.xiaojizy.live/provide/vod",
-      "detail": "https://api.xiaojizy.live",
-      "isAdult": true
-    },
-    {
-      "name": "大地 - NSFW",
-      "url": "https://dadiapi.com/feifei",
-      "detail": "https://dadiapi.com",
-      "isAdult": true
-    },
-    {
-      "name": "164mshttpscluntopfunjson souav 采集",
-      "url": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
-      "detail": "https://api.souavzy.vip",
-      "isAdult": true
-    },
-    {
-      "name": "大X子",
-      "url": "https://apidanaizi.com/api.php/provide/vod",
-      "detail": "https://apidanaizi.com",
+      "name": "番茄",
+      "url": "https://fqzy.me/api.php/provide/vod",
+      "detail": "https://fqzy.me",
       "isAdult": true
     },
     {
@@ -95,15 +83,9 @@
       "isAdult": true
     },
     {
-      "name": "玉兔",
-      "url": "https://apiyutu.com/api.php/provide/vod",
-      "detail": "https://apiyutu.com",
-      "isAdult": true
-    },
-    {
-      "name": "老色X",
-      "url": "https://apilsbzy1.com/api.php/provide/vod",
-      "detail": "https://apilsbzy1.com",
+      "name": "大地",
+      "url": "https://dadiapi.com/api.php",
+      "detail": "https://dadiapi.com",
       "isAdult": true
     }
   ],

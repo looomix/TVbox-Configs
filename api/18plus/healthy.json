@@ -1,0 +1,175 @@
+{
+  "updated_at": "2026-12-23T06:15:42Z",
+  "total": 15,
+  "sites": [
+    {
+      "name": "森林",
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 998,
+      "vods": 20,
+      "searchable": true,
+      "score": 103,
+      "priority": 38,
+      "success_rate": 1,
+      "whitelisted": true
+    },
+    {
+      "name": "155",
+      "api": "https://155api.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 1102,
+      "vods": 16,
+      "searchable": true,
+      "score": 102.8,
+      "priority": 42,
+      "success_rate": 1,
+      "whitelisted": true
+    },
+    {
+      "name": "番号",
+      "api": "http://fhapi9.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 1263,
+      "vods": 2,
+      "searchable": true,
+      "score": 102.5,
+      "priority": 51,
+      "success_rate": 1,
+      "whitelisted": true
+    },
+    {
+      "name": "滴滴",
+      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 1281,
+      "vods": 1,
+      "searchable": true,
+      "score": 102.4,
+      "priority": 53,
+      "success_rate": 1,
+      "whitelisted": true
+    },
+    {
+      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "api": "https://api.heiapi.cc/api.php/provide/vod/",
+      "group": "18+",
+      "latency_ms": 1618,
+      "vods": 1,
+      "searchable": true,
+      "score": 101.8,
+      "priority": 58,
+      "success_rate": 1
+    },
+    {
+      "name": "大X子",
+      "api": "https://apidanaizi.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 2059,
+      "vods": 1,
+      "searchable": true,
+      "score": 100.9,
+      "priority": 66,
+      "success_rate": 1
+    },
+    {
+      "name": "JKUN",
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 378,
+      "vods": 20,
+      "searchable": false,
+      "score": 99.2,
+      "priority": 79,
+      "success_rate": 1
+    },
+    {
+      "name": "164mshttpscluntopfunjson 火速 采集",
+      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
+      "group": "18+",
+      "latency_ms": 432,
+      "vods": 20,
+      "searchable": false,
+      "score": 99.1,
+      "priority": 81,
+      "success_rate": 1
+    },
+    {
+      "name": "玉兔",
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 687,
+      "vods": 10,
+      "searchable": false,
+      "score": 98.6,
+      "priority": 90,
+      "success_rate": 1
+    },
+    {
+      "name": "101msapple 大地av",
+      "api": "https://dadiapi.com/apple_m3u8.php",
+      "group": "18+",
+      "latency_ms": 1768,
+      "vods": 20,
+      "searchable": false,
+      "score": 96.5,
+      "priority": 103,
+      "success_rate": 1
+    },
+    {
+      "name": "101msapple 淫水机资源已修复",
+      "api": "https://www.xrbsp.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 314,
+      "vods": 20,
+      "searchable": false,
+      "score": 49.4,
+      "priority": 146,
+      "success_rate": 0.5
+    },
+    {
+      "name": "101msapple 美少女资源已修复",
+      "api": "https://www.msnii.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 432,
+      "vods": 20,
+      "searchable": false,
+      "score": 49.1,
+      "priority": 147,
+      "success_rate": 0.5
+    },
+    {
+      "name": "101msapple 黄AV资源已修复",
+      "api": "https://www.pgxdy.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 637,
+      "vods": 20,
+      "searchable": false,
+      "score": 48.7,
+      "priority": 148,
+      "success_rate": 0.5
+    },
+    {
+      "name": "101msapple 香奶儿资源已修复",
+      "api": "https://www.gdlsp.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 644,
+      "vods": 20,
+      "searchable": false,
+      "score": 48.7,
+      "priority": 149,
+      "success_rate": 0.5
+    },
+    {
+      "name": "101msapple 白嫖资源已修复",
+      "api": "https://www.kxgav.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 1479,
+      "vods": 20,
+      "searchable": false,
+      "score": 47,
+      "priority": 152,
+      "success_rate": 0.5
+    }
+  ]
+}

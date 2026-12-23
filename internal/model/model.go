@@ -113,6 +113,7 @@ type Status struct {
 type FeedStatus struct {
 	Name       string `json:"name"`
 	URL        string `json:"url"`
+	Group      string `json:"group,omitempty"`
 	LastOKAt   string `json:"last_ok_at,omitempty"`
 	LastError  string `json:"last_error,omitempty"`
 	Count      int    `json:"count"`
@@ -172,6 +173,7 @@ type StatPoint struct {
 	Unverified   int    `json:"unverified"`
 	Dead         int    `json:"dead"`
 	GeneralSites int    `json:"general_sites"`
+	R18Sites     int    `json:"r18_sites"`
 	AdultSites   int    `json:"adult_sites"`
 	AvgLatencyMs int    `json:"avg_latency_ms"`
 	FeedsOK      int    `json:"feeds_ok"`
@@ -252,9 +254,12 @@ type Index struct {
 }
 
 // Feed is one remote source list that is merged into sources/sources.json.
+// Group, when set to "18+" or "成人", pins every CMS endpoint parsed from that
+// feed to the restricted bucket instead of leaving it to keyword guessing.
 type Feed struct {
 	Name       string `json:"name"`
 	URL        string `json:"url"`
+	Group      string `json:"group,omitempty"`
 	Enabled    bool   `json:"enabled"`
 	Persistent bool   `json:"persistent,omitempty"`
 }

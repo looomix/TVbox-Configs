@@ -9,11 +9,28 @@
       "unverified": 52,
       "dead": 2,
       "general_sites": 84,
+      "r18_sites": 0,
       "adult_sites": 26,
       "avg_latency_ms": 666,
       "feeds_ok": 3,
       "feeds_total": 3,
       "live_ok": 1,
+      "live_total": 1
+    },
+    {
+      "date": "2026-12-23",
+      "updated_at": "2026-12-23T06:15:42Z",
+      "total": 229,
+      "alive": 120,
+      "unverified": 100,
+      "dead": 9,
+      "general_sites": 84,
+      "r18_sites": 15,
+      "adult_sites": 21,
+      "avg_latency_ms": 1235,
+      "feeds_ok": 15,
+      "feeds_total": 15,
+      "live_ok": 0,
       "live_total": 1
     }
   ]

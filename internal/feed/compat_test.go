@@ -76,11 +76,46 @@ func TestGroupFor(t *testing.T) {
 		"🔞155-资源":   "成人",
 		"🔞-老色逼-":    "成人",
 		"某站 - NSFW": "成人",
+		"18+ 福利专区":  "18+",
+		"深夜伦理":      "18+",
+		"18禁写真":     "18+",
 	}
 	for name, want := range cases {
 		if got := GroupFor(name); got != want {
 			t.Errorf("GroupFor(%q) = %q, want %q", name, got, want)
 		}
+	}
+}
+
+func TestParseAdultFlagAndR18Marker(t *testing.T) {
+	got := Parse([]byte(`{"sources":[
+		{"name":"普通名","url":"https://a.example.com/api.php/provide/vod","isAdult":true},
+		{"name":"18+ 专区","type":1,"api":"https://b.example.com/api.php/provide/vod"}
+	]}`))
+	if len(got) != 2 {
+		t.Fatalf("parse adult flag = %+v", got)
+	}
+	if got[0].Group != "成人" {
+		t.Fatalf("isAdult flag group = %q, want 成人", got[0].Group)
+	}
+	if got[1].Group != "18+" {
+		t.Fatalf("18+ label group = %q, want 18+", got[1].Group)
+	}
+}
+
+// Hand-edited TVBox configs often include // section comments and trailing
+// commas; the parser should still extract their CMS sites.
+func TestParseLenientJSONConfig(t *testing.T) {
+	body := `{
+		// 主线路
+		"sites": [
+			{"key":"a","name":"甲站","type":1,"api":"https://a.example.com/api.php/provide/vod",},
+			{"key":"b","name":"爬虫站","type":3,"api":"csp_Spider"},
+		],
+	}`
+	got := Parse([]byte(body))
+	if len(got) != 1 || got[0].Name != "甲站" || got[0].API != "https://a.example.com/api.php/provide/vod" {
+		t.Fatalf("lenient json parse = %+v", got)
 	}
 }
 
@@ -115,7 +150,7 @@ func TestParseBase64WrappedJSON(t *testing.T) {
 }
 
 func TestUsableURLRejectsNonHTTP(t *testing.T) {
-	for _, raw := range []string{"", "httpfoo", "ftp://example.com/a", "javascript:alert(1)", "http://", "https:///path"} {
+	for _, raw := range []string{"", "httpfoo", "ftp://example.com/a", "javascript:alert(1)", "http://", "https:///path", "http://127.0.0.1:10079/proxy", "http://localhost/a"} {
 		if usableURL(raw) {
 			t.Fatalf("usableURL(%q) should be false", raw)
 		}

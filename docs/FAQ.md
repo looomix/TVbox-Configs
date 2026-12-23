@@ -27,9 +27,14 @@
 }
 ```
 
-## 成人分组在哪？
+## 18+ 和成人分组在哪？
 
-`api/adult/`（完整版）与 `api/adult/lite/`（精简版），与普通订阅使用同样的探活和评分规则，但不在 README 中列出链接，也不混入普通配置。可通过 `api/adult/tvbox.json` 直接构造你需要的订阅地址。
+两者是独立目录、互不混入，也不进入主配置和分类配置：
+
+- `api/18plus/`（完整版）与 `api/18plus/lite/`（精简版）：来自显式标记 `group: "18+"` 的上游接口，例如 `https://clun.top/fun.json`（「TVBox 18+ 接口」）。
+- `api/adult/`（完整版）与 `api/adult/lite/`（精简版）：关键词命中成人规则、带 🔞 标记或源清单 `isAdult=true` 的源（含「PG / porn」类上游）。
+
+同一接口同时出现在多个上游时，18+ 优先于成人，成人优先于普通分类，保证专门接口的来源不被混回主配置。两个目录都使用与普通订阅相同的探活和评分规则，但 README 不列出链接，可分别使用 `api/18plus/tvbox.json`、`api/adult/tvbox.json` 构造订阅地址。
 
 ## raw.githubusercontent.com 打不开怎么办？
 

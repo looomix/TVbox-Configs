@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:18:34Z",
+  "updated_at": "2026-12-23T06:15:42Z",
   "files": [
     {
       "file": "api/adult/lite/tvbox.json",
@@ -23,13 +23,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json",
           "kind": "backup"
         }
       ]
@@ -56,13 +56,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/moontv.json",
           "kind": "backup"
         }
       ]
@@ -89,13 +89,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/libretv.json",
           "kind": "backup"
         }
       ]
@@ -122,13 +122,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/echotv.json",
           "kind": "backup"
         }
       ]
@@ -155,13 +155,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/list.json",
           "kind": "backup"
         }
       ]
@@ -188,13 +188,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/ouonnkitv.json",
           "kind": "backup"
         }
       ]
@@ -221,13 +221,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/kvideo.json",
           "kind": "backup"
         }
       ]
@@ -254,13 +254,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/base58/moontv.txt",
           "kind": "backup"
         }
       ]
@@ -287,13 +287,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/sources.txt",
           "kind": "backup"
         }
       ]
@@ -320,13 +320,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.txt",
           "kind": "backup"
         }
       ]
@@ -353,13 +353,13 @@
           "kind": "backup"
         },
         {
-          "name": "ghfast 加速",
-          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
+          "name": "ghproxy 加速",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
           "kind": "backup"
         },
         {
-          "name": "ghproxy 加速",
-          "url": "https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
+          "name": "ghfast 加速",
+          "url": "https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/healthy.json",
           "kind": "backup"
         }
       ]

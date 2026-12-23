@@ -1,0 +1,50 @@
+{
+  "name": "TVbox-Configs",
+  "version": 1,
+  "snapshotDate": "2026-12-23",
+  "preparedDate": "2026-12-23",
+  "sources": [
+    {
+      "name": "森林",
+      "url": "https://slapibf.com/api.php/provide/vod",
+      "detail": "https://slapibf.com",
+      "isAdult": true
+    },
+    {
+      "name": "155",
+      "url": "https://155api.com/api.php/provide/vod",
+      "detail": "https://155api.com",
+      "isAdult": true
+    },
+    {
+      "name": "番号",
+      "url": "http://fhapi9.com/api.php/provide/vod",
+      "detail": "http://fhapi9.com",
+      "isAdult": true
+    },
+    {
+      "name": "滴滴",
+      "url": "https://api.ddapi.cc/api.php/provide/vod",
+      "detail": "https://api.ddapi.cc",
+      "isAdult": true
+    },
+    {
+      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "url": "https://api.heiapi.cc/api.php/provide/vod/",
+      "detail": "https://api.heiapi.cc",
+      "isAdult": true
+    },
+    {
+      "name": "大X子",
+      "url": "https://apidanaizi.com/api.php/provide/vod",
+      "detail": "https://apidanaizi.com",
+      "isAdult": true
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "IPTV4 直播源",
+      "url": "https://live.hacks.tools/tv/iptv4.txt"
+    }
+  ]
+}

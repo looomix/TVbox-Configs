@@ -21,7 +21,7 @@ import (
 // list so custom groups in that file are accepted as well.
 var allowedGroups = map[string]bool{
 	"综合": true, "影视": true, "动漫": true, "综艺": true, "短剧": true,
-	"成人": true, "少儿": true, "体育": true, "资讯": true, "纪录片": true,
+	"18+": true, "成人": true, "少儿": true, "体育": true, "资讯": true, "纪录片": true,
 	"4K": true, "其他": true,
 }
 
@@ -108,31 +108,61 @@ func keyOf(id, name, api string, used map[string]bool, strict bool) string {
 	return k
 }
 
-// IsAdultGroup reports whether a group label belongs to the adult bucket.
+// IsAdultGroup reports whether a group label is the explicit adult bucket.
 // Adult sources are not restricted: they are published with the same probe
 // rules, into a separate directory and subscription link.
-func IsAdultGroup(group string) bool {
-	return strings.TrimSpace(group) == "成人"
+func IsAdultGroup(group string) bool { return model.IsAdultGroup(group) }
+
+// IsR18Group reports whether a group label is the 18+ restricted bucket.
+func IsR18Group(group string) bool { return model.IsR18Group(group) }
+
+// IsRestrictedGroup reports whether a group must stay out of general configs.
+func IsRestrictedGroup(group string) bool { return model.IsRestrictedGroup(group) }
+
+// Bucket selects which published directory a source belongs to.
+type Bucket int
+
+const (
+	BucketGeneral Bucket = iota
+	BucketR18
+	BucketAdult
+)
+
+// BucketOf maps a group label to its publication bucket.
+func BucketOf(group string) Bucket {
+	switch {
+	case model.IsAdultGroup(group):
+		return BucketAdult
+	case model.IsR18Group(group):
+		return BucketR18
+	default:
+		return BucketGeneral
+	}
 }
 
-// SitesOf builds the general (non-adult) site list shared by every published
-// format: only sources that were positively verified (state ok) are included.
-// status.json keeps the full picture, so nothing is lost from the source library.
+// SitesOf builds the general (non-restricted) site list shared by every
+// published format: only sources that were positively verified (state ok) are
+// included. status.json keeps the full picture, so nothing is lost.
 func SitesOf(rep *model.Report) []model.Site {
-	return sitesOf(rep, false)
+	return sitesOf(rep, BucketGeneral)
+}
+
+// R18SitesOf builds the verified 18+ site list published under api/18plus/.
+func R18SitesOf(rep *model.Report) []model.Site {
+	return sitesOf(rep, BucketR18)
 }
 
 // AdultSitesOf builds the verified adult site list published under api/adult/.
 func AdultSitesOf(rep *model.Report) []model.Site {
-	return sitesOf(rep, true)
+	return sitesOf(rep, BucketAdult)
 }
 
-// LiteSitesOf returns the strict subset of verified sites: searchable, high
-// historical success rate and not auto-blacklisted.
-func LiteSitesOf(rep *model.Report, adult bool) []model.Site {
+// LiteSitesOf returns the strict subset of verified sites in one bucket:
+// searchable, high historical success rate and not auto-blacklisted.
+func LiteSitesOf(rep *model.Report, bucket Bucket) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if !s.Enabled || s.State != "ok" || s.Blacklisted || IsAdultGroup(s.Group) != adult {
+		if !s.Enabled || s.State != "ok" || s.Blacklisted || BucketOf(s.Group) != bucket {
 			continue
 		}
 		if s.Searchable && s.SuccessRate >= 0.8 {
@@ -142,10 +172,10 @@ func LiteSitesOf(rep *model.Report, adult bool) []model.Site {
 	return sitesFromStatuses(list)
 }
 
-func sitesOf(rep *model.Report, adult bool) []model.Site {
+func sitesOf(rep *model.Report, bucket Bucket) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !s.Blacklisted && IsAdultGroup(s.Group) == adult {
+		if s.Enabled && s.State == "ok" && !s.Blacklisted && BucketOf(s.Group) == bucket {
 			list = append(list, s)
 		}
 	}
@@ -182,12 +212,12 @@ func sitesFromStatuses(list []model.Status) []model.Site {
 	return sites
 }
 
-// GroupSites returns verified non-adult sites of one group, used for the
+// GroupSites returns verified non-restricted sites of one group, used for the
 // per-category TVBox configs.
 func GroupSites(rep *model.Report, group string) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !s.Blacklisted && !IsAdultGroup(s.Group) && groupOf(s.Group) == group {
+		if s.Enabled && s.State == "ok" && !s.Blacklisted && !IsRestrictedGroup(s.Group) && groupOf(s.Group) == group {
 			list = append(list, s)
 		}
 	}

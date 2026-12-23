@@ -34,7 +34,7 @@ const (
 	defaultGroupsPath = "sources/groups.json"
 	defaultOverrides  = "sources/overrides.json"
 	defaultLivePath   = "sources/live.json"
-	version           = "2.0.0"
+	version           = "2.2.0"
 )
 
 func main() {
@@ -210,18 +210,24 @@ func main() {
 	// one entry per endpoint: the link decides, display names are never merged
 	allList, dup := gen.Dedupe(kept)
 
-	// 同一接口可能只在部分上游被标为 🔞/NSFW：只要任一来源标注为成人，
-	// 合并后仍归入成人分组，避免去重保留的第一条（未标图标）把它降回综合。
-	adultKeys := make(map[string]bool)
+	// 同一接口可能只在部分上游被标为 🔞/NSFW/18+：只要任一来源标注为受限分组，
+	// 合并后仍归入对应受限分组，避免去重保留的第一条（未标图标）把它降回综合。
+	// 18+ 接口优先于关键词成人判定，保证专门的 18+ 上游留在 18+ 分组。
+	restrictedRanks := make(map[string]int)
 	for _, s := range kept {
-		if gen.IsAdultGroup(s.Group) {
-			adultKeys[gen.NormalizeAPI(s.API)] = true
+		key := gen.NormalizeAPI(s.API)
+		if rank := model.RestrictedRank(s.Group); rank > restrictedRanks[key] {
+			restrictedRanks[key] = rank
 		}
 	}
 	for i := range allList {
 		key := gen.NormalizeAPI(allList[i].API)
-		if adultKeys[key] {
-			allList[i].Group = "成人"
+		if rank := restrictedRanks[key]; rank > 0 {
+			if rank == model.RestrictedRank(model.GroupR18) {
+				allList[i].Group = model.GroupR18
+			} else {
+				allList[i].Group = model.GroupAdult
+			}
 			continue
 		}
 		// Only regroup entries that still sit in the catch-all bucket; presets
@@ -417,8 +423,8 @@ func main() {
 	}
 	notifyWebhook(rep, &prev, hasPrev)
 
-	fmt.Printf("done [%s]: %d verified / %d unverified / %d dead, %d sites + %d adult sites published, %d lives, %.1fs total\n",
-		mode, rep.Alive, rep.Unverified, rep.Dead, len(gen.SitesOf(rep)), len(gen.AdultSitesOf(rep)), len(lives), time.Since(start).Seconds())
+	fmt.Printf("done [%s]: %d verified / %d unverified / %d dead, %d sites + %d r18 sites + %d adult sites published, %d lives, %.1fs total\n",
+		mode, rep.Alive, rep.Unverified, rep.Dead, len(gen.SitesOf(rep)), len(gen.R18SitesOf(rep)), len(gen.AdultSitesOf(rep)), len(lives), time.Since(start).Seconds())
 	if reasons := reasonSummary(rep); reasons != "" {
 		fmt.Printf("not-ok reasons: %s\n", reasons)
 	}
@@ -485,12 +491,12 @@ func loadLives(path string) []model.Live {
 
 // applyOverrides patches sources matched by normalized API key.
 func applyOverrides(before, list []model.Source, patches []model.SourcePatch) {
-	// Track adult markers from raw upstream before dedupe so a patch cannot
-	// downgrade an adult source back into the general list.
-	adultKeys := map[string]bool{}
+	// Track restricted markers from raw upstream before dedupe so a patch cannot
+	// downgrade a restricted source back into the general list.
+	restricted := map[string]bool{}
 	for _, s := range before {
-		if gen.IsAdultGroup(s.Group) {
-			adultKeys[gen.NormalizeAPI(s.API)] = true
+		if gen.IsRestrictedGroup(s.Group) {
+			restricted[gen.NormalizeAPI(s.API)] = true
 		}
 	}
 	for _, p := range patches {
@@ -506,7 +512,7 @@ func applyOverrides(before, list []model.Source, patches []model.SourcePatch) {
 				list[i].Name = sanitizeName(name)
 			}
 			if group := strings.TrimSpace(p.Group); group != "" && gen.ValidGroup(group) {
-				if gen.IsAdultGroup(group) || !adultKeys[key] {
+				if gen.IsRestrictedGroup(group) || !restricted[key] {
 					list[i].Group = group
 				}
 			}
@@ -644,7 +650,8 @@ func reasonSummary(rep *model.Report) string {
 
 // fetchFeeds downloads every enabled remote list in parallel and caps each
 // request by the remaining budget. It returns sources, consumed URLs and one
-// health record per enabled feed.
+// health record per enabled feed. A feed with Group "18+" or "成人" pins every
+// parsed source to that restricted bucket.
 func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, now time.Time, prev map[string]model.FeedStatus) ([]model.Source, []string, []model.FeedStatus) {
 	jobs := make([]model.Feed, 0, len(ff.Feeds))
 	seen := make(map[string]bool, len(ff.Feeds))
@@ -655,6 +662,10 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 		}
 		seen[u] = true
 		f.URL = u
+		f.Group = strings.TrimSpace(f.Group)
+		if f.Group != model.GroupR18 && f.Group != model.GroupAdult {
+			f.Group = ""
+		}
 		jobs = append(jobs, f)
 	}
 	if len(jobs) == 0 {
@@ -670,7 +681,7 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 	var wg sync.WaitGroup
 	slots := make(chan struct{}, 6)
 	for i := range jobs {
-		states[i] = model.FeedStatus{Name: jobs[i].Name, URL: jobs[i].URL, CheckedAt: now.UTC().Format(time.RFC3339)}
+		states[i] = model.FeedStatus{Name: jobs[i].Name, URL: jobs[i].URL, Group: jobs[i].Group, CheckedAt: now.UTC().Format(time.RFC3339)}
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
@@ -700,6 +711,7 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 			}
 			fmt.Printf("feed %s -> %d entries\n", jobs[i].Name, len(items))
 			if len(items) > 0 {
+				applyFeedGroup(items, jobs[i].Group)
 				results[i] = items
 				fetched[i] = true
 				states[i].Count = len(items)
@@ -721,6 +733,18 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 		out = append(out, results[i]...)
 	}
 	return out, consumed, states
+}
+
+// applyFeedGroup pins parsed sources to a restricted bucket when the feed
+// explicitly declares one ("18+" or "成人"); other group hints are ignored.
+func applyFeedGroup(items []model.Source, group string) {
+	group = strings.TrimSpace(group)
+	if group != model.GroupR18 && group != model.GroupAdult {
+		return
+	}
+	for i := range items {
+		items[i].Group = group
+	}
 }
 
 func staleFeed(prev model.FeedStatus, now time.Time) bool {
@@ -859,56 +883,68 @@ func repoDefaults() (owner, repo, branch string) {
 	return owner, repo, branch
 }
 
-// writeAllArtifacts writes full + lite buckets for general and adult sources,
-// category configs, stats and the root status report.
+// writeAllArtifacts writes full + lite buckets for general, 18+ and adult
+// sources, category configs, stats and the root status report.
 func writeAllArtifacts(outDir, owner, repo, branch string, rep *model.Report, lives []model.Live) error {
 	generalFull := gen.SitesOf(rep)
+	r18Full := gen.R18SitesOf(rep)
 	adultFull := gen.AdultSitesOf(rep)
-	generalLite := gen.LiteSitesOf(rep, false)
-	adultLite := gen.LiteSitesOf(rep, true)
+	generalLite := gen.LiteSitesOf(rep, gen.BucketGeneral)
+	r18Lite := gen.LiteSitesOf(rep, gen.BucketR18)
+	adultLite := gen.LiteSitesOf(rep, gen.BucketAdult)
 
 	type bucket struct {
 		dir        string
 		urlPrefix  string
 		sites      []model.Site
-		adult      bool
+		kind       gen.Bucket
 		indexName  string
 		multiTitle string
 	}
 	buckets := []bucket{
 		{
-			dir: outDir, urlPrefix: "api/", sites: generalFull, adult: false,
+			dir: outDir, urlPrefix: "api/", sites: generalFull, kind: gen.BucketGeneral,
 			indexName:  "TVbox-Configs 订阅总入口",
 			multiTitle: "# TVbox-Configs 多仓入口（名称,单仓配置地址）\n",
 		},
 		{
-			dir: filepath.Join(outDir, "lite"), urlPrefix: "api/lite/", sites: generalLite, adult: false,
+			dir: filepath.Join(outDir, "lite"), urlPrefix: "api/lite/", sites: generalLite, kind: gen.BucketGeneral,
 			indexName:  "TVbox-Configs 精简订阅入口",
 			multiTitle: "# TVbox-Configs 精简版多仓入口（高稳定源）\n",
 		},
 		{
-			dir: filepath.Join(outDir, "adult"), urlPrefix: "api/adult/", sites: adultFull, adult: true,
+			dir: filepath.Join(outDir, "18plus"), urlPrefix: "api/18plus/", sites: r18Full, kind: gen.BucketR18,
+			indexName:  "TVbox-Configs 18+ 分组订阅入口",
+			multiTitle: "# TVbox-Configs 18+ 分组多仓入口（名称,单仓配置地址）\n",
+		},
+		{
+			dir: filepath.Join(outDir, "18plus", "lite"), urlPrefix: "api/18plus/lite/", sites: r18Lite, kind: gen.BucketR18,
+			indexName:  "TVbox-Configs 18+ 分组精简订阅入口",
+			multiTitle: "# TVbox-Configs 18+ 分组精简版多仓入口\n",
+		},
+		{
+			dir: filepath.Join(outDir, "adult"), urlPrefix: "api/adult/", sites: adultFull, kind: gen.BucketAdult,
 			indexName:  "TVbox-Configs 成人分组订阅入口",
 			multiTitle: "# TVbox-Configs 成人分组多仓入口（名称,单仓配置地址）\n",
 		},
 		{
-			dir: filepath.Join(outDir, "adult", "lite"), urlPrefix: "api/adult/lite/", sites: adultLite, adult: true,
+			dir: filepath.Join(outDir, "adult", "lite"), urlPrefix: "api/adult/lite/", sites: adultLite, kind: gen.BucketAdult,
 			indexName:  "TVbox-Configs 成人分组精简订阅入口",
 			multiTitle: "# TVbox-Configs 成人分组精简版多仓入口\n",
 		},
 	}
 	for _, b := range buckets {
-		if err := writeBucket(b.dir, b.urlPrefix, owner, repo, branch, rep, b.sites, lives, b.adult, b.indexName, b.multiTitle); err != nil {
+		if err := writeBucket(b.dir, b.urlPrefix, owner, repo, branch, rep, b.sites, lives, b.kind, b.indexName, b.multiTitle); err != nil {
 			return err
 		}
 	}
 	return writeCategories(outDir, owner, repo, branch, rep, lives)
 }
 
-// writeBucket renders every published file of one bucket (general/adult,
+// writeBucket renders every published file of one bucket (general/18+/adult,
 // full/lite) from one verified report so all artifacts describe the same set.
-func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Report, sites []model.Site, lives []model.Live, adult bool, indexName, multiTitle string) error {
-	arts := gen.BuildArtifacts(sites, lives, adult, rep.UpdatedAt)
+func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Report, sites []model.Site, lives []model.Live, kind gen.Bucket, indexName, multiTitle string) error {
+	arts := gen.BuildArtifacts(sites, lives, kind != gen.BucketGeneral, rep.UpdatedAt)
 	for name, v := range arts {
 		if err := gen.WriteJSON(filepath.Join(outDir, name), v); err != nil {
 			return err
@@ -981,7 +1017,7 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 	return gen.WriteJSON(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, urlPrefix+"tvbox.json", rep.UpdatedAt, indexName))
 }
 
-// writeCategories writes one TVBox config per non-adult group under
+// writeCategories writes one TVBox config per non-restricted group under
 // api/categories/ plus its index.json.
 func writeCategories(outDir, owner, repo, branch string, rep *model.Report, lives []model.Live) error {
 	catDir := filepath.Join(outDir, "categories")
@@ -1014,7 +1050,7 @@ func groupOrder() []string {
 	seen := map[string]bool{}
 	out := make([]string, 0, len(preferred))
 	for _, g := range preferred {
-		if gen.ValidGroup(g) && !gen.IsAdultGroup(g) {
+		if gen.ValidGroup(g) && !gen.IsRestrictedGroup(g) {
 			out = append(out, g)
 			seen[g] = true
 		}
@@ -1022,7 +1058,7 @@ func groupOrder() []string {
 	rest := gen.AllowedGroupsList()
 	sort.Strings(rest)
 	for _, g := range rest {
-		if !seen[g] && !gen.IsAdultGroup(g) {
+		if !seen[g] && !gen.IsRestrictedGroup(g) {
 			out = append(out, g)
 		}
 	}
@@ -1044,6 +1080,7 @@ func writeStats(path string, rep *model.Report) error {
 		Unverified:   rep.Unverified,
 		Dead:         rep.Dead,
 		GeneralSites: len(gen.SitesOf(rep)),
+		R18Sites:     len(gen.R18SitesOf(rep)),
 		AdultSites:   len(gen.AdultSitesOf(rep)),
 		FeedsTotal:   len(rep.Feeds),
 		LiveTotal:    len(rep.Live),
@@ -1131,7 +1168,7 @@ func printReport(path string) error {
 	}
 	fmt.Printf("TVbox-Configs status (%s, mode=%s)\n", rep.UpdatedAt, rep.Mode)
 	fmt.Printf("sources: total=%d alive=%d unverified=%d dead=%d\n", rep.Total, rep.Alive, rep.Unverified, rep.Dead)
-	fmt.Printf("general sites=%d, adult sites=%d\n", countSites(rep, false), countSites(rep, true))
+	fmt.Printf("general sites=%d, 18+ sites=%d, adult sites=%d\n", countSites(rep, gen.BucketGeneral), countSites(rep, gen.BucketR18), countSites(rep, gen.BucketAdult))
 	fmt.Printf("deep check: last=%s next=%s\n", rep.DeepCheckedAt, rep.NextDeepAt)
 	feedsOK := 0
 	for _, f := range rep.Feeds {
@@ -1164,10 +1201,10 @@ func printReport(path string) error {
 	return nil
 }
 
-func countSites(rep model.Report, adult bool) int {
+func countSites(rep model.Report, bucket gen.Bucket) int {
 	n := 0
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !s.Blacklisted && gen.IsAdultGroup(s.Group) == adult {
+		if s.Enabled && s.State == "ok" && !s.Blacklisted && gen.BucketOf(s.Group) == bucket {
 			n++
 		}
 	}

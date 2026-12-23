@@ -1,0 +1,97 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "slapibfcom-0dc8",
+      "name": "森林",
+      "type": 1,
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "155apicom-b897",
+      "name": "155",
+      "type": 1,
+      "api": "https://155api.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "fhapi9com-dd5b",
+      "name": "番号",
+      "type": 1,
+      "api": "http://fhapi9.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apiddapicc-3751",
+      "name": "滴滴",
+      "type": 1,
+      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apiheiapicc-7db8",
+      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "type": 1,
+      "api": "https://api.heiapi.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apidanaizicom-5808",
+      "name": "大X子",
+      "type": 1,
+      "api": "https://apidanaizi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    }
+  ],
+  "lives": [
+    {
+      "group": "iptv4",
+      "name": "IPTV4 直播源",
+      "type": 0,
+      "url": "https://live.hacks.tools/tv/iptv4.txt",
+      "ua": "",
+      "epg": "",
+      "logo": ""
+    }
+  ],
+  "parses": [],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili"
+  ],
+  "version": "1.0"
+}

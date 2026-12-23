@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.2.0 — 2026-12-23
+
+- 新增独立 `18+` 分组：`api/18plus/` 与 `api/18plus/lite/` 全套配置、镜像、健康清单和订阅索引，与 `api/adult/` 成人分组互不混入，也不进入主配置与分类配置。
+- `sources/feeds.json` 支持 feed 级 `group` 字段（`18+` / `成人`），可将整个上游固定到受限分组；合并优先级为 18+ > 成人 > 普通分类。
+- 分类规则扩充：`groups.json` 新增 18+ 规则，成人规则补齐 porn/肉视频/黄果/成人短剧/【黄】等关键词；解析 `isAdult` / `adult` 标记，修正 `NSFW` 与 `🔞` 的受限归类。
+- 解析增强：容忍 TVBox 配置中的 `//`、`/* */` 注释与尾随逗号；跳过 `127.0.0.1` 等本机代理占位；保留 `sites` / `sources` 等配置结构中的 CMS（type 1）站点。
+- 上游扩充：新增 clvr024 tvbox-pub、Bensonliu666 tvbox-config、dxzhang456 mylist、chhjb cms-monitor、Xboy1101、PikaChuCH、WKC0001、clun 自用/张佬/PG/18+ 等 12 个清单与配置（全部为 persistent）。
+- 统计新增 `r18_sites`，`status.json` 的 feeds 记录 `group`；README、FORMATS、FAQ、ARCHITECTURE 与中英文说明同步更新。
+
 ## v2.1.0 — 2026-12-16
 
 - 更新频率改回约 15 天一次，取消每日巡检；工作流仅在每月 1/16/31 日附近触发并以 `-interval=360h` 兜底。

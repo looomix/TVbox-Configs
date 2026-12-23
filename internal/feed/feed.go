@@ -29,9 +29,10 @@ var stripSuffix = []string{"影视资源站", "资源站", "采集站", "接口�
 // absent and by unit tests. Adult markers are always checked before rules.
 var defaultGroupConfig = model.GroupConfig{
 	Version: 1,
-	Groups:  []string{"综合", "影视", "动漫", "综艺", "短剧", "成人", "少儿", "体育", "资讯", "纪录片", "4K", "其他"},
+	Groups:  []string{"综合", "影视", "动漫", "综艺", "短剧", "18+", "成人", "少儿", "体育", "资讯", "纪录片", "4K", "其他"},
 	Rules: []model.GroupRule{
-		{Group: "成人", Keywords: []string{"🔞", "nsfw", "成人", "福利", "番号", "麻豆", "杏吧", "黑料", "老色", "色猫", "aivin", "kxgav", "souav", "18av", "av网"}, Categories: []string{"nsfw", "adult", "18+"}},
+		{Group: "成人", Keywords: []string{"🔞", "nsfw", "成人", "番号", "麻豆", "杏吧", "黑料", "老色", "色猫", "aivin", "kxgav", "souav", "18av", "av网", "porn", "肉视频", "黄果", "黄豆", "成人短剧", "情色", "色情", "黄av", "jav", "大奶", "抖阴", "性爱", "湿妹", "水机", "香奶", "美少女", "白嫖", "花椒", "松视", "【黄】"}, Categories: []string{"nsfw", "adult", "porn", "18+av"}},
+		{Group: "18+", Keywords: []string{"18+", "18禁", "r18", "r-18", "福利", "写真", "伦理", "深夜", "午夜", "擦边", "微密", "热舞"}, Categories: []string{"r18", "18+"}},
 		{Group: "动漫", Keywords: []string{"动漫", "动画", "番剧", "二次元"}, Categories: []string{"anime", "动漫"}},
 		{Group: "综艺", Keywords: []string{"综艺", "真人秀"}, Categories: []string{"variety", "综艺"}},
 		{Group: "短剧", Keywords: []string{"短剧", "微短剧"}, Categories: []string{"short", "短剧"}},
@@ -253,6 +254,8 @@ type item struct {
 	Ext      any    `json:"ext"`
 	Enabled  any    `json:"enabled"`
 	Enabled2 any    `json:"isEnabled"`
+	IsAdult  any    `json:"isAdult"`
+	Adult    any    `json:"adult"`
 }
 
 // pluginOnly reports an entry this project cannot publish. A TVBox config mixes
@@ -285,13 +288,37 @@ func (it item) disabled() bool {
 	for _, raw := range []any{it.Enabled, it.Enabled2} {
 		switch v := raw.(type) {
 		case bool:
-			return !v
+			if !v {
+				return true
+			}
 		case float64:
-			return v == 0
+			if v == 0 {
+				return true
+			}
 		case string:
 			s := strings.ToLower(strings.TrimSpace(v))
-			return s == "false" || s == "0" || s == "no" || s == "off" || s == "disabled"
+			if s == "false" || s == "0" || s == "no" || s == "off" || s == "disabled" {
+				return true
+			}
 		}
+	}
+	return false
+}
+
+// adultFlag reports an explicit adult marker (LibreTV lists use isAdult).
+func (it item) adultFlag() bool {
+	return truthy(it.IsAdult) || truthy(it.Adult)
+}
+
+func truthy(raw any) bool {
+	switch v := raw.(type) {
+	case bool:
+		return v
+	case float64:
+		return v != 0
+	case string:
+		s := strings.ToLower(strings.TrimSpace(v))
+		return s == "true" || s == "1" || s == "yes" || s == "on"
 	}
 	return false
 }
@@ -316,7 +343,7 @@ func (it item) label() string {
 
 func parseJSON(data []byte) ([]model.Source, bool) {
 	var root any
-	if err := json.Unmarshal(data, &root); err != nil {
+	if err := json.Unmarshal(repairJSON(data), &root); err != nil {
 		return nil, false
 	}
 	fromItems := func(raw []json.RawMessage) []model.Source {
@@ -333,7 +360,11 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 			if !usableURL(api) {
 				continue
 			}
-			out = append(out, sourceWith(it.label(), it.Key, it.Category, api))
+			src := sourceWith(it.label(), it.Key, it.Category, api)
+			if it.adultFlag() {
+				src.Group = model.GroupAdult
+			}
+			out = append(out, src)
 		}
 		return out
 	}
@@ -390,7 +421,11 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 					if label == "" {
 						label = key
 					}
-					out = append(out, sourceWith(label, key, it.Category, api))
+					src := sourceWith(label, key, it.Category, api)
+					if it.adultFlag() {
+						src.Group = model.GroupAdult
+					}
+					out = append(out, src)
 				}
 				return out, true
 			}
@@ -419,6 +454,74 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 		}
 	}
 	return nil, false
+}
+
+// repairJSON tolerates the two non-standard JSON habits common in hand-edited
+// TVBox configs: // or /* */ comments (often used as section markers) and
+// trailing commas. Both are removed outside string literals only, so URLs such
+// as https://... inside values stay intact.
+func repairJSON(data []byte) []byte {
+	s := strings.TrimPrefix(string(data), "\ufeff")
+	if !strings.Contains(s, "//") && !strings.Contains(s, "/*") && !strings.Contains(s, ",}") && !strings.Contains(s, ",]") && !strings.Contains(s, ", }") && !strings.Contains(s, ", ]") {
+		return []byte(s)
+	}
+	var b strings.Builder
+	b.Grow(len(s))
+	inStr, escaped := false, false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if inStr {
+			b.WriteByte(c)
+			if escaped {
+				escaped = false
+			} else if c == '\\' {
+				escaped = true
+			} else if c == '"' {
+				inStr = false
+			}
+			continue
+		}
+		if c == '"' {
+			inStr = true
+			b.WriteByte(c)
+			continue
+		}
+		if c == '/' && i+1 < len(s) && s[i+1] == '/' {
+			for i < len(s) && s[i] != '\n' {
+				i++
+			}
+			if i < len(s) {
+				b.WriteByte('\n')
+			}
+			continue
+		}
+		if c == '/' && i+1 < len(s) && s[i+1] == '*' {
+			i += 2
+			for i+1 < len(s) && !(s[i] == '*' && s[i+1] == '/') {
+				i++
+			}
+			i++
+			continue
+		}
+		b.WriteByte(c)
+	}
+	out := b.String()
+	// Drop trailing commas before a closing brace/bracket (whitespace allowed).
+	var cleaned strings.Builder
+	cleaned.Grow(len(out))
+	for i := 0; i < len(out); i++ {
+		if out[i] == ',' {
+			j := i + 1
+			for j < len(out) && (out[j] == ' ' || out[j] == '\t' || out[j] == '\r' || out[j] == '\n') {
+				j++
+			}
+			if j < len(out) && (out[j] == '}' || out[j] == ']') {
+				continue
+			}
+		}
+		cleaned.WriteByte(out[i])
+	}
+	return []byte(cleaned.String())
 }
 
 func parseLines(text string) []model.Source {
@@ -456,7 +559,9 @@ func parseLines(text string) []model.Source {
 	return out
 }
 
-// usableURL accepts only absolute http/https URLs with a non-empty host.
+// usableURL accepts only absolute http/https URLs with a non-empty host and
+// drops loopback placeholders (some TVBox configs inline 127.0.0.1 proxy
+// routes that only work inside the config author's device).
 func usableURL(raw string) bool {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
@@ -467,7 +572,11 @@ func usableURL(raw string) bool {
 		return false
 	}
 	scheme := strings.ToLower(u.Scheme)
-	return (scheme == "http" || scheme == "https") && u.Hostname() != ""
+	host := strings.ToLower(u.Hostname())
+	if host == "localhost" || host == "127.0.0.1" || host == "::1" || host == "0.0.0.0" {
+		return false
+	}
+	return (scheme == "http" || scheme == "https") && host != ""
 }
 
 func source(name, api string) model.Source {
@@ -530,29 +639,34 @@ func GroupFor(name string) string {
 	return GroupForFields(name, "", "")
 }
 
-// GroupForFields classifies by raw label, key and category fields.
+// GroupForFields classifies by raw label, key and category fields. Restricted
+// buckets (成人, then 18+) are evaluated first, because those entries are
+// published into separate directories; 🔞 always means the explicit adult bucket.
 func GroupForFields(name, key, category string) string {
 	lowerName := strings.ToLower(name)
 	lowerKey := strings.ToLower(key)
 	lowerCat := strings.ToLower(category)
 	if strings.Contains(lowerName, "🔞") || strings.Contains(lowerKey, "🔞") || strings.Contains(lowerCat, "🔞") {
-		return "成人"
+		return model.GroupAdult
 	}
 	groupRulesMu.RLock()
 	rules := groupRules
 	groupRulesMu.RUnlock()
-	// Adult is a safety boundary: honor its rule first even if a user file put
-	// another rule ahead of it.
-	for _, rule := range rules {
-		if rule.Group != "成人" {
-			continue
-		}
-		if matchesRule(rule, lowerName, lowerKey, lowerCat) {
-			return "成人"
+	// Restricted buckets are a safety boundary: honor their rules first even if
+	// a user file put another rule ahead of them, and always check 成人 before
+	// the softer 18+ bucket.
+	for _, restricted := range []string{model.GroupAdult, model.GroupR18} {
+		for _, rule := range rules {
+			if strings.TrimSpace(rule.Group) != restricted {
+				continue
+			}
+			if matchesRule(rule, lowerName, lowerKey, lowerCat) {
+				return restricted
+			}
 		}
 	}
 	for _, rule := range rules {
-		if rule.Group == "成人" {
+		if model.IsRestrictedGroup(rule.Group) {
 			continue
 		}
 		if matchesRule(rule, lowerName, lowerKey, lowerCat) {

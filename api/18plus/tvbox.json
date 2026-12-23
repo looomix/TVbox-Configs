@@ -1,0 +1,196 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "slapibfcom-0dc8",
+      "name": "森林",
+      "type": 1,
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "155apicom-b897",
+      "name": "155",
+      "type": 1,
+      "api": "https://155api.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "fhapi9com-dd5b",
+      "name": "番号",
+      "type": 1,
+      "api": "http://fhapi9.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apiddapicc-3751",
+      "name": "滴滴",
+      "type": 1,
+      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apiheiapicc-7db8",
+      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "type": 1,
+      "api": "https://api.heiapi.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apidanaizicom-5808",
+      "name": "大X子",
+      "type": 1,
+      "api": "https://apidanaizi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "jkunzyapicom-0029",
+      "name": "JKUN",
+      "type": 1,
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apihuosuapicc-a096",
+      "name": "164mshttpscluntopfunjson 火速 采集",
+      "type": 1,
+      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apiyutucom-4aa7",
+      "name": "玉兔",
+      "type": 1,
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "dadiapicom-9edc",
+      "name": "101msapple 大地av",
+      "type": 1,
+      "api": "https://dadiapi.com/apple_m3u8.php",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "xrbspcom-540d",
+      "name": "101msapple 淫水机资源已修复",
+      "type": 1,
+      "api": "https://www.xrbsp.com/api/xml.php",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "msniicom-6ed2",
+      "name": "101msapple 美少女资源已修复",
+      "type": 1,
+      "api": "https://www.msnii.com/api/xml.php",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "pgxdycom-d49e",
+      "name": "101msapple 黄AV资源已修复",
+      "type": 1,
+      "api": "https://www.pgxdy.com/api/xml.php",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "gdlspcom-e9a9",
+      "name": "101msapple 香奶儿资源已修复",
+      "type": 1,
+      "api": "https://www.gdlsp.com/api/xml.php",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "kxgavcom-6915",
+      "name": "101msapple 白嫖资源已修复",
+      "type": 1,
+      "api": "https://www.kxgav.com/api/xml.php",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    }
+  ],
+  "lives": [
+    {
+      "group": "iptv4",
+      "name": "IPTV4 直播源",
+      "type": 0,
+      "url": "https://live.hacks.tools/tv/iptv4.txt",
+      "ua": "",
+      "epg": "",
+      "logo": ""
+    }
+  ],
+  "parses": [],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili"
+  ],
+  "version": "1.0"
+}
