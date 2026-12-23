@@ -4,24 +4,24 @@
 [![Update](https://github.com/looomix/TVbox-Configs/actions/workflows/update.yml/badge.svg)](https://github.com/looomix/TVbox-Configs/actions/workflows/update.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-聚合多个公开视频源清单与 TVBox 配置，去重、逐条探活并生成多客户端配置。GitHub Actions 约每 15 天自动更新一次，刷新 `api/`。
+Aggregates public video source lists and TVBox configs, deduplicates them, probes every endpoint and publishes multi-client configs. GitHub Actions refreshes `api/` about once every 15 days.
 
-## 订阅链接（含镜像）
+## Subscription links (with mirrors)
 
-| 客户端 / 用途 | Raw | gh-proxy | jsDelivr | ghfast |
+| Client / Purpose | Raw | gh-proxy | jsDelivr | ghfast |
 | :-- | :-- | :-- | :-- | :-- |
-| TVBox / 影视仓 | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) |
-| TVBox 精简版 | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) |
-| TVBox 多仓 | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.txt) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) |
-| MoonTV / LunaTV | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/moontv.json) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) |
-| LibreTV / EchoTV | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/libretv.json) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) |
-| OuonnkiTV / KVideo | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/list.json) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) |
-| 纯文本清单 | [链接](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) | [链接](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) | [链接](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/sources.txt) | [链接](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) |
-| 直播源（已内置于全部配置） | [链接](https://live.hacks.tools/tv/iptv4.txt) | - | - | - |
+| TVBox / YSC | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json) |
+| TVBox / YSC lite | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json) |
+| TVBox / YSC multi-repo | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.txt) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.txt) |
+| MoonTV / LunaTV | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/moontv.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/moontv.json) |
+| LibreTV / EchoTV | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/libretv.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/libretv.json) |
+| OuonnkiTV / KVideo | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/list.json) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/list.json) |
+| Plain text list | [link](https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) | [link](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) | [link](https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/sources.txt) | [link](https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/sources.txt) |
+| Live TV (embedded in every config) | [link](https://live.hacks.tools/tv/iptv4.txt) | - | - | - |
 
-其余镜像线路见 [api/mirror.json](api/mirror.json)。TVBox / 影视仓：设置 → 配置地址，粘贴任意一列链接；影视仓导入后在「仓库管理」中启用。
+More routes are listed in [api/mirror.json](api/mirror.json). For TVBox / YSC: Settings → Config URL, then paste any link above; in YSC, enable the imported config under Repo Management.
 
-## 说明
+## Notes
 
-- 项目是纯配置文本生成器，不存储、不代理任何音视频内容。详见 [免责声明](DISCLAIMER.md)、[参与贡献](CONTRIBUTING.md)、[自托管与 CLI](docs/SELF_HOST.md)。
-- License: [MIT](LICENSE)。
+- This is a config text generator. It does not store or proxy any audio/video content. See [Disclaimer](DISCLAIMER_EN.md), [Contributing](CONTRIBUTING.md), [Self-hosting & CLI](docs/SELF_HOST.md).
+- License: [MIT](LICENSE).

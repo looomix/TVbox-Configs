@@ -2,7 +2,7 @@
 
 **Version v1.0 · Effective 2026-12-09 · Applies to: all code, documentation and subscription files (`api/*.json`, `api/*.txt`) in this repository**
 
-[中文](DISCLAIMER.md) · [README](README_EN.md)
+[中文](DISCLAIMER.md) · [README](README.md)
 
 > **Bottom line:** this project is a **config text generator**. It is not a content provider, not a streaming platform, and not a proxy or CDN. It only arranges the **addresses and category labels** of third-party video endpoints into text. It does not store, cache or proxy any audiovisual content. You bear all usage and compliance risk yourself. **This disclaimer cannot waive liability imposed by mandatory law**, and it cannot turn an unlawful act into a lawful one.
 

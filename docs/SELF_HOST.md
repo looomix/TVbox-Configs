@@ -1,43 +1,43 @@
-# 自托管与 CLI
+# Self-hosting & CLI
 
-## 环境要求
+## Requirements
 
-- Go 1.23+（无第三方依赖，无需 `go.sum`）
-- 或 Docker
-- 可访问上游清单、探活目标与 `https://live.hacks.tools/` 的网络
+- Go 1.23+ (no third-party dependencies, no `go.sum` needed)
+- Or Docker
+- Network access to upstream feeds, probe targets and `https://live.hacks.tools/`
 
-## 本地运行
+## Local run
 
 ```bash
 go build -o bin/tvboxgen ./cmd/tvboxgen
-./bin/tvboxgen -force                # 全量：抓取、探活、校验直播、生成 api/
-./bin/tvboxgen                       # 默认 360h 间隔，首次/到期时执行全量检查
-./bin/tvboxgen -feed-only            # 只抓取上游并更新 sources/sources.json
+./bin/tvboxgen -force                # full: fetch, probe, verify live, generate api/
+./bin/tvboxgen                       # default 360h interval; full check when due or first run
+./bin/tvboxgen -feed-only            # fetch upstream feeds and update sources/sources.json only
 ```
 
-在 fork 中运行会自动读取 `GITHUB_REPOSITORY` / `GITHUB_REF_NAME` 生成属于你的订阅链接；本地运行也可手动传入 `-owner`、`-repo`、`-branch`。
+When run in a fork it reads `GITHUB_REPOSITORY` / `GITHUB_REF_NAME` automatically to generate your own subscription links; for local runs you can pass `-owner`, `-repo`, `-branch` manually.
 
-## 常用参数
+## Common flags
 
-| 参数 | 默认值 | 说明 |
+| Flag | Default | Description |
 | :-- | :-- | :-- |
-| `-sources` | `sources/sources.json` | 主源库 |
-| `-feeds` | `sources/feeds.json` | 上游清单 |
-| `-groups` | `sources/groups.json` | 分类规则与词表 |
-| `-overrides` | `sources/overrides.json` | 增删/屏蔽/补丁 |
-| `-live` | `sources/live.json` | 直播源列表 |
-| `-out` | `api` | 输出目录 |
-| `-interval` | `360h` | 距上次更新不足该间隔则跳过（`-force` 忽略） |
-| `-deep-interval` | `360h` | 两次全量深检的最大间隔 |
-| `-timeout` / `-workers` / `-budget` | `8s` / `24` / `240s` | 单请求超时、并发、总预算（0 不限制） |
-| `-history` | `30` | 每源保留的检查历史点数，用于成功率/评分 |
-| `-blacklist-after` | `3` | 连续失败多少次自动黑名单（0 关闭） |
-| `-probe-mirrors` | `true` | 实测镜像线路并重排 |
-| `-feed-only` | `false` | 只合并上游 |
-| `-probe <url>` / `-probe-out` | — | 单源探活并可选输出 JSON |
-| `-report` / `-why <名称或API>` | — | 查看 `status.json` 摘要 / 单源详情 |
-| `-import <file>` | — | 将本地 TXT/JSON 列表导入 `sources.json` |
-| `-version` | — | 输出版本号 |
+| `-sources` | `sources/sources.json` | Main source library |
+| `-feeds` | `sources/feeds.json` | Upstream feeds |
+| `-groups` | `sources/groups.json` | Classification rules and dictionary |
+| `-overrides` | `sources/overrides.json` | Add / block / patch entries |
+| `-live` | `sources/live.json` | Live playlist list |
+| `-out` | `api` | Output directory |
+| `-interval` | `360h` | Skip if the last update is newer than this (`-force` ignores it) |
+| `-deep-interval` | `360h` | Maximum interval between two full deep checks |
+| `-timeout` / `-workers` / `-budget` | `8s` / `24` / `240s` | Per-request timeout, concurrency, total budget (0 = unlimited) |
+| `-history` | `30` | Check history points kept per source for success rate / score |
+| `-blacklist-after` | `3` | Consecutive failures before auto-blacklisting (0 = off) |
+| `-probe-mirrors` | `true` | Test mirror routes and reorder them |
+| `-feed-only` | `false` | Merge upstream feeds only |
+| `-probe <url>` / `-probe-out` | — | Probe one source, optionally write JSON output |
+| `-report` / `-why <name or API>` | — | Show `status.json` summary / one source's details |
+| `-import <file>` | — | Import a local TXT/JSON list into `sources.json` |
+| `-version` | — | Print version |
 
 ## Docker
 
@@ -49,16 +49,16 @@ docker run --rm -v "$PWD:/workspace" -w /workspace tvboxgen -force -workers=16 -
 
 ## GitHub Actions
 
-仓库自带：
+Included workflows:
 
-- `.github/workflows/update.yml`：每月 1/16/31 日附近（约每 15 天）全量更新一次，不再每日巡检；提交 `api/` 与 `sources/`，并上传 14 天 API 快照。
-- `.github/workflows/ci.yml`：PR/push 时执行 gofmt、vet、`go test -race`、build、JSON 校验。
-- `.github/workflows/release.yml`：推送 `v*` 标签时构建 Linux/macOS/Windows 二进制并发布 Release 与 `SHA256SUMS.txt`。
+- `.github/workflows/update.yml`: full update around the 1st/16th/31st of each month (about every 15 days) instead of daily checks; commits `api/` and `sources/`, and uploads a 14-day API snapshot.
+- `.github/workflows/ci.yml`: runs gofmt, vet, `go test -race`, build and JSON validation on PR/push.
+- `.github/workflows/release.yml`: pushing a `v*` tag builds Linux/macOS/Windows binaries and publishes a Release with `SHA256SUMS.txt`.
 
-可选 Secret：`TVBOX_WEBHOOK_URL`。当可用源数量相比上次下降超过 20% 时，会向该地址 POST JSON（包含 `msg_type/content/text` 字段，兼容飞书/通用机器人）。
+Optional secret: `TVBOX_WEBHOOK_URL`. When the number of working sources drops by more than 20% compared with the previous run, a JSON payload is POSTed to this URL (with `msg_type/content/text` fields, compatible with Feishu and generic bots).
 
-## Fork 建议
+## Fork tips
 
-1. Fork 后启用 Actions，并将默认分支保护设置为要求 `CI / test` 通过。
-2. 想维护自己的源清单时，只改 `sources/` 下配置即可；不要开启 GitHub Pages，本项目不生成静态站点。
-3. 如需自定义域名/代理，可参考 `deploy/cloudflare-worker/` 模板。
+1. After forking, enable Actions and require `CI / test` to pass in the default branch protection rule.
+2. Maintain your own sources by editing only `sources/`; do not enable GitHub Pages, since this project does not generate a static site.
+3. For a custom domain/proxy, see the template under `deploy/cloudflare-worker/`.
