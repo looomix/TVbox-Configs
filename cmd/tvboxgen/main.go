@@ -793,9 +793,6 @@ func scoreOf(hist []model.Check, latencyMs int, searchable bool, currentlyOK boo
 		}
 	}
 	rate = math.Round(float64(okCount)/float64(len(h))*1000) / 1000
-	if !currentlyOK && latencyMs > 0 {
-		// Still use latency, a slow-but-working source is not penalised to 0.
-	}
 	lat := latencyMs
 	if lat < 0 {
 		lat = 0

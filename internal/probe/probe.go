@@ -347,7 +347,7 @@ func parseBody(body []byte) outcome {
 }
 
 func parseXML(data []byte) (outcome, bool) {
-	videos := []xmlVideo{}
+	var videos []xmlVideo
 	var wrapped struct {
 		Videos []xmlVideo `xml:"list>video"`
 	}

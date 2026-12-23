@@ -221,9 +221,6 @@ func scoreBreakdownOf(hist []model.Check, latencyMs int, searchable bool, vods i
 	if playable {
 		play = 10
 	}
-	if currentlyOK {
-		// keep the score zero for disabled/never-verified entries
-	}
 	score = uptime + latency + search + cat + play
 	if score > 100 {
 		score = 100
