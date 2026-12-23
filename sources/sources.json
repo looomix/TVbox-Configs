@@ -222,7 +222,7 @@
     },
     {
       "id": "suboziyuannet-3b5c",
-      "name": "速播 (suboziyuan.net 2)",
+      "name": "速播 (suboziyuan.net)",
       "api": "https://www.suboziyuan.net/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -629,7 +629,7 @@
     },
     {
       "id": "apihnzy2com-c627",
-      "name": "红牛 (api.hnzy2.com 2)",
+      "name": "红牛 (api.hnzy2.com)",
       "api": "https://api.hnzy2.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -637,7 +637,7 @@
     },
     {
       "id": "apijyzycom-e6cb",
-      "name": "金鹰 (api.jyzy.com 2)",
+      "name": "金鹰 (api.jyzy.com)",
       "api": "https://api.jyzy.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -758,7 +758,7 @@
     },
     {
       "id": "caijimaotaizycc-c199",
-      "name": "茅台 (caiji.maotaizy.cc 2)",
+      "name": "茅台 (caiji.maotaizy.cc)",
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -794,7 +794,7 @@
     },
     {
       "id": "360zyzzcom-d671",
-      "name": "360 (360zyzz.com 2)",
+      "name": "360 (360zyzz.com)",
       "api": "https://360zyzz.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -802,7 +802,7 @@
     },
     {
       "id": "apiffzyapicom-18ee",
-      "name": "非凡 (api.ffzyapi.com 2)",
+      "name": "非凡 (api.ffzyapi.com)",
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -816,7 +816,7 @@
     },
     {
       "id": "apizuidapicom-a691",
-      "name": "最大 (api.zuidapi.com 2)",
+      "name": "最大 (api.zuidapi.com)",
       "api": "https://api.zuidapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -829,7 +829,7 @@
     },
     {
       "id": "apixinlangapicom-94e2",
-      "name": "新浪 (api.xinlangapi.com 2)",
+      "name": "新浪 (api.xinlangapi.com)",
       "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -842,7 +842,7 @@
     },
     {
       "id": "subocaijicom-2e8e",
-      "name": "速播 (subocaiji.com 3)",
+      "name": "速播 (subocaiji.com)",
       "api": "https://subocaiji.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -891,7 +891,7 @@
     },
     {
       "id": "cjrycjapicom-1977",
-      "name": "如意 (cj.rycjapi.com 2)",
+      "name": "如意 (cj.rycjapi.com)",
       "api": "https://cj.rycjapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -905,7 +905,7 @@
     },
     {
       "id": "hhzyapicom-0fd9",
-      "name": "豪华 (hhzyapi.com 2)",
+      "name": "豪华 (hhzyapi.com)",
       "api": "https://hhzyapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -931,7 +931,7 @@
     },
     {
       "id": "suoniapicom-3e78",
-      "name": "索尼 (suoniapi.com 2)",
+      "name": "索尼 (suoniapi.com)",
       "api": "https://suoniapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -945,7 +945,7 @@
     },
     {
       "id": "caijikuaichezyorg-28a3",
-      "name": "快车 (caiji.kuaichezy.org 2)",
+      "name": "快车 (caiji.kuaichezy.org)",
       "api": "https://caiji.kuaichezy.org/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -956,7 +956,7 @@
     },
     {
       "id": "xsdsdzyapicom-de41",
-      "name": "闪电 (xsd.sdzyapi.com 2)",
+      "name": "闪电 (xsd.sdzyapi.com)",
       "api": "https://xsd.sdzyapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -964,7 +964,7 @@
     },
     {
       "id": "hsckzyxyz-e46f",
-      "name": "黄色仓库 - NSFW",
+      "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
@@ -972,7 +972,7 @@
     },
     {
       "id": "beiyongslapibfcom-7cb2",
-      "name": "森林 - NSFW",
+      "name": "森林",
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
@@ -980,7 +980,7 @@
     },
     {
       "id": "xingba222com-b774",
-      "name": "杏吧 - NSFW",
+      "name": "杏吧",
       "api": "https://xingba222.com/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
@@ -991,7 +991,7 @@
     },
     {
       "id": "dadiapicom-6f2f",
-      "name": "大地 - NSFW",
+      "name": "大地",
       "api": "https://dadiapi.com/feifei",
       "group": "成人",
       "enabled": true,
@@ -999,7 +999,7 @@
     },
     {
       "id": "caijisemaozynet-37da",
-      "name": "色猫 - NSFW",
+      "name": "色猫",
       "api": "https://caiji.semaozy.net/inc/apijson_vod.php/provide/vod",
       "group": "成人",
       "enabled": true,
@@ -1007,7 +1007,7 @@
     },
     {
       "id": "qlyscc-7ece",
-      "name": "1447msxn--6orr3pi6g9uu 麒麟影音",
+      "name": "麒麟影音",
       "api": "https://www.qlys.cc/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1015,7 +1015,7 @@
     },
     {
       "id": "apiwsyzynet-d8ed",
-      "name": "1447msxn--6orr3pi6g9uu 旺旺二号",
+      "name": "旺旺二号",
       "api": "https://api.wsyzy.net/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1027,7 +1027,7 @@
     },
     {
       "id": "afasucom-e650",
-      "name": "164mshttpscluntopfunjson 湿妹 采集",
+      "name": "湿妹",
       "api": "http://www.afasu.com/api/xml.php",
       "group": "18+",
       "enabled": true,
@@ -1038,7 +1038,7 @@
     },
     {
       "id": "apihuosuapicc-a096",
-      "name": "164mshttpscluntopfunjson 火速 采集",
+      "name": "火速",
       "api": "https://api.huosuapi.cc/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "apiheiapicc-7db8",
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1054,7 +1054,7 @@
     },
     {
       "id": "caijidiyizynet-33fa",
-      "name": "1447msxn--6orr3pi6g9uu 第一",
+      "name": "第一",
       "api": "https://caiji.diyizy.net/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "msniicom-6ed2",
-      "name": "101msapple 美少女资源已修复",
+      "name": "美少女资源",
       "api": "https://www.msnii.com/api/xml.php",
       "group": "18+",
       "enabled": true,
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "kxgavcom-6915",
-      "name": "101msapple 白嫖资源已修复",
+      "name": "白嫖资源",
       "api": "https://www.kxgav.com/api/xml.php",
       "group": "18+",
       "enabled": true,
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "shayuapicom-3d65",
-      "name": "101msapple 鲨鱼影视",
+      "name": "鲨鱼影视",
       "api": "https://shayuapi.com/api.php/Seacms/vod/at/xml/",
       "group": "成人",
       "enabled": true,
@@ -1086,7 +1086,7 @@
     },
     {
       "id": "dadiapicom-9edc",
-      "name": "101msapple 大地av",
+      "name": "大地av",
       "api": "https://dadiapi.com/apple_m3u8.php",
       "group": "18+",
       "enabled": true,
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "xrbspcom-540d",
-      "name": "101msapple 淫水机资源已修复",
+      "name": "淫水机资源",
       "api": "https://www.xrbsp.com/api/xml.php",
       "group": "18+",
       "enabled": true,
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "gdlspcom-e9a9",
-      "name": "101msapple 香奶儿资源已修复",
+      "name": "香奶儿资源",
       "api": "https://www.gdlsp.com/api/xml.php",
       "group": "18+",
       "enabled": true,
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "pgxdycom-d49e",
-      "name": "101msapple 黄AV资源已修复",
+      "name": "黄AV资源",
       "api": "https://www.pgxdy.com/api/xml.php",
       "group": "18+",
       "enabled": true,
@@ -1118,7 +1118,7 @@
     },
     {
       "id": "xkykmoviecom-7851",
-      "name": "67msvv 影视 星光4K直连",
+      "name": "星光4K直连",
       "api": "https://xkykmovie.com/api/maccms",
       "group": "4K",
       "enabled": true,
@@ -1126,7 +1126,7 @@
     },
     {
       "id": "tyyszycom-d058",
-      "name": "67msvv 影视 天涯",
+      "name": "天涯",
       "api": "http://tyyszy.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1138,7 +1138,7 @@
     },
     {
       "id": "ffzytv-69cd",
-      "name": "67msvv 影视 非凡直连",
+      "name": "非凡直连",
       "api": "http://ffzy.tv/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1149,7 +1149,7 @@
     },
     {
       "id": "apiukuapicom-17e5",
-      "name": "67msvv 影视 尤酷直连",
+      "name": "尤酷直连",
       "api": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "154219117232-7c08",
-      "name": "67msvv 影视 建安",
+      "name": "建安",
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1171,7 +1171,7 @@
     },
     {
       "id": "apijulianglive-84c8",
-      "name": "67msvv 影视 巨量",
+      "name": "巨量",
       "api": "https://api.juliang.live/api/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "apiwujinapicom-6886",
-      "name": "67msvv 影视 无尽",
+      "name": "无尽",
       "api": "https://api.wujinapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "cdndzzyapicom-33ca",
-      "name": "101msapple 大众",
+      "name": "大众",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/",
       "group": "综合",
       "enabled": true,
@@ -1205,7 +1205,7 @@
     },
     {
       "id": "caijidbzy5com-6b34",
-      "name": "101msapple 豆瓣",
+      "name": "豆瓣",
       "api": "https://caiji.dbzy5.com/api.php/provide/vod/at/josn/",
       "group": "综合",
       "enabled": true,
@@ -1219,7 +1219,7 @@
     },
     {
       "id": "apiwwzytv-28d9",
-      "name": "101msapple 旺旺",
+      "name": "旺旺",
       "api": "https://api.wwzy.tv/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1230,7 +1230,7 @@
     },
     {
       "id": "collectwolongzycc-a507",
-      "name": "101msapple 卧龙",
+      "name": "卧龙",
       "api": "https://collect.wolongzy.cc/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "91jpzywcom-770f",
-      "name": "101msapple 91精品",
+      "name": "91精品",
       "api": "https://91jpzyw.com/api.php/provide/vod/at/json",
       "group": "综合",
       "enabled": true,
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "xzybb1com-8497",
-      "name": "101msapple 幸",
+      "name": "幸",
       "api": "https://xzybb1.com/api.php/provide/vod/at/xml",
       "group": "综合",
       "enabled": true,
@@ -1254,7 +1254,7 @@
     },
     {
       "id": "apisexnguoncom-2a2b",
-      "name": "101msapple 色南国",
+      "name": "色南国",
       "api": "https://api.sexnguon.com/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1262,7 +1262,7 @@
     },
     {
       "id": "apiapilyzycom-01c9",
-      "name": "101msapple 花椒",
+      "name": "花椒",
       "api": "https://api.apilyzy.com/api.php/provide/vod/at/xml/",
       "group": "18+",
       "enabled": true,
@@ -1273,7 +1273,7 @@
     },
     {
       "id": "apittzycom-b68a",
-      "name": "101msapple 探探",
+      "name": "探探",
       "api": "https://apittzy.com/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1281,7 +1281,7 @@
     },
     {
       "id": "lbapibycom-8624",
-      "name": "101msapple AIvin",
+      "name": "AIvin",
       "api": "http://lbapiby.com/api.php/provide/vod/at/xml",
       "group": "18+",
       "enabled": true,
@@ -1289,7 +1289,7 @@
     },
     {
       "id": "kkzyme-3f21",
-      "name": "101msapple 成人51",
+      "name": "成人51",
       "api": "https://kkzy.me/api.php/provide/vod/",
       "group": "成人",
       "enabled": true,
@@ -1297,7 +1297,7 @@
     },
     {
       "id": "mygzycjcom-e5ad",
-      "name": "101msapple 18JAV名优",
+      "name": "18JAV名优",
       "api": "http://mygzycj.com/api.php?ac=list",
       "group": "成人",
       "enabled": true,
@@ -1305,7 +1305,7 @@
     },
     {
       "id": "caijinaichaapicom-4af7",
-      "name": "101msapple 奶茶资源已修复",
+      "name": "奶茶资源",
       "api": "https://caiji.naichaapi.com/inc/api.php",
       "group": "18+",
       "enabled": true,
@@ -1313,7 +1313,7 @@
     },
     {
       "id": "apiyikanapicom-0f27",
-      "name": "101msapple 易看",
+      "name": "易看",
       "api": "https://api.yikanapi.com/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1321,7 +1321,7 @@
     },
     {
       "id": "haiwaikancom-0527",
-      "name": "153ms我 海外看墙外",
+      "name": "海外看墙外",
       "api": "https://haiwaikan.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1329,7 +1329,7 @@
     },
     {
       "id": "apisouavzyvip-25f9",
-      "name": "164mshttpscluntopfunjson souav 采集",
+      "name": "souav",
       "api": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
       "group": "18+",
       "enabled": true,
@@ -1340,7 +1340,7 @@
     },
     {
       "id": "caijisemaozynet-8039",
-      "name": "164mshttpscluntopfunjson 色猫 采集",
+      "name": "色猫",
       "api": "https://caiji.semaozy.net/inc/apijson_vod.php",
       "group": "18+",
       "enabled": true,
@@ -1348,7 +1348,7 @@
     },
     {
       "id": "888davcom-bf42",
-      "name": "164mshttpscluntopfunjson 抖阴 采集",
+      "name": "抖阴",
       "api": "https://www.888dav.com/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1356,7 +1356,7 @@
     },
     {
       "id": "mgzyz1com-ba51",
-      "name": "164mshttpscluntopfunjson 芒果 采集",
+      "name": "芒果",
       "api": "https://mgzyz1.com/api.php/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "523zywme-bf69",
-      "name": "164mshttpscluntopfunjson 523 采集",
+      "name": "523",
       "api": "https://523zyw.me/inc/apijson_vod.php",
       "group": "18+",
       "enabled": true,
@@ -1372,7 +1372,7 @@
     },
     {
       "id": "apiyzzy-apicom-5a28",
-      "name": "204ms5 柚子影视",
+      "name": "柚子影视",
       "api": "https://api.yzzy-api.com/inc/api.php/provide/vod/at/xml",
       "group": "综合",
       "enabled": true,
@@ -1380,7 +1380,7 @@
     },
     {
       "id": "bybfzyapicom-847b",
-      "name": "204ms5 暴风影视",
+      "name": "暴风影视",
       "api": "http://by.bfzyapi.com/api.php/provide/vod/at/xml",
       "group": "综合",
       "enabled": true,
@@ -1388,7 +1388,7 @@
     },
     {
       "id": "xybacn-2808",
-      "name": "204ms5 点播源",
+      "name": "点播源",
       "api": "http://www.xyba.cn/api.php/provide/vod/at/xml/",
       "group": "综合",
       "enabled": true,
@@ -1396,7 +1396,7 @@
     },
     {
       "id": "apiokzywnet-1dbd",
-      "name": "213ms我的 OK",
+      "name": "OK",
       "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml",
       "group": "综合",
       "enabled": true,
@@ -1407,7 +1407,7 @@
     },
     {
       "id": "bfxoxowin86cisyapcom-735d",
-      "name": "213ms我的 暴风资源2",
+      "name": "暴风资源2",
       "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1415,7 +1415,7 @@
     },
     {
       "id": "sdzyapicom-468e",
-      "name": "213ms我的 闪电API",
+      "name": "闪电API",
       "api": "https://sdzyapi.com/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1428,7 +1428,7 @@
     },
     {
       "id": "shandianzycom-3319",
-      "name": "213ms我的 闪电",
+      "name": "闪电",
       "api": "https://shandianzy.com/api.php/provide/vod/at/xml",
       "group": "综合",
       "enabled": true,
@@ -1439,7 +1439,7 @@
     },
     {
       "id": "apiwujinapicc-d14a",
-      "name": "213ms我的 无尽CC",
+      "name": "无尽CC",
       "api": "https://api.wujinapi.cc/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1447,7 +1447,7 @@
     },
     {
       "id": "apiwujinapinet-6c23",
-      "name": "213ms我的 无尽NET",
+      "name": "无尽NET",
       "api": "https://api.wujinapi.net/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1458,7 +1458,7 @@
     },
     {
       "id": "yayazy2com-8ead",
-      "name": "213ms我的 鸭鸭资源2",
+      "name": "鸭鸭资源2",
       "api": "https://yayazy2.com/api.php/provide/vod/at/xml",
       "group": "综合",
       "enabled": true,
@@ -1466,7 +1466,7 @@
     },
     {
       "id": "zjubavip-2b48",
-      "name": "213ms我的 追剧吧",
+      "name": "追剧吧",
       "api": "https://zjuba.vip/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -1474,7 +1474,7 @@
     },
     {
       "id": "huyaapicom-6b2c",
-      "name": "382ms123 虎牙",
+      "name": "虎牙",
       "api": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1487,7 +1487,7 @@
     },
     {
       "id": "cjffzyapicom-1242",
-      "name": "423ms直播 非凡",
+      "name": "非凡",
       "api": "http://cj.ffzyapi.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1501,7 +1501,7 @@
     },
     {
       "id": "apiyzzy-apicom-de14",
-      "name": "423ms直播 柚子",
+      "name": "柚子",
       "api": "https://api.yzzy-api.com/inc/api.php",
       "group": "综合",
       "enabled": true,
@@ -1509,7 +1509,7 @@
     },
     {
       "id": "api1080zykucom-6ec3",
-      "name": "988ms金鹰 高清2K",
+      "name": "高清2K",
       "api": "https://api.1080zyku.com/inc/apijson.php",
       "group": "综合",
       "enabled": true,
@@ -1517,7 +1517,7 @@
     },
     {
       "id": "cjhwbacom-8d20",
-      "name": "988ms金鹰 微吧影视",
+      "name": "微吧影视",
       "api": "https://cjhwba.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1525,7 +1525,7 @@
     },
     {
       "id": "apitiankongapicom-3d78",
-      "name": "988ms金鹰 星空影视",
+      "name": "星空影视",
       "api": "https://api.tiankongapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1533,7 +1533,7 @@
     },
     {
       "id": "ww96taieexyz-b4dc",
-      "name": "1447msxn--6orr3pi6g9uu 极速零一",
+      "name": "极速零一",
       "api": "https://ww96.taiee.xyz/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1541,7 +1541,7 @@
     },
     {
       "id": "bfzy2tv-1e6f",
-      "name": "1447msxn--6orr3pi6g9uu 暴风镜像",
+      "name": "暴风镜像",
       "api": "https://bfzy2.tv/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1552,7 +1552,7 @@
     },
     {
       "id": "apiyyzy-tvvip-53cf",
-      "name": "1447msxn--6orr3pi6g9uu 优质采集",
+      "name": "优质",
       "api": "https://api.yyzy-tv.vip/inc/apijson.php",
       "group": "综合",
       "enabled": true,
@@ -1560,7 +1560,7 @@
     },
     {
       "id": "lzizy8com-7bd7",
-      "name": "1447msxn--6orr3pi6g9uu 量子二号",
+      "name": "量子二号",
       "api": "https://lzizy8.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1568,7 +1568,7 @@
     },
     {
       "id": "caijijjzyapicom-63e2",
-      "name": "1447msxn--6orr3pi6g9uu 巨量",
+      "name": "巨量",
       "api": "http://caiji.jjzyapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1576,7 +1576,7 @@
     },
     {
       "id": "jisuziyuancom-1d11",
-      "name": "1447msxn--6orr3pi6g9uu 极速二号",
+      "name": "极速二号",
       "api": "http://www.jisuziyuan.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1584,7 +1584,7 @@
     },
     {
       "id": "apichangzhangtv-cd39",
-      "name": "1447msxn--6orr3pi6g9uu 厂长二号",
+      "name": "厂长二号",
       "api": "https://api.changzhang.tv/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "dyttzy5tv-1555",
-      "name": "1447msxn--6orr3pi6g9uu 天堂弹幕",
+      "name": "天堂弹幕",
       "api": "http://dyttzy5.tv/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1600,7 +1600,7 @@
     },
     {
       "id": "ddjzcbedxyz-7f20",
-      "name": "1447msxn--6orr3pi6g9uu DD",
+      "name": "DD",
       "api": "https://dd.jzcbed.xyz/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1608,7 +1608,7 @@
     },
     {
       "id": "honghgyxvip-206f",
-      "name": "1447msxn--6orr3pi6g9uu HG",
+      "name": "HG",
       "api": "https://hong.hgyx.vip/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1616,7 +1616,7 @@
     },
     {
       "id": "zitvcc-fa01",
-      "name": "1447msxn--6orr3pi6g9uu 天天影视",
+      "name": "天天影视",
       "api": "http://www.zitv.cc/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1624,7 +1624,7 @@
     },
     {
       "id": "lzzyapicom-2d8b",
-      "name": "113msvv 影视 量子直连",
+      "name": "量子直连",
       "api": "https://lzzyapi.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1635,7 +1635,7 @@
     },
     {
       "id": "suonizycom-b107",
-      "name": "113msvv 影视 索尼直连",
+      "name": "索尼直连",
       "api": "https://suonizy.com/api.php/provide/vod/at/xml/",
       "group": "综合",
       "enabled": true,
@@ -1646,7 +1646,7 @@
     },
     {
       "id": "apibfzycom-bd81",
-      "name": "113msvv 影视 暴風直连",
+      "name": "暴風直连",
       "api": "https://apibfzy.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1654,7 +1654,7 @@
     },
     {
       "id": "aosikazycom-fa77",
-      "name": "136mshttpscluntopfunjson 奥斯卡 采集",
+      "name": "奥斯卡",
       "api": "https://aosikazy.com/apiphp/provide/vod/",
       "group": "18+",
       "enabled": true,
@@ -1670,7 +1670,7 @@
     },
     {
       "id": "vnzyzcom-55d5",
-      "name": "越南 (vnzyz.com 2)",
+      "name": "越南 (vnzyz.com)",
       "api": "https://vnzyz.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1686,7 +1686,7 @@
     },
     {
       "id": "ckzyme-22a4",
-      "name": "CK (ckzy.me 2)",
+      "name": "CK (ckzy.me)",
       "api": "https://ckzy.me/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1718,7 +1718,7 @@
     },
     {
       "id": "wolongzywcom-9411",
-      "name": "影视 卧龙资源直连",
+      "name": "卧龙资源直连",
       "api": "https://wolongzyw.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1729,7 +1729,7 @@
     },
     {
       "id": "huaweibalive-e53f",
-      "name": "影视 华为吧直连",
+      "name": "华为吧直连",
       "api": "https://huaweiba.live/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1737,7 +1737,7 @@
     },
     {
       "id": "feisuzyapicom-aadc",
-      "name": "影视 飞速资源直连",
+      "name": "飞速资源直连",
       "api": "http://www.feisuzyapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1748,7 +1748,7 @@
     },
     {
       "id": "ikunzycom-ce96",
-      "name": "影视 ikun资源直连",
+      "name": "ikun资源直连",
       "api": "https://www.ikunzy.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "jsonxingba222com-dcf2",
-      "name": "杏吧资源站黄",
+      "name": "杏吧资源站",
       "api": "https://json.xingba222.com/api.php/provide/vod",
       "group": "成人",
       "enabled": true,
@@ -1764,7 +1764,7 @@
     },
     {
       "id": "tv2910501xyz-da14",
-      "name": "电影天堂 (tv2.910501.xyz 2)",
+      "name": "电影天堂 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/dyttzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1772,7 +1772,7 @@
     },
     {
       "id": "tv2910501xyz-2f4f",
-      "name": "暴风 (tv2.910501.xyz 2)",
+      "name": "暴风 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/bfzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1788,7 +1788,7 @@
     },
     {
       "id": "tv2910501xyz-4f00",
-      "name": "360 (tv2.910501.xyz 2)",
+      "name": "360 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/zy360/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1796,7 +1796,7 @@
     },
     {
       "id": "tv2910501xyz-b7ff",
-      "name": "极速 (tv2.910501.xyz 2)",
+      "name": "极速 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/jisu/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1804,7 +1804,7 @@
     },
     {
       "id": "tv2910501xyz-eb77",
-      "name": "魔都 (tv2.910501.xyz 2)",
+      "name": "魔都 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/mdzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1820,7 +1820,7 @@
     },
     {
       "id": "tv2910501xyz-614a",
-      "name": "量子 (tv2.910501.xyz 2)",
+      "name": "量子 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/lzi/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "tv2910501xyz-3e1e",
-      "name": "红牛 (tv2.910501.xyz 2)",
+      "name": "红牛 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/hongniuzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1836,7 +1836,7 @@
     },
     {
       "id": "tv2910501xyz-0e91",
-      "name": "新浪 (tv2.910501.xyz 2)",
+      "name": "新浪 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/xinlangaa/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1844,7 +1844,7 @@
     },
     {
       "id": "tv2910501xyz-31d8",
-      "name": "U酷 (tv2.910501.xyz 2)",
+      "name": "U酷 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/ukuapi/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1860,7 +1860,7 @@
     },
     {
       "id": "tv2910501xyz-c6f8",
-      "name": "豪华 (tv2.910501.xyz 2)",
+      "name": "豪华 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/hhzyapi/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "tv2910501xyz-3057",
-      "name": "爱奇艺 (tv2.910501.xyz 2)",
+      "name": "爱奇艺 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/aqyzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1884,7 +1884,7 @@
     },
     {
       "id": "tv2910501xyz-a5c5",
-      "name": "优质 (tv2.910501.xyz 2)",
+      "name": "优质 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/yzzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1892,7 +1892,7 @@
     },
     {
       "id": "tv2910501xyz-745b",
-      "name": "如意 (tv2.910501.xyz 2)",
+      "name": "如意 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/rycj/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1900,7 +1900,7 @@
     },
     {
       "id": "tv2910501xyz-ef43",
-      "name": "金鹰点播 (tv2.910501.xyz 2)",
+      "name": "金鹰点播 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/jinyingzy/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1908,7 +1908,7 @@
     },
     {
       "id": "tv2910501xyz-a102",
-      "name": "光速 (tv2.910501.xyz 2)",
+      "name": "光速 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/guangsuapi/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1916,7 +1916,7 @@
     },
     {
       "id": "caijixgzyapicom-e787",
-      "name": "西瓜 1080P中",
+      "name": "西瓜",
       "api": "https://caiji.xgzyapi.com/api.php/provide/vod/?from=xiguam3u8",
       "group": "综合",
       "enabled": true,
@@ -1924,7 +1924,7 @@
     },
     {
       "id": "ikunzynet-ca33",
-      "name": "爱坤影视 1080P中",
+      "name": "爱坤影视",
       "api": "https://ikunzy.net/api.php/provide/vod?",
       "group": "综合",
       "enabled": true,
@@ -1935,7 +1935,7 @@
     },
     {
       "id": "ikzy1com-69e6",
-      "name": "iKun资源 1080P中",
+      "name": "iKun资源",
       "api": "https://ikzy1.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1943,7 +1943,7 @@
     },
     {
       "id": "taopianapicom-3a53",
-      "name": "淘片采集 360P中",
+      "name": "淘片",
       "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "group": "综合",
       "enabled": true,
@@ -1951,7 +1951,7 @@
     },
     {
       "id": "cicu-7baf",
-      "name": "小胡资源 API快",
+      "name": "小胡资源",
       "api": "http://c.小胡.icu/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1959,7 +1959,7 @@
     },
     {
       "id": "kekezy1com-eb44",
-      "name": "可可采集 API快",
+      "name": "可可",
       "api": "https://kekezy1.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1967,7 +1967,7 @@
     },
     {
       "id": "88180189com-d64b",
-      "name": "八九影视 API快",
+      "name": "八九影视",
       "api": "https://88.180189.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1975,7 +1975,7 @@
     },
     {
       "id": "zyjinchancaijicom-d7af",
-      "name": "金蝉资源刺桐 API快",
+      "name": "金蝉资源刺桐",
       "api": "https://zy.jinchancaiji.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1983,7 +1983,7 @@
     },
     {
       "id": "200121com-3d3b",
-      "name": "海外电影聚 API快",
+      "name": "海外电影聚",
       "api": "https://www.200121.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -1991,7 +1991,7 @@
     },
     {
       "id": "49zy1com-c517",
-      "name": "四九资源 API中",
+      "name": "四九资源",
       "api": "https://49zy1.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "enabled": true,
@@ -1999,7 +1999,7 @@
     },
     {
       "id": "caijiqhzyapicom-5635",
-      "name": "奇虎采集 API中",
+      "name": "奇虎",
       "api": "https://caiji.qhzyapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2007,7 +2007,7 @@
     },
     {
       "id": "caijikczyapicom-cbf6",
-      "name": "快车采集 API中",
+      "name": "快车",
       "api": "https://caiji.kczyapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2018,7 +2018,7 @@
     },
     {
       "id": "caijicyou-90c4",
-      "name": "789资源刺桐 API中",
+      "name": "789资源刺桐",
       "api": "http://www.caiji.cyou/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2026,7 +2026,7 @@
     },
     {
       "id": "lzizy1com-ff0a",
-      "name": "量子资源 API中",
+      "name": "量子资源",
       "api": "https://lzizy1.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2034,7 +2034,7 @@
     },
     {
       "id": "cjvodimgtop-f7c1",
-      "name": "影图资源 API中",
+      "name": "影图资源",
       "api": "https://cj.vodimg.top/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2042,7 +2042,7 @@
     },
     {
       "id": "appbfzyapicom-9daa",
-      "name": "暴风影音 API慢",
+      "name": "暴风影音",
       "api": "https://app.bfzyapi.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2050,7 +2050,7 @@
     },
     {
       "id": "collectwolongzywcom-8860",
-      "name": "卧龙资源 API慢",
+      "name": "卧龙资源",
       "api": "https://collect.wolongzyw.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2058,7 +2058,7 @@
     },
     {
       "id": "ahjiumancom-62e4",
-      "name": "飘花影院刺桐 API慢",
+      "name": "飘花影院刺桐",
       "api": "http://www.ahjiuman.com/api.php/provide/vod/at/json",
       "group": "综合",
       "enabled": true,
@@ -2066,7 +2066,7 @@
     },
     {
       "id": "ffzy1tv-41c4",
-      "name": "非凡资源 API慢",
+      "name": "非凡资源",
       "api": "http://ffzy1.tv/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2074,7 +2074,7 @@
     },
     {
       "id": "json02heimuerxyz-53b0",
-      "name": "木耳秒播 API慢",
+      "name": "木耳秒播",
       "api": "https://json02.heimuer.xyz/api.php/provide/vod",
       "group": "综合",
       "enabled": true,
@@ -2085,7 +2085,7 @@
     },
     {
       "id": "911yswtop-0261",
-      "name": "天翼资源刺桐 API慢",
+      "name": "天翼资源刺桐",
       "api": "https://www.911ysw.top/tianyi.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2093,7 +2093,7 @@
     },
     {
       "id": "apiyyzy-tvvip-537d",
-      "name": "优质资源刺桐 API慢",
+      "name": "优质资源刺桐",
       "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
       "group": "综合",
       "enabled": true,
@@ -2101,7 +2101,7 @@
     },
     {
       "id": "mvwogglink-e975",
-      "name": "明星MV API慢",
+      "name": "明星MV",
       "api": "https://mv.wogg.link/mv/vod",
       "group": "综合",
       "enabled": true,
@@ -2109,7 +2109,7 @@
     },
     {
       "id": "appimgssxmallcn-af43",
-      "name": "旋风EXO API慢",
+      "name": "旋风EXO",
       "api": "http://appimg.ssxmall.cn/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2117,7 +2117,7 @@
     },
     {
       "id": "yscxkjgcn-034e",
-      "name": "创享 采集",
+      "name": "创享",
       "api": "https://ys.cxkjg.cn/api/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2125,7 +2125,7 @@
     },
     {
       "id": "pgfenwe078cf-14e8",
-      "name": "四圈 采集",
+      "name": "四圈",
       "api": "https://pg.fenwe078.cf/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2133,7 +2133,7 @@
     },
     {
       "id": "mtzyme-cc42",
-      "name": "茅台 采集",
+      "name": "茅台",
       "api": "https://mtzy.me/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2141,7 +2141,7 @@
     },
     {
       "id": "jszyapicjcom-5fd5",
-      "name": "极速 采集",
+      "name": "极速",
       "api": "https://jszyapicj.com/api.php/provide/vod/",
       "group": "综合",
       "enabled": true,
@@ -2157,7 +2157,7 @@
     },
     {
       "id": "apimaozyapicom-7145",
-      "name": "色猫2 采集",
+      "name": "色猫2",
       "api": "https://api.maozyapi.com/inc/apijson_vod.php",
       "group": "18+",
       "enabled": true,

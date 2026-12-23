@@ -58,6 +58,7 @@ func main() {
 	repo := flag.String("repo", dRepo, "github repo used for mirror urls")
 	branch := flag.String("branch", dBranch, "branch used for mirror urls")
 	feedOnly := flag.Bool("feed-only", false, "only merge feeds into sources.json, do not probe")
+	rebuild := flag.Bool("rebuild", false, "regenerate api/ from the existing status.json without probing")
 	probeURL := flag.String("probe", "", "probe one api url only and exit")
 	probeOut := flag.String("probe-out", "", "write the single probe result to this json file")
 	showReport := flag.Bool("report", false, "print a summary of the latest api/status.json and exit")
@@ -134,6 +135,27 @@ func main() {
 
 	var prev model.Report
 	hasPrev := gen.ReadJSON(rel("status.json"), &prev) == nil
+	if *rebuild {
+		if !hasPrev {
+			fatal("-rebuild requires an existing %s", rel("status.json"))
+		}
+		cleanSourceFile(&sf)
+		if _, err := gen.WriteJSONIfChanged(*sourcesPath, sf); err != nil {
+			fatal("write %s: %v", *sourcesPath, err)
+		}
+		cleanReport(&prev)
+		if err := writeAllArtifacts(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
+			fatal("write artifacts: %v", err)
+		}
+		if err := gen.WriteJSON(rel("status.json"), &prev); err != nil {
+			fatal("write status.json: %v", err)
+		}
+		if err := writeStats(rel("stats.json"), &prev); err != nil {
+			fatal("write stats.json: %v", err)
+		}
+		fmt.Printf("rebuilt %s from existing status.json (no probing)\n", *outDir)
+		return
+	}
 	if !*force && !*feedOnly && hasPrev && prev.UpdatedAt != "" {
 		if last, err := time.Parse(time.RFC3339, prev.UpdatedAt); err == nil {
 			if next := last.Add(*interval); start.Before(next) {
@@ -242,6 +264,9 @@ func main() {
 		}
 	}
 	applyOverrides(kept, allList, ov.Patch)
+	for i := range allList {
+		allList[i].Name = model.CleanDisplayName(allList[i].Name, allList[i].API)
+	}
 
 	list := allList
 	fromFeed := 0
@@ -361,7 +386,7 @@ func main() {
 		}
 		st := model.Status{
 			ID:         s.ID,
-			Name:       s.Name,
+			Name:       model.CleanDisplayName(s.Name, s.API),
 			API:        s.API,
 			Group:      s.Group,
 			Note:       s.Note,
@@ -533,6 +558,77 @@ func sanitizeName(s string) string {
 		s = string(r[:60])
 	}
 	return strings.TrimSpace(s)
+}
+
+// cleanSourceFile applies the display-name cleanup to stored manual sources.
+func cleanSourceFile(sf *model.SourceFile) {
+	for i := range sf.Sources {
+		sf.Sources[i].Name = model.CleanDisplayName(sf.Sources[i].Name, sf.Sources[i].API)
+	}
+}
+
+// cleanReport tidies the human-facing fields of a status report: display
+// names, history timestamps (UTC, sorted), aliases (sorted, unique) and mirror
+// route labels.
+func cleanReport(rep *model.Report) {
+	nameMap := map[string]string{
+		"gh-proxy 加速": "gh-proxy", "jsDelivr CDN": "jsDelivr CDN", "Raw 直连": "Raw",
+		"ghproxy 加速": "ghproxy", "ghfast 加速": "ghfast",
+	}
+	for i := range rep.MirrorRoutes {
+		if n, ok := nameMap[rep.MirrorRoutes[i].Name]; ok {
+			rep.MirrorRoutes[i].Name = n
+		}
+	}
+	for i := range rep.Sources {
+		st := &rep.Sources[i]
+		st.Name = model.CleanDisplayName(st.Name, st.API)
+		st.History = normalizeHistory(st.History)
+		if len(st.Aliases) > 0 {
+			seen := map[string]bool{}
+			out := make([]string, 0, len(st.Aliases))
+			for _, a := range st.Aliases {
+				a = strings.TrimSpace(a)
+				if a != "" && !seen[a] {
+					seen[a] = true
+					out = append(out, a)
+				}
+			}
+			sort.Strings(out)
+			st.Aliases = out
+		}
+	}
+}
+
+// normalizeHistory keeps check timestamps in UTC RFC3339 and sorted oldest to
+// newest, removing duplicates so success-rate calculations stay stable.
+func normalizeHistory(hist []model.Check) []model.Check {
+	if len(hist) == 0 {
+		return hist
+	}
+	type row struct {
+		c model.Check
+		t time.Time
+	}
+	rows := make([]row, 0, len(hist))
+	for _, c := range hist {
+		t, err := time.Parse(time.RFC3339, c.T)
+		if err != nil {
+			t = parseTime(c.T)
+		}
+		c.T = t.UTC().Format(time.RFC3339)
+		rows = append(rows, row{c: c, t: t})
+	}
+	sort.SliceStable(rows, func(i, j int) bool { return rows[i].t.Before(rows[j].t) })
+	out := make([]model.Check, 0, len(rows))
+	for _, r := range rows {
+		if n := len(out); n > 0 && out[n-1].T == r.c.T {
+			out[n-1] = r.c
+			continue
+		}
+		out = append(out, r.c)
+	}
+	return out
 }
 
 func replaceAlias(aliases []string, used, old string) []string {
@@ -904,33 +1000,33 @@ func writeAllArtifacts(outDir, owner, repo, branch string, rep *model.Report, li
 	buckets := []bucket{
 		{
 			dir: outDir, urlPrefix: "api/", sites: generalFull, kind: gen.BucketGeneral,
-			indexName:  "TVbox-Configs 订阅总入口",
-			multiTitle: "# TVbox-Configs 多仓入口（名称,单仓配置地址）\n",
+			indexName:  "TVbox-Configs subscription index",
+			multiTitle: "# TVbox-Configs multi-repo entry (name,config URL)\n",
 		},
 		{
 			dir: filepath.Join(outDir, "lite"), urlPrefix: "api/lite/", sites: generalLite, kind: gen.BucketGeneral,
-			indexName:  "TVbox-Configs 精简订阅入口",
-			multiTitle: "# TVbox-Configs 精简版多仓入口（高稳定源）\n",
+			indexName:  "TVbox-Configs lite subscription index",
+			multiTitle: "# TVbox-Configs lite multi-repo entry (high-stability sources)\n",
 		},
 		{
 			dir: filepath.Join(outDir, "18plus"), urlPrefix: "api/18plus/", sites: r18Full, kind: gen.BucketR18,
-			indexName:  "TVbox-Configs 18+ 分组订阅入口",
-			multiTitle: "# TVbox-Configs 18+ 分组多仓入口（名称,单仓配置地址）\n",
+			indexName:  "TVbox-Configs 18+ subscription index",
+			multiTitle: "# TVbox-Configs 18+ multi-repo entry (name,config URL)\n",
 		},
 		{
 			dir: filepath.Join(outDir, "18plus", "lite"), urlPrefix: "api/18plus/lite/", sites: r18Lite, kind: gen.BucketR18,
-			indexName:  "TVbox-Configs 18+ 分组精简订阅入口",
-			multiTitle: "# TVbox-Configs 18+ 分组精简版多仓入口\n",
+			indexName:  "TVbox-Configs 18+ lite subscription index",
+			multiTitle: "# TVbox-Configs 18+ lite multi-repo entry\n",
 		},
 		{
 			dir: filepath.Join(outDir, "adult"), urlPrefix: "api/adult/", sites: adultFull, kind: gen.BucketAdult,
-			indexName:  "TVbox-Configs 成人分组订阅入口",
-			multiTitle: "# TVbox-Configs 成人分组多仓入口（名称,单仓配置地址）\n",
+			indexName:  "TVbox-Configs adult subscription index",
+			multiTitle: "# TVbox-Configs adult multi-repo entry (name,config URL)\n",
 		},
 		{
 			dir: filepath.Join(outDir, "adult", "lite"), urlPrefix: "api/adult/lite/", sites: adultLite, kind: gen.BucketAdult,
-			indexName:  "TVbox-Configs 成人分组精简订阅入口",
-			multiTitle: "# TVbox-Configs 成人分组精简版多仓入口\n",
+			indexName:  "TVbox-Configs adult lite subscription index",
+			multiTitle: "# TVbox-Configs adult lite multi-repo entry\n",
 		},
 	}
 	for _, b := range buckets {
@@ -950,6 +1046,12 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 			return err
 		}
 	}
+	// Drop obsolete alias files left by older versions so the directory stays clean.
+	for _, old := range []string{"echotv.json", "kvideo.json", "ouonnkitv.json"} {
+		if err := os.Remove(filepath.Join(outDir, old)); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
 	// Base58 subscription of the MoonTV config (same bytes as moontv.json).
 	if data, err := gen.MarshalJSON(arts["moontv.json"]); err == nil {
 		if err := gen.WriteText(filepath.Join(outDir, "base58", "moontv.txt"), gen.Base58Encode(data)); err != nil {
@@ -965,7 +1067,7 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 	var multi strings.Builder
 	multi.WriteString(multiTitle)
 	stamp := strings.TrimSuffix(strings.ReplaceAll(rep.UpdatedAt, "T", " "), "Z")
-	multi.WriteString("# 更新于 " + stamp + " UTC\n")
+	multi.WriteString("# Updated " + stamp + " UTC\n")
 	for _, m := range mirrors {
 		name := strings.NewReplacer(",", "-", "\n", " ").Replace(m.Name)
 		multi.WriteString(name + "," + m.URL + "\n")
@@ -981,10 +1083,7 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 		{"tvbox.json", "config"},
 		{"moontv.json", "config"},
 		{"libretv.json", "config"},
-		{"echotv.json", "config"},
 		{"list.json", "config"},
-		{"ouonnkitv.json", "config"},
-		{"kvideo.json", "config"},
 		{"base58/moontv.txt", "data"},
 		{"sources.txt", "text"},
 		{"tvbox.txt", "text"},
@@ -1004,7 +1103,7 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 	if len(liveMirrors) > 0 {
 		groups = append(groups, model.MirrorGroup{
 			File:    "live",
-			Label:   "直播源（外部直连）",
+			Label:   "Live TV (external)",
 			Kind:    "live",
 			Primary: liveMirrors[0].URL,
 			Mirrors: liveMirrors,

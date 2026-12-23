@@ -606,30 +606,28 @@ func sourceWith(name, key, category, api string) model.Source {
 func cleanName(name, api string) string {
 	name = strings.TrimSpace(name)
 	if name == "" {
-		if u, err := url.Parse(api); err == nil {
-			name = strings.TrimPrefix(u.Hostname(), "www.")
-		}
+		return model.CleanDisplayName("", api)
 	}
 	var b strings.Builder
 	for _, r := range name {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) || r == ' ' || r == '-' || r == '_' {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) || r == ' ' || r == '-' || r == '_' || r == '(' || r == ')' || r == '.' || r == ':' || r == '|' {
 			b.WriteRune(r)
 		}
 	}
-	name = strings.TrimSpace(strings.Trim(strings.TrimSpace(b.String()), "-_"))
+	cleaned := model.CleanDisplayName(b.String(), api)
 	for trimmed := true; trimmed; {
 		trimmed = false
 		for _, s := range stripSuffix {
-			if strings.HasSuffix(name, s) && len([]rune(name)) > len([]rune(s)) {
-				name = strings.TrimSpace(strings.TrimSuffix(name, s))
+			if strings.HasSuffix(cleaned, s) && len([]rune(cleaned)) > len([]rune(s)) {
+				cleaned = strings.TrimSpace(strings.TrimSuffix(cleaned, s))
 				trimmed = true
 			}
 		}
 	}
-	if name == "" {
-		name = api
+	if cleaned == "" {
+		return model.CleanDisplayName("", api)
 	}
-	return name
+	return cleaned
 }
 
 // GroupFor classifies a source label using the configured rules. Adult

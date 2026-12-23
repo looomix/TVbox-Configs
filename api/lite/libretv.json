@@ -5,13 +5,13 @@
   "preparedDate": "2026-12-23",
   "sources": [
     {
-      "name": "213ms我的 暴风资源2",
+      "name": "暴风资源2",
       "url": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
       "detail": "http://bf.xoxowin86cisyap.com",
       "isAdult": false
     },
     {
-      "name": "67msvv 影视 建安",
+      "name": "建安",
       "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "detail": "http://154.219.117.232:9981",
       "isAdult": false
@@ -29,67 +29,67 @@
       "isAdult": false
     },
     {
-      "name": "红牛 (tv2.910501.xyz 2)",
+      "name": "红牛 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/hongniuzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "豪华 (tv2.910501.xyz 2)",
+      "name": "豪华 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/hhzyapi/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "魔都 (tv2.910501.xyz 2)",
+      "name": "魔都 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/mdzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "光速 (tv2.910501.xyz 2)",
+      "name": "光速 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/guangsuapi/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "金鹰点播 (tv2.910501.xyz 2)",
+      "name": "金鹰点播 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/jinyingzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "如意 (tv2.910501.xyz 2)",
+      "name": "如意 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/rycj/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 优质采集",
+      "name": "优质",
       "url": "https://api.yyzy-tv.vip/inc/apijson.php",
       "detail": "https://api.yyzy-tv.vip",
       "isAdult": false
     },
     {
-      "name": "暴风 (tv2.910501.xyz 2)",
+      "name": "暴风 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/bfzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "67msvv 影视 非凡直连",
+      "name": "非凡直连",
       "url": "http://ffzy.tv/api.php/provide/vod/",
       "detail": "http://ffzy.tv",
       "isAdult": false
     },
     {
-      "name": "优质资源刺桐 API慢",
+      "name": "优质资源刺桐",
       "url": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
       "detail": "https://api.yyzy-tv.vip",
       "isAdult": false
     },
     {
-      "name": "优质 (tv2.910501.xyz 2)",
+      "name": "优质 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/yzzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
@@ -107,31 +107,31 @@
       "isAdult": false
     },
     {
-      "name": "量子 (tv2.910501.xyz 2)",
+      "name": "量子 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/lzi/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "67msvv 影视 星光4K直连",
+      "name": "星光4K直连",
       "url": "https://xkykmovie.com/api/maccms",
       "detail": "https://xkykmovie.com",
       "isAdult": false
     },
     {
-      "name": "67msvv 影视 巨量",
+      "name": "巨量 (api.juliang.live)",
       "url": "https://api.juliang.live/api/provide/vod/",
       "detail": "https://api.juliang.live",
       "isAdult": false
     },
     {
-      "name": "U酷 (tv2.910501.xyz 2)",
+      "name": "U酷 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/ukuapi/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "新浪 (tv2.910501.xyz 2)",
+      "name": "新浪 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/xinlangaa/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
@@ -149,13 +149,13 @@
       "isAdult": false
     },
     {
-      "name": "非凡 (api.ffzyapi.com 2)",
+      "name": "非凡 (api.ffzyapi.com)",
       "url": "https://api.ffzyapi.com/api.php/provide/vod",
       "detail": "https://api.ffzyapi.com",
       "isAdult": false
     },
     {
-      "name": "113msvv 影视 暴風直连",
+      "name": "暴風直连",
       "url": "https://apibfzy.com/api.php/provide/vod/",
       "detail": "https://apibfzy.com",
       "isAdult": false
@@ -167,7 +167,7 @@
       "isAdult": false
     },
     {
-      "name": "电影天堂 (tv2.910501.xyz 2)",
+      "name": "电影天堂 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/dyttzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
@@ -179,31 +179,31 @@
       "isAdult": false
     },
     {
-      "name": "382ms123 虎牙",
+      "name": "虎牙 (huyaapi.com)",
       "url": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
       "detail": "https://www.huyaapi.com",
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 天堂弹幕",
+      "name": "天堂弹幕",
       "url": "http://dyttzy5.tv/api.php/provide/vod/",
       "detail": "http://dyttzy5.tv",
       "isAdult": false
     },
     {
-      "name": "极速 采集",
+      "name": "极速",
       "url": "https://jszyapicj.com/api.php/provide/vod/",
       "detail": "https://jszyapicj.com",
       "isAdult": false
     },
     {
-      "name": "67msvv 影视 无尽",
+      "name": "无尽",
       "url": "https://api.wujinapi.com/api.php/provide/vod/",
       "detail": "https://api.wujinapi.com",
       "isAdult": false
     },
     {
-      "name": "最大 (api.zuidapi.com 2)",
+      "name": "最大 (api.zuidapi.com)",
       "url": "https://api.zuidapi.com/api.php/provide/vod",
       "detail": "https://api.zuidapi.com",
       "isAdult": false
@@ -215,13 +215,13 @@
       "isAdult": false
     },
     {
-      "name": "淘片采集 360P中",
+      "name": "淘片",
       "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "detail": "https://taopianapi.com",
       "isAdult": false
     },
     {
-      "name": "虎牙",
+      "name": "虎牙 (huyazy.net)",
       "url": "https://huyazy.net/api.php/provide/vod",
       "detail": "https://huyazy.net",
       "isAdult": false
@@ -239,13 +239,13 @@
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 巨量",
+      "name": "巨量 (caiji.jjzyapi.com)",
       "url": "http://caiji.jjzyapi.com/api.php/provide/vod/",
       "detail": "http://caiji.jjzyapi.com",
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 暴风镜像",
+      "name": "暴风镜像",
       "url": "https://bfzy2.tv/api.php/provide/vod/",
       "detail": "https://bfzy2.tv",
       "isAdult": false
@@ -257,7 +257,7 @@
       "isAdult": false
     },
     {
-      "name": "360 (tv2.910501.xyz 2)",
+      "name": "360 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/zy360/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
@@ -275,25 +275,25 @@
       "isAdult": false
     },
     {
-      "name": "爱奇艺 (tv2.910501.xyz 2)",
+      "name": "爱奇艺 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/aqyzy/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "极速 (tv2.910501.xyz 2)",
+      "name": "极速 (tv2.910501.xyz)",
       "url": "https://tv2.910501.xyz/clean/jisu/?ac=list",
       "detail": "https://tv2.910501.xyz",
       "isAdult": false
     },
     {
-      "name": "113msvv 影视 量子直连",
+      "name": "量子直连",
       "url": "https://lzzyapi.com/api.php/provide/vod/?ac=list",
       "detail": "https://lzzyapi.com",
       "isAdult": false
     },
     {
-      "name": "360 (360zyzz.com 2)",
+      "name": "360 (360zyzz.com)",
       "url": "https://360zyzz.com/api.php/provide/vod",
       "detail": "https://360zyzz.com",
       "isAdult": false
@@ -305,19 +305,19 @@
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu DD",
+      "name": "DD",
       "url": "https://dd.jzcbed.xyz/api.php/provide/vod/",
       "detail": "https://dd.jzcbed.xyz",
       "isAdult": false
     },
     {
-      "name": "101msapple 大众",
+      "name": "大众",
       "url": "https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/",
       "detail": "https://cdn.dzzyapi.com",
       "isAdult": false
     },
     {
-      "name": "豪华 (hhzyapi.com 2)",
+      "name": "豪华 (hhzyapi.com)",
       "url": "https://hhzyapi.com/api.php/provide/vod",
       "detail": "https://hhzyapi.com",
       "isAdult": false
@@ -329,7 +329,7 @@
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 量子二号",
+      "name": "量子二号",
       "url": "https://lzizy8.com/api.php/provide/vod/",
       "detail": "https://lzizy8.com",
       "isAdult": false
@@ -347,19 +347,19 @@
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 极速二号",
+      "name": "极速二号",
       "url": "http://www.jisuziyuan.com/api.php/provide/vod/",
       "detail": "http://www.jisuziyuan.com",
       "isAdult": false
     },
     {
-      "name": "速播 (suboziyuan.net 2)",
+      "name": "速播 (suboziyuan.net)",
       "url": "https://www.suboziyuan.net/api.php/provide/vod",
       "detail": "https://www.suboziyuan.net",
       "isAdult": false
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 厂长二号",
+      "name": "厂长二号",
       "url": "https://api.changzhang.tv/api.php/provide/vod/",
       "detail": "https://api.changzhang.tv",
       "isAdult": false
@@ -373,7 +373,7 @@
   ],
   "liveSources": [
     {
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   ]

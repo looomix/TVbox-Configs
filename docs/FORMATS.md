@@ -14,8 +14,8 @@
 | `tvbox.json` | TVBox / 影视仓单仓配置，`sites` type=1，`lives` 数组（TXT 直播 type=0，M3U type=1） |
 | `tvbox.txt` | TVBox 多仓入口，`线路名,单仓配置URL`，包含全部镜像线路 |
 | `moontv.json` | MoonTV / LunaTV 配置：`api_site` 对象 + `lives` 对象（name/url/ua/epg） |
-| `libretv.json` / `echotv.json` | LibreTV-SourceList：`{name, sources:[{name,url,detail,isAdult}], liveSources:[{name,url}]}` |
-| `list.json` / `ouonnkitv.json` / `kvideo.json` | 通用 JSON 数组：`{id,name,url,baseUrl,detailUrl,timeout,group,enabled,isEnabled}` |
+| `libretv.json` | LibreTV-SourceList：`{name, sources:[{name,url,detail,isAdult}], liveSources:[{name,url}]}` |
+| `list.json` | 通用 JSON 数组：`{id,name,url,baseUrl,detailUrl,timeout,group,enabled,isEnabled}` |
 | `sources.txt` | `名称\|API\|json\|verified`；顶部以 `#` 注释附带直播源 |
 | `base58/moontv.txt` | `moontv.json` 原文字节的 Base58（Bitcoin 字母表）编码，用作订阅文本 |
 | `healthy.json` | 已验证源健康清单（含 score / priority / success_rate / whitelisted），供脚本或看板使用 |

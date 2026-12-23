@@ -17,12 +17,12 @@
       "detail": "https://api.ddapi.cc"
     },
     "apiheiapicc7db8": {
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
       "detail": "https://api.heiapi.cc"
     },
     "apihuosuapicca096": {
-      "name": "164mshttpscluntopfunjson 火速 采集",
+      "name": "火速",
       "api": "https://api.huosuapi.cc/api.php/provide/vod/",
       "detail": "https://api.huosuapi.cc"
     },
@@ -32,7 +32,7 @@
       "detail": "https://apiyutu.com"
     },
     "dadiapicom9edc": {
-      "name": "101msapple 大地av",
+      "name": "大地av",
       "api": "https://dadiapi.com/apple_m3u8.php",
       "detail": "https://dadiapi.com"
     },
@@ -42,7 +42,7 @@
       "detail": "http://fhapi9.com"
     },
     "gdlspcome9a9": {
-      "name": "101msapple 香奶儿资源已修复",
+      "name": "香奶儿资源",
       "api": "https://www.gdlsp.com/api/xml.php",
       "detail": "https://www.gdlsp.com"
     },
@@ -52,17 +52,17 @@
       "detail": "https://jkunzyapi.com"
     },
     "kxgavcom6915": {
-      "name": "101msapple 白嫖资源已修复",
+      "name": "白嫖资源",
       "api": "https://www.kxgav.com/api/xml.php",
       "detail": "https://www.kxgav.com"
     },
     "msniicom6ed2": {
-      "name": "101msapple 美少女资源已修复",
+      "name": "美少女资源",
       "api": "https://www.msnii.com/api/xml.php",
       "detail": "https://www.msnii.com"
     },
     "pgxdycomd49e": {
-      "name": "101msapple 黄AV资源已修复",
+      "name": "黄AV资源",
       "api": "https://www.pgxdy.com/api/xml.php",
       "detail": "https://www.pgxdy.com"
     },
@@ -72,14 +72,14 @@
       "detail": "https://slapibf.com"
     },
     "xrbspcom540d": {
-      "name": "101msapple 淫水机资源已修复",
+      "name": "淫水机资源",
       "api": "https://www.xrbsp.com/api/xml.php",
       "detail": "https://www.xrbsp.com"
     }
   },
   "lives": {
     "iptv4": {
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   }

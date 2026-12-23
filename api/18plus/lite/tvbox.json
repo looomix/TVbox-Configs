@@ -47,7 +47,7 @@
     },
     {
       "key": "apiheiapicc-7db8",
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "type": 1,
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
       "searchable": 1,
@@ -71,7 +71,7 @@
   "lives": [
     {
       "group": "iptv4",
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "type": 0,
       "url": "https://live.hacks.tools/tv/iptv4.txt",
       "ua": "",

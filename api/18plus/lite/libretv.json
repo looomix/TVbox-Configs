@@ -29,7 +29,7 @@
       "isAdult": true
     },
     {
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "url": "https://api.heiapi.cc/api.php/provide/vod/",
       "detail": "https://api.heiapi.cc",
       "isAdult": true
@@ -43,7 +43,7 @@
   ],
   "liveSources": [
     {
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   ]

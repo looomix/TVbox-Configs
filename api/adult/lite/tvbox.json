@@ -14,7 +14,7 @@
     },
     {
       "key": "dadiapicom-6f2f",
-      "name": "大地 - NSFW",
+      "name": "大地 (dadiapi.com)",
       "type": 1,
       "api": "https://dadiapi.com/feifei",
       "searchable": 1,
@@ -47,7 +47,7 @@
     },
     {
       "key": "beiyongslapibfcom-7cb2",
-      "name": "森林 - NSFW",
+      "name": "森林",
       "type": 1,
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
       "searchable": 1,
@@ -58,7 +58,7 @@
     },
     {
       "key": "hsckzyxyz-e46f",
-      "name": "黄色仓库 - NSFW",
+      "name": "黄色仓库",
       "type": 1,
       "api": "https://hsckzy.xyz/api.php/provide/vod",
       "searchable": 1,
@@ -91,7 +91,7 @@
     },
     {
       "key": "jsonxingba222com-dcf2",
-      "name": "杏吧资源站黄",
+      "name": "杏吧资源站",
       "type": 1,
       "api": "https://json.xingba222.com/api.php/provide/vod",
       "searchable": 1,
@@ -113,7 +113,7 @@
     },
     {
       "key": "xingba222com-b774",
-      "name": "杏吧 - NSFW",
+      "name": "杏吧",
       "type": 1,
       "api": "https://xingba222.com/api.php/provide/vod",
       "searchable": 1,
@@ -146,7 +146,7 @@
     },
     {
       "key": "dadiapicom-c875",
-      "name": "大地",
+      "name": "大地 (dadiapi.com 2)",
       "type": 1,
       "api": "https://dadiapi.com/api.php",
       "searchable": 1,
@@ -159,7 +159,7 @@
   "lives": [
     {
       "group": "iptv4",
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "type": 0,
       "url": "https://live.hacks.tools/tv/iptv4.txt",
       "ua": "",

@@ -12,7 +12,7 @@
   },
   {
     "id": "dadiapicom6f2f",
-    "name": "大地 - NSFW",
+    "name": "大地 (dadiapi.com)",
     "url": "https://dadiapi.com/feifei",
     "baseUrl": "https://dadiapi.com/feifei",
     "detailUrl": "https://dadiapi.com",
@@ -45,7 +45,7 @@
   },
   {
     "id": "beiyongslapibfcom7cb2",
-    "name": "森林 - NSFW",
+    "name": "森林",
     "url": "https://beiyong.slapibf.com/api.php/provide/vod",
     "baseUrl": "https://beiyong.slapibf.com/api.php/provide/vod",
     "detailUrl": "https://beiyong.slapibf.com",
@@ -56,7 +56,7 @@
   },
   {
     "id": "hsckzyxyze46f",
-    "name": "黄色仓库 - NSFW",
+    "name": "黄色仓库",
     "url": "https://hsckzy.xyz/api.php/provide/vod",
     "baseUrl": "https://hsckzy.xyz/api.php/provide/vod",
     "detailUrl": "https://hsckzy.xyz",
@@ -89,7 +89,7 @@
   },
   {
     "id": "jsonxingba222comdcf2",
-    "name": "杏吧资源站黄",
+    "name": "杏吧资源站",
     "url": "https://json.xingba222.com/api.php/provide/vod",
     "baseUrl": "https://json.xingba222.com/api.php/provide/vod",
     "detailUrl": "https://json.xingba222.com",
@@ -133,7 +133,7 @@
   },
   {
     "id": "xingba222comb774",
-    "name": "杏吧 - NSFW",
+    "name": "杏吧",
     "url": "https://xingba222.com/api.php/provide/vod",
     "baseUrl": "https://xingba222.com/api.php/provide/vod",
     "detailUrl": "https://xingba222.com",
@@ -188,7 +188,7 @@
   },
   {
     "id": "dadiapicomc875",
-    "name": "大地",
+    "name": "大地 (dadiapi.com 2)",
     "url": "https://dadiapi.com/api.php",
     "baseUrl": "https://dadiapi.com/api.php",
     "detailUrl": "https://dadiapi.com",

@@ -17,7 +17,7 @@
       "detail": "https://api.ddapi.cc"
     },
     "apiheiapicc7db8": {
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
       "detail": "https://api.heiapi.cc"
     },
@@ -34,7 +34,7 @@
   },
   "lives": {
     "iptv4": {
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   }

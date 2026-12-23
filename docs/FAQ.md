@@ -6,7 +6,7 @@
 - 多仓 / 只支持 TXT 导入：`api/tvbox.txt`。
 - MoonTV / LunaTV：`api/moontv.json`；纯文本订阅可用 `api/base58/moontv.txt`。
 - LibreTV / EchoTV：`api/libretv.json`。
-- OuonnkiTV / KVideo：`api/list.json`（或 `ouonnkitv.json`、`kvideo.json`）。
+- OuonnkiTV / KVideo：`api/list.json`。
 
 所有配置都内置直播源 `https://live.hacks.tools/tv/iptv4.txt`，可在客户端直播/电视入口查看。
 

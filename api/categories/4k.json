@@ -3,7 +3,7 @@
   "sites": [
     {
       "key": "xkykmoviecom-7851",
-      "name": "67msvv 影视 星光4K直连",
+      "name": "星光4K直连",
       "type": 1,
       "api": "https://xkykmovie.com/api/maccms",
       "searchable": 1,
@@ -16,7 +16,7 @@
   "lives": [
     {
       "group": "iptv4",
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "type": 0,
       "url": "https://live.hacks.tools/tv/iptv4.txt",
       "ua": "",

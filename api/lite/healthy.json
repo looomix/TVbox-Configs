@@ -3,7 +3,7 @@
   "total": 61,
   "sites": [
     {
-      "name": "213ms我的 暴风资源2",
+      "name": "暴风资源2",
       "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 175,
@@ -15,7 +15,7 @@
       "whitelisted": true
     },
     {
-      "name": "67msvv 影视 建安",
+      "name": "建安",
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "group": "综合",
       "latency_ms": 251,
@@ -51,7 +51,7 @@
       "whitelisted": true
     },
     {
-      "name": "红牛 (tv2.910501.xyz 2)",
+      "name": "红牛 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/hongniuzy/?ac=list",
       "group": "综合",
       "latency_ms": 291,
@@ -63,7 +63,7 @@
       "whitelisted": true
     },
     {
-      "name": "豪华 (tv2.910501.xyz 2)",
+      "name": "豪华 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/hhzyapi/?ac=list",
       "group": "综合",
       "latency_ms": 387,
@@ -75,7 +75,7 @@
       "whitelisted": true
     },
     {
-      "name": "魔都 (tv2.910501.xyz 2)",
+      "name": "魔都 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/mdzy/?ac=list",
       "group": "综合",
       "latency_ms": 401,
@@ -87,7 +87,7 @@
       "whitelisted": true
     },
     {
-      "name": "光速 (tv2.910501.xyz 2)",
+      "name": "光速 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/guangsuapi/?ac=list",
       "group": "综合",
       "latency_ms": 408,
@@ -99,7 +99,7 @@
       "whitelisted": true
     },
     {
-      "name": "金鹰点播 (tv2.910501.xyz 2)",
+      "name": "金鹰点播 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/jinyingzy/?ac=list",
       "group": "综合",
       "latency_ms": 471,
@@ -111,7 +111,7 @@
       "whitelisted": true
     },
     {
-      "name": "如意 (tv2.910501.xyz 2)",
+      "name": "如意 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/rycj/?ac=list",
       "group": "综合",
       "latency_ms": 488,
@@ -123,7 +123,7 @@
       "whitelisted": true
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 优质采集",
+      "name": "优质",
       "api": "https://api.yyzy-tv.vip/inc/apijson.php",
       "group": "综合",
       "latency_ms": 512,
@@ -135,7 +135,7 @@
       "whitelisted": true
     },
     {
-      "name": "暴风 (tv2.910501.xyz 2)",
+      "name": "暴风 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/bfzy/?ac=list",
       "group": "综合",
       "latency_ms": 512,
@@ -147,7 +147,7 @@
       "whitelisted": true
     },
     {
-      "name": "67msvv 影视 非凡直连",
+      "name": "非凡直连",
       "api": "http://ffzy.tv/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 520,
@@ -159,7 +159,7 @@
       "whitelisted": true
     },
     {
-      "name": "优质资源刺桐 API慢",
+      "name": "优质资源刺桐",
       "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
       "group": "综合",
       "latency_ms": 542,
@@ -171,7 +171,7 @@
       "whitelisted": true
     },
     {
-      "name": "优质 (tv2.910501.xyz 2)",
+      "name": "优质 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/yzzy/?ac=list",
       "group": "综合",
       "latency_ms": 561,
@@ -207,7 +207,7 @@
       "whitelisted": true
     },
     {
-      "name": "量子 (tv2.910501.xyz 2)",
+      "name": "量子 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/lzi/?ac=list",
       "group": "综合",
       "latency_ms": 673,
@@ -219,7 +219,7 @@
       "whitelisted": true
     },
     {
-      "name": "67msvv 影视 星光4K直连",
+      "name": "星光4K直连",
       "api": "https://xkykmovie.com/api/maccms",
       "group": "4K",
       "latency_ms": 750,
@@ -231,7 +231,7 @@
       "whitelisted": true
     },
     {
-      "name": "67msvv 影视 巨量",
+      "name": "巨量 (api.juliang.live)",
       "api": "https://api.juliang.live/api/provide/vod/",
       "group": "综合",
       "latency_ms": 751,
@@ -243,7 +243,7 @@
       "whitelisted": true
     },
     {
-      "name": "U酷 (tv2.910501.xyz 2)",
+      "name": "U酷 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/ukuapi/?ac=list",
       "group": "综合",
       "latency_ms": 760,
@@ -255,7 +255,7 @@
       "whitelisted": true
     },
     {
-      "name": "新浪 (tv2.910501.xyz 2)",
+      "name": "新浪 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/xinlangaa/?ac=list",
       "group": "综合",
       "latency_ms": 788,
@@ -291,7 +291,7 @@
       "whitelisted": true
     },
     {
-      "name": "非凡 (api.ffzyapi.com 2)",
+      "name": "非凡 (api.ffzyapi.com)",
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 809,
@@ -303,7 +303,7 @@
       "whitelisted": true
     },
     {
-      "name": "113msvv 影视 暴風直连",
+      "name": "暴風直连",
       "api": "https://apibfzy.com/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 875,
@@ -327,7 +327,7 @@
       "whitelisted": true
     },
     {
-      "name": "电影天堂 (tv2.910501.xyz 2)",
+      "name": "电影天堂 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/dyttzy/?ac=list",
       "group": "综合",
       "latency_ms": 877,
@@ -351,7 +351,7 @@
       "whitelisted": true
     },
     {
-      "name": "382ms123 虎牙",
+      "name": "虎牙 (huyaapi.com)",
       "api": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "latency_ms": 930,
@@ -363,7 +363,7 @@
       "whitelisted": true
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 天堂弹幕",
+      "name": "天堂弹幕",
       "api": "http://dyttzy5.tv/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 943,
@@ -375,7 +375,7 @@
       "whitelisted": true
     },
     {
-      "name": "极速 采集",
+      "name": "极速",
       "api": "https://jszyapicj.com/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 974,
@@ -387,7 +387,7 @@
       "whitelisted": true
     },
     {
-      "name": "67msvv 影视 无尽",
+      "name": "无尽",
       "api": "https://api.wujinapi.com/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 1005,
@@ -399,7 +399,7 @@
       "whitelisted": true
     },
     {
-      "name": "最大 (api.zuidapi.com 2)",
+      "name": "最大 (api.zuidapi.com)",
       "api": "https://api.zuidapi.com/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 1042,
@@ -423,7 +423,7 @@
       "whitelisted": true
     },
     {
-      "name": "淘片采集 360P中",
+      "name": "淘片",
       "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "group": "综合",
       "latency_ms": 1110,
@@ -435,7 +435,7 @@
       "whitelisted": true
     },
     {
-      "name": "虎牙",
+      "name": "虎牙 (huyazy.net)",
       "api": "https://huyazy.net/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 1141,
@@ -471,7 +471,7 @@
       "whitelisted": true
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 巨量",
+      "name": "巨量 (caiji.jjzyapi.com)",
       "api": "http://caiji.jjzyapi.com/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 1170,
@@ -483,7 +483,7 @@
       "whitelisted": true
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 暴风镜像",
+      "name": "暴风镜像",
       "api": "https://bfzy2.tv/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 1177,
@@ -507,7 +507,7 @@
       "whitelisted": true
     },
     {
-      "name": "360 (tv2.910501.xyz 2)",
+      "name": "360 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/zy360/?ac=list",
       "group": "综合",
       "latency_ms": 1275,
@@ -543,7 +543,7 @@
       "whitelisted": true
     },
     {
-      "name": "爱奇艺 (tv2.910501.xyz 2)",
+      "name": "爱奇艺 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/aqyzy/?ac=list",
       "group": "综合",
       "latency_ms": 1409,
@@ -555,7 +555,7 @@
       "whitelisted": true
     },
     {
-      "name": "极速 (tv2.910501.xyz 2)",
+      "name": "极速 (tv2.910501.xyz)",
       "api": "https://tv2.910501.xyz/clean/jisu/?ac=list",
       "group": "综合",
       "latency_ms": 1701,
@@ -566,7 +566,7 @@
       "success_rate": 1
     },
     {
-      "name": "113msvv 影视 量子直连",
+      "name": "量子直连",
       "api": "https://lzzyapi.com/api.php/provide/vod/?ac=list",
       "group": "综合",
       "latency_ms": 1713,
@@ -577,7 +577,7 @@
       "success_rate": 1
     },
     {
-      "name": "360 (360zyzz.com 2)",
+      "name": "360 (360zyzz.com)",
       "api": "https://360zyzz.com/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 1728,
@@ -599,7 +599,7 @@
       "success_rate": 1
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu DD",
+      "name": "DD",
       "api": "https://dd.jzcbed.xyz/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 1971,
@@ -610,7 +610,7 @@
       "success_rate": 1
     },
     {
-      "name": "101msapple 大众",
+      "name": "大众",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/",
       "group": "综合",
       "latency_ms": 2054,
@@ -621,7 +621,7 @@
       "success_rate": 1
     },
     {
-      "name": "豪华 (hhzyapi.com 2)",
+      "name": "豪华 (hhzyapi.com)",
       "api": "https://hhzyapi.com/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 2113,
@@ -643,7 +643,7 @@
       "success_rate": 1
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 量子二号",
+      "name": "量子二号",
       "api": "https://lzizy8.com/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 2266,
@@ -676,7 +676,7 @@
       "success_rate": 1
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 极速二号",
+      "name": "极速二号",
       "api": "http://www.jisuziyuan.com/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 3386,
@@ -687,7 +687,7 @@
       "success_rate": 1
     },
     {
-      "name": "速播 (suboziyuan.net 2)",
+      "name": "速播 (suboziyuan.net)",
       "api": "https://www.suboziyuan.net/api.php/provide/vod",
       "group": "综合",
       "latency_ms": 3430,
@@ -698,7 +698,7 @@
       "success_rate": 1
     },
     {
-      "name": "1447msxn--6orr3pi6g9uu 厂长二号",
+      "name": "厂长二号",
       "api": "https://api.changzhang.tv/api.php/provide/vod/",
       "group": "综合",
       "latency_ms": 4367,

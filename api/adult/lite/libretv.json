@@ -11,7 +11,7 @@
       "isAdult": true
     },
     {
-      "name": "大地 - NSFW",
+      "name": "大地 (dadiapi.com)",
       "url": "https://dadiapi.com/feifei",
       "detail": "https://dadiapi.com",
       "isAdult": true
@@ -29,13 +29,13 @@
       "isAdult": true
     },
     {
-      "name": "森林 - NSFW",
+      "name": "森林",
       "url": "https://beiyong.slapibf.com/api.php/provide/vod",
       "detail": "https://beiyong.slapibf.com",
       "isAdult": true
     },
     {
-      "name": "黄色仓库 - NSFW",
+      "name": "黄色仓库",
       "url": "https://hsckzy.xyz/api.php/provide/vod",
       "detail": "https://hsckzy.xyz",
       "isAdult": true
@@ -53,7 +53,7 @@
       "isAdult": true
     },
     {
-      "name": "杏吧资源站黄",
+      "name": "杏吧资源站",
       "url": "https://json.xingba222.com/api.php/provide/vod",
       "detail": "https://json.xingba222.com",
       "isAdult": true
@@ -65,7 +65,7 @@
       "isAdult": true
     },
     {
-      "name": "杏吧 - NSFW",
+      "name": "杏吧",
       "url": "https://xingba222.com/api.php/provide/vod",
       "detail": "https://xingba222.com",
       "isAdult": true
@@ -83,7 +83,7 @@
       "isAdult": true
     },
     {
-      "name": "大地",
+      "name": "大地 (dadiapi.com 2)",
       "url": "https://dadiapi.com/api.php",
       "detail": "https://dadiapi.com",
       "isAdult": true
@@ -91,7 +91,7 @@
   ],
   "liveSources": [
     {
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   ]

@@ -1,17 +1,17 @@
-# TVbox-Configs 已验证视频源
-# 直播源: IPTV4 直播源|https://live.hacks.tools/tv/iptv4.txt
-# 共 14 条，每行：名称|API|类型|状态
+# TVbox-Configs verified video sources
+# Live: IPTV4 Live|https://live.hacks.tools/tv/iptv4.txt
+# 14 entries; format: name|API|type|status
 百花|https://bhziyuan.com/api.php/provide/vod|json|verified
-大地 - NSFW|https://dadiapi.com/feifei|json|verified
+大地 (dadiapi.com)|https://dadiapi.com/feifei|json|verified
 小鸡|https://api.xiaojizy.live/provide/vod|json|verified
 魔都|https://www.mdzyapi.com/api.php/provide/vod|json|verified
-森林 - NSFW|https://beiyong.slapibf.com/api.php/provide/vod|json|verified
-黄色仓库 - NSFW|https://hsckzy.xyz/api.php/provide/vod|json|verified
+森林|https://beiyong.slapibf.com/api.php/provide/vod|json|verified
+黄色仓库|https://hsckzy.xyz/api.php/provide/vod|json|verified
 豆豆|https://api.douapi.cc/api.php/provide/vod|json|verified
 新极品|https://jipinvip1.com/api.php/provide/vod|json|verified
-杏吧资源站黄|https://json.xingba222.com/api.php/provide/vod|json|verified
+杏吧资源站|https://json.xingba222.com/api.php/provide/vod|json|verified
 X色仓库|https://hsckzy888.com/api.php/provide/vod|json|verified
-杏吧 - NSFW|https://xingba222.com/api.php/provide/vod|json|verified
+杏吧|https://xingba222.com/api.php/provide/vod|json|verified
 番茄|https://fqzy.me/api.php/provide/vod|json|verified
 桃花|https://thzy1.me/api.php/provide/vod|json|verified
-大地|https://dadiapi.com/api.php|json|verified
+大地 (dadiapi.com 2)|https://dadiapi.com/api.php|json|verified

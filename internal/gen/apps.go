@@ -55,32 +55,27 @@ func ClientList(sites []model.Site) []ClientSource {
 }
 
 // BuildArtifacts maps each published config file to its content for one
-// bucket (full/lite, general/adult). adult marks the bucket so LibreTV sets
-// isAdult correctly.
+// bucket (full/lite, general/18+/adult). adult marks the bucket so LibreTV sets
+// isAdult correctly. libretv.json serves LibreTV/EchoTV and list.json serves
+// OuonnkiTV/KVideo (the formats are byte-identical, so no alias duplicates).
 func BuildArtifacts(sites []model.Site, lives []model.Live, adult bool, stamp string) map[string]any {
 	return map[string]any{
-		"tvbox.json":     TVBox(sites, lives),
-		"moontv.json":    MoonTV(sites, lives),
-		"libretv.json":   LibreTV(sites, lives, adult, stamp),
-		"echotv.json":    LibreTV(sites, lives, adult, stamp),
-		"list.json":      ClientList(sites),
-		"ouonnkitv.json": ClientList(sites),
-		"kvideo.json":    ClientList(sites),
+		"tvbox.json":   TVBox(sites, lives),
+		"moontv.json":  MoonTV(sites, lives),
+		"libretv.json": LibreTV(sites, lives, adult, stamp),
+		"list.json":    ClientList(sites),
 	}
 }
 
 // Labels are the human readable titles used by mirror.json. Adults are
 // labelled separately in writeBucket.
 var Labels = map[string]string{
-	"tvbox.json":        "TVBox / 影视仓 单仓配置（type 1）",
-	"moontv.json":       "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus 视频源",
-	"libretv.json":      "LibreTV / EchoTV 源清单（含直播源）",
-	"echotv.json":       "EchoTV 源清单（兼容 LibreTV-SourceList）",
-	"list.json":         "OuonnkiTV / KVideo / LibreTV 通用源清单",
-	"ouonnkitv.json":    "OuonnkiTV 导入配置",
-	"kvideo.json":       "KVideo 源配置",
-	"sources.txt":       "纯文本源清单（可粘贴导入）",
-	"tvbox.txt":         "TVBox / 影视仓 多仓 TXT 入口",
-	"healthy.json":      "可用源健康清单（脚本 / 看板用，勿填进客户端）",
-	"base58/moontv.txt": "MoonTV 配置 Base58 订阅",
+	"tvbox.json":        "TVBox / YSC single config (type 1)",
+	"moontv.json":       "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus sources",
+	"libretv.json":      "LibreTV / EchoTV source list (with live sources)",
+	"list.json":         "OuonnkiTV / KVideo / LibreTV shared source list",
+	"sources.txt":       "Plain text source list (paste to import)",
+	"tvbox.txt":         "TVBox / YSC multi-repo TXT entry",
+	"healthy.json":      "Healthy source report (scripts / dashboards, not a client config)",
+	"base58/moontv.txt": "MoonTV Base58 subscription",
 }

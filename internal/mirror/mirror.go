@@ -19,7 +19,7 @@ import (
 // gh-proxy endpoint and jsDelivr are public, credential-free mirrors of the
 // same public repository.
 var (
-	defaultOrder = []string{"gh-proxy 加速", "jsDelivr CDN", "Raw 直连", "ghproxy 加速", "ghfast 加速"}
+	defaultOrder = []string{"gh-proxy", "jsDelivr CDN", "Raw", "ghproxy", "ghfast"}
 
 	orderMu sync.RWMutex
 	order   = append([]string(nil), defaultOrder...)
@@ -29,11 +29,11 @@ func buildRoutes(owner, repo, branch, file string) map[string]model.Mirror {
 	raw := fmt.Sprintf("https://raw.githubusercontent.com/%s/%s/%s/%s", owner, repo, branch, file)
 	jsd := fmt.Sprintf("https://gcore.jsdelivr.net/gh/%s/%s@%s/%s", owner, repo, branch, file)
 	return map[string]model.Mirror{
-		"gh-proxy 加速":  {Name: "gh-proxy 加速", Kind: "primary", URL: "https://gh-proxy.com/" + raw},
+		"gh-proxy":     {Name: "gh-proxy", Kind: "primary", URL: "https://gh-proxy.com/" + raw},
 		"jsDelivr CDN": {Name: "jsDelivr CDN", Kind: "backup", URL: jsd},
-		"Raw 直连":       {Name: "Raw 直连", Kind: "backup", URL: raw},
-		"ghproxy 加速":   {Name: "ghproxy 加速", Kind: "backup", URL: "https://ghproxy.net/" + raw},
-		"ghfast 加速":    {Name: "ghfast 加速", Kind: "backup", URL: "https://ghfast.top/" + raw},
+		"Raw":          {Name: "Raw", Kind: "backup", URL: raw},
+		"ghproxy":      {Name: "ghproxy", Kind: "backup", URL: "https://ghproxy.net/" + raw},
+		"ghfast":       {Name: "ghfast", Kind: "backup", URL: "https://ghfast.top/" + raw},
 	}
 }
 

@@ -15,7 +15,7 @@
       "whitelisted": true
     },
     {
-      "name": "大地 - NSFW",
+      "name": "大地 (dadiapi.com)",
       "api": "https://dadiapi.com/feifei",
       "group": "成人",
       "latency_ms": 698,
@@ -51,7 +51,7 @@
       "whitelisted": true
     },
     {
-      "name": "森林 - NSFW",
+      "name": "森林",
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
       "group": "成人",
       "latency_ms": 870,
@@ -63,7 +63,7 @@
       "whitelisted": true
     },
     {
-      "name": "黄色仓库 - NSFW",
+      "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
       "group": "成人",
       "latency_ms": 1214,
@@ -98,7 +98,7 @@
       "success_rate": 1
     },
     {
-      "name": "杏吧资源站黄",
+      "name": "杏吧资源站",
       "api": "https://json.xingba222.com/api.php/provide/vod",
       "group": "成人",
       "latency_ms": 2540,
@@ -120,7 +120,7 @@
       "success_rate": 1
     },
     {
-      "name": "杏吧 - NSFW",
+      "name": "杏吧",
       "api": "https://xingba222.com/api.php/provide/vod",
       "group": "成人",
       "latency_ms": 2785,
@@ -153,7 +153,7 @@
       "success_rate": 1
     },
     {
-      "name": "大地",
+      "name": "大地 (dadiapi.com 2)",
       "api": "https://dadiapi.com/api.php",
       "group": "成人",
       "latency_ms": 4608,

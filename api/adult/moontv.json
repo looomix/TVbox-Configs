@@ -27,7 +27,7 @@
       "detail": "https://api.xiaojizy.live"
     },
     "beiyongslapibfcom7cb2": {
-      "name": "森林 - NSFW",
+      "name": "森林",
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
       "detail": "https://beiyong.slapibf.com"
     },
@@ -37,12 +37,12 @@
       "detail": "https://bhziyuan.com"
     },
     "dadiapicom6f2f": {
-      "name": "大地 - NSFW",
+      "name": "大地 (dadiapi.com)",
       "api": "https://dadiapi.com/feifei",
       "detail": "https://dadiapi.com"
     },
     "dadiapicomc875": {
-      "name": "大地",
+      "name": "大地 (dadiapi.com 2)",
       "api": "https://dadiapi.com/api.php",
       "detail": "https://dadiapi.com"
     },
@@ -62,7 +62,7 @@
       "detail": "https://hsckzy888.com"
     },
     "hsckzyxyze46f": {
-      "name": "黄色仓库 - NSFW",
+      "name": "黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod",
       "detail": "https://hsckzy.xyz"
     },
@@ -72,7 +72,7 @@
       "detail": "https://jipinvip1.com"
     },
     "jsonxingba222comdcf2": {
-      "name": "杏吧资源站黄",
+      "name": "杏吧资源站",
       "api": "https://json.xingba222.com/api.php/provide/vod",
       "detail": "https://json.xingba222.com"
     },
@@ -102,14 +102,14 @@
       "detail": "https://thzy1.me"
     },
     "xingba222comb774": {
-      "name": "杏吧 - NSFW",
+      "name": "杏吧",
       "api": "https://xingba222.com/api.php/provide/vod",
       "detail": "https://xingba222.com"
     }
   },
   "lives": {
     "iptv4": {
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt"
     }
   }

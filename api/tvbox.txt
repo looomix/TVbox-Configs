@@ -1,7 +1,7 @@
-# TVbox-Configs 多仓入口（名称,单仓配置地址）
-# 更新于 2026-12-23 06:15:42 UTC
-Raw 直连,https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
+# TVbox-Configs multi-repo entry (name,config URL)
+# Updated 2026-12-23 06:15:42 UTC
+gh-proxy,https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
 jsDelivr CDN,https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json
-gh-proxy 加速,https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
-ghproxy 加速,https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
-ghfast 加速,https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
+Raw,https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
+ghproxy,https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
+ghfast,https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json

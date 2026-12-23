@@ -47,7 +47,7 @@
     },
     {
       "key": "apiheiapicc-7db8",
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "type": 1,
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
       "searchable": 1,
@@ -80,7 +80,7 @@
     },
     {
       "key": "apihuosuapicc-a096",
-      "name": "164mshttpscluntopfunjson 火速 采集",
+      "name": "火速",
       "type": 1,
       "api": "https://api.huosuapi.cc/api.php/provide/vod/",
       "searchable": 0,
@@ -102,7 +102,7 @@
     },
     {
       "key": "dadiapicom-9edc",
-      "name": "101msapple 大地av",
+      "name": "大地av",
       "type": 1,
       "api": "https://dadiapi.com/apple_m3u8.php",
       "searchable": 0,
@@ -113,7 +113,7 @@
     },
     {
       "key": "xrbspcom-540d",
-      "name": "101msapple 淫水机资源已修复",
+      "name": "淫水机资源",
       "type": 1,
       "api": "https://www.xrbsp.com/api/xml.php",
       "searchable": 0,
@@ -124,7 +124,7 @@
     },
     {
       "key": "msniicom-6ed2",
-      "name": "101msapple 美少女资源已修复",
+      "name": "美少女资源",
       "type": 1,
       "api": "https://www.msnii.com/api/xml.php",
       "searchable": 0,
@@ -135,7 +135,7 @@
     },
     {
       "key": "pgxdycom-d49e",
-      "name": "101msapple 黄AV资源已修复",
+      "name": "黄AV资源",
       "type": 1,
       "api": "https://www.pgxdy.com/api/xml.php",
       "searchable": 0,
@@ -146,7 +146,7 @@
     },
     {
       "key": "gdlspcom-e9a9",
-      "name": "101msapple 香奶儿资源已修复",
+      "name": "香奶儿资源",
       "type": 1,
       "api": "https://www.gdlsp.com/api/xml.php",
       "searchable": 0,
@@ -157,7 +157,7 @@
     },
     {
       "key": "kxgavcom-6915",
-      "name": "101msapple 白嫖资源已修复",
+      "name": "白嫖资源",
       "type": 1,
       "api": "https://www.kxgav.com/api/xml.php",
       "searchable": 0,
@@ -170,7 +170,7 @@
   "lives": [
     {
       "group": "iptv4",
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "type": 0,
       "url": "https://live.hacks.tools/tv/iptv4.txt",
       "ua": "",

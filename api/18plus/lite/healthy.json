@@ -51,7 +51,7 @@
       "whitelisted": true
     },
     {
-      "name": "164mshttpscluntopfunjson 嘿嘿 采集",
+      "name": "嘿嘿",
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
       "group": "18+",
       "latency_ms": 1618,

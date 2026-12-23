@@ -3,7 +3,7 @@
   "sites": [
     {
       "key": "bfxoxowin86cisyapcom-735d",
-      "name": "213ms我的 暴风资源2",
+      "name": "暴风资源2",
       "type": 1,
       "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
       "searchable": 1,
@@ -14,7 +14,7 @@
     },
     {
       "key": "154219117232-7c08",
-      "name": "67msvv 影视 建安",
+      "name": "建安",
       "type": 1,
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "searchable": 1,
@@ -47,7 +47,7 @@
     },
     {
       "key": "tv2910501xyz-3e1e",
-      "name": "红牛 (tv2.910501.xyz 2)",
+      "name": "红牛 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/hongniuzy/?ac=list",
       "searchable": 1,
@@ -58,7 +58,7 @@
     },
     {
       "key": "tv2910501xyz-c6f8",
-      "name": "豪华 (tv2.910501.xyz 2)",
+      "name": "豪华 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/hhzyapi/?ac=list",
       "searchable": 1,
@@ -69,7 +69,7 @@
     },
     {
       "key": "tv2910501xyz-eb77",
-      "name": "魔都 (tv2.910501.xyz 2)",
+      "name": "魔都 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/mdzy/?ac=list",
       "searchable": 1,
@@ -80,7 +80,7 @@
     },
     {
       "key": "tv2910501xyz-a102",
-      "name": "光速 (tv2.910501.xyz 2)",
+      "name": "光速 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/guangsuapi/?ac=list",
       "searchable": 1,
@@ -91,7 +91,7 @@
     },
     {
       "key": "tv2910501xyz-ef43",
-      "name": "金鹰点播 (tv2.910501.xyz 2)",
+      "name": "金鹰点播 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/jinyingzy/?ac=list",
       "searchable": 1,
@@ -102,7 +102,7 @@
     },
     {
       "key": "tv2910501xyz-745b",
-      "name": "如意 (tv2.910501.xyz 2)",
+      "name": "如意 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/rycj/?ac=list",
       "searchable": 1,
@@ -113,7 +113,7 @@
     },
     {
       "key": "apiyyzy-tvvip-53cf",
-      "name": "1447msxn--6orr3pi6g9uu 优质采集",
+      "name": "优质",
       "type": 1,
       "api": "https://api.yyzy-tv.vip/inc/apijson.php",
       "searchable": 1,
@@ -124,7 +124,7 @@
     },
     {
       "key": "tv2910501xyz-2f4f",
-      "name": "暴风 (tv2.910501.xyz 2)",
+      "name": "暴风 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/bfzy/?ac=list",
       "searchable": 1,
@@ -135,7 +135,7 @@
     },
     {
       "key": "ffzytv-69cd",
-      "name": "67msvv 影视 非凡直连",
+      "name": "非凡直连",
       "type": 1,
       "api": "http://ffzy.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -146,7 +146,7 @@
     },
     {
       "key": "apiyyzy-tvvip-537d",
-      "name": "优质资源刺桐 API慢",
+      "name": "优质资源刺桐",
       "type": 1,
       "api": "https://api.yyzy-tv.vip/inc/api_mac10_all.php",
       "searchable": 1,
@@ -157,7 +157,7 @@
     },
     {
       "key": "tv2910501xyz-a5c5",
-      "name": "优质 (tv2.910501.xyz 2)",
+      "name": "优质 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/yzzy/?ac=list",
       "searchable": 1,
@@ -190,7 +190,7 @@
     },
     {
       "key": "tv2910501xyz-614a",
-      "name": "量子 (tv2.910501.xyz 2)",
+      "name": "量子 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/lzi/?ac=list",
       "searchable": 1,
@@ -201,7 +201,7 @@
     },
     {
       "key": "xkykmoviecom-7851",
-      "name": "67msvv 影视 星光4K直连",
+      "name": "星光4K直连",
       "type": 1,
       "api": "https://xkykmovie.com/api/maccms",
       "searchable": 1,
@@ -212,7 +212,7 @@
     },
     {
       "key": "apijulianglive-84c8",
-      "name": "67msvv 影视 巨量",
+      "name": "巨量 (api.juliang.live)",
       "type": 1,
       "api": "https://api.juliang.live/api/provide/vod/",
       "searchable": 1,
@@ -223,7 +223,7 @@
     },
     {
       "key": "tv2910501xyz-31d8",
-      "name": "U酷 (tv2.910501.xyz 2)",
+      "name": "U酷 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/ukuapi/?ac=list",
       "searchable": 1,
@@ -234,7 +234,7 @@
     },
     {
       "key": "tv2910501xyz-0e91",
-      "name": "新浪 (tv2.910501.xyz 2)",
+      "name": "新浪 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/xinlangaa/?ac=list",
       "searchable": 1,
@@ -267,7 +267,7 @@
     },
     {
       "key": "apiffzyapicom-18ee",
-      "name": "非凡 (api.ffzyapi.com 2)",
+      "name": "非凡 (api.ffzyapi.com)",
       "type": 1,
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -278,7 +278,7 @@
     },
     {
       "key": "apibfzycom-bd81",
-      "name": "113msvv 影视 暴風直连",
+      "name": "暴風直连",
       "type": 1,
       "api": "https://apibfzy.com/api.php/provide/vod/",
       "searchable": 1,
@@ -300,7 +300,7 @@
     },
     {
       "key": "tv2910501xyz-da14",
-      "name": "电影天堂 (tv2.910501.xyz 2)",
+      "name": "电影天堂 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/dyttzy/?ac=list",
       "searchable": 1,
@@ -322,7 +322,7 @@
     },
     {
       "key": "huyaapicom-6b2c",
-      "name": "382ms123 虎牙",
+      "name": "虎牙 (huyaapi.com)",
       "type": 1,
       "api": "https://www.huyaapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -333,7 +333,7 @@
     },
     {
       "key": "dyttzy5tv-1555",
-      "name": "1447msxn--6orr3pi6g9uu 天堂弹幕",
+      "name": "天堂弹幕",
       "type": 1,
       "api": "http://dyttzy5.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -344,7 +344,7 @@
     },
     {
       "key": "jszyapicjcom-5fd5",
-      "name": "极速 采集",
+      "name": "极速",
       "type": 1,
       "api": "https://jszyapicj.com/api.php/provide/vod/",
       "searchable": 1,
@@ -355,7 +355,7 @@
     },
     {
       "key": "apiwujinapicom-6886",
-      "name": "67msvv 影视 无尽",
+      "name": "无尽",
       "type": 1,
       "api": "https://api.wujinapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -366,7 +366,7 @@
     },
     {
       "key": "apizuidapicom-a691",
-      "name": "最大 (api.zuidapi.com 2)",
+      "name": "最大 (api.zuidapi.com)",
       "type": 1,
       "api": "https://api.zuidapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -388,7 +388,7 @@
     },
     {
       "key": "taopianapicom-3a53",
-      "name": "淘片采集 360P中",
+      "name": "淘片",
       "type": 1,
       "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "searchable": 1,
@@ -399,7 +399,7 @@
     },
     {
       "key": "huyazynet-1b8a",
-      "name": "虎牙",
+      "name": "虎牙 (huyazy.net)",
       "type": 1,
       "api": "https://huyazy.net/api.php/provide/vod",
       "searchable": 1,
@@ -432,7 +432,7 @@
     },
     {
       "key": "caijijjzyapicom-63e2",
-      "name": "1447msxn--6orr3pi6g9uu 巨量",
+      "name": "巨量 (caiji.jjzyapi.com)",
       "type": 1,
       "api": "http://caiji.jjzyapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -443,7 +443,7 @@
     },
     {
       "key": "bfzy2tv-1e6f",
-      "name": "1447msxn--6orr3pi6g9uu 暴风镜像",
+      "name": "暴风镜像",
       "type": 1,
       "api": "https://bfzy2.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -465,7 +465,7 @@
     },
     {
       "key": "tv2910501xyz-4f00",
-      "name": "360 (tv2.910501.xyz 2)",
+      "name": "360 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/zy360/?ac=list",
       "searchable": 1,
@@ -498,7 +498,7 @@
     },
     {
       "key": "tv2910501xyz-3057",
-      "name": "爱奇艺 (tv2.910501.xyz 2)",
+      "name": "爱奇艺 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/aqyzy/?ac=list",
       "searchable": 1,
@@ -509,7 +509,7 @@
     },
     {
       "key": "tv2910501xyz-b7ff",
-      "name": "极速 (tv2.910501.xyz 2)",
+      "name": "极速 (tv2.910501.xyz)",
       "type": 1,
       "api": "https://tv2.910501.xyz/clean/jisu/?ac=list",
       "searchable": 1,
@@ -520,7 +520,7 @@
     },
     {
       "key": "lzzyapicom-2d8b",
-      "name": "113msvv 影视 量子直连",
+      "name": "量子直连",
       "type": 1,
       "api": "https://lzzyapi.com/api.php/provide/vod/?ac=list",
       "searchable": 1,
@@ -531,7 +531,7 @@
     },
     {
       "key": "360zyzzcom-d671",
-      "name": "360 (360zyzz.com 2)",
+      "name": "360 (360zyzz.com)",
       "type": 1,
       "api": "https://360zyzz.com/api.php/provide/vod",
       "searchable": 1,
@@ -553,7 +553,7 @@
     },
     {
       "key": "ddjzcbedxyz-7f20",
-      "name": "1447msxn--6orr3pi6g9uu DD",
+      "name": "DD",
       "type": 1,
       "api": "https://dd.jzcbed.xyz/api.php/provide/vod/",
       "searchable": 1,
@@ -564,7 +564,7 @@
     },
     {
       "key": "cdndzzyapicom-33ca",
-      "name": "101msapple 大众",
+      "name": "大众",
       "type": 1,
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/",
       "searchable": 1,
@@ -575,7 +575,7 @@
     },
     {
       "key": "hhzyapicom-0fd9",
-      "name": "豪华 (hhzyapi.com 2)",
+      "name": "豪华 (hhzyapi.com)",
       "type": 1,
       "api": "https://hhzyapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -597,7 +597,7 @@
     },
     {
       "key": "lzizy8com-7bd7",
-      "name": "1447msxn--6orr3pi6g9uu 量子二号",
+      "name": "量子二号",
       "type": 1,
       "api": "https://lzizy8.com/api.php/provide/vod/",
       "searchable": 1,
@@ -630,7 +630,7 @@
     },
     {
       "key": "jisuziyuancom-1d11",
-      "name": "1447msxn--6orr3pi6g9uu 极速二号",
+      "name": "极速二号",
       "type": 1,
       "api": "http://www.jisuziyuan.com/api.php/provide/vod/",
       "searchable": 1,
@@ -641,7 +641,7 @@
     },
     {
       "key": "suboziyuannet-3b5c",
-      "name": "速播 (suboziyuan.net 2)",
+      "name": "速播 (suboziyuan.net)",
       "type": 1,
       "api": "https://www.suboziyuan.net/api.php/provide/vod",
       "searchable": 1,
@@ -652,7 +652,7 @@
     },
     {
       "key": "apichangzhangtv-cd39",
-      "name": "1447msxn--6orr3pi6g9uu 厂长二号",
+      "name": "厂长二号",
       "type": 1,
       "api": "https://api.changzhang.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -676,7 +676,7 @@
   "lives": [
     {
       "group": "iptv4",
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "type": 0,
       "url": "https://live.hacks.tools/tv/iptv4.txt",
       "ua": "",

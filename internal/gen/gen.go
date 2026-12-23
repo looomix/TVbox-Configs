@@ -194,12 +194,31 @@ func sitesFromStatuses(list []model.Status) []model.Site {
 		}
 		return list[i].Name < list[j].Name
 	})
+	// Clean upstream noise and disambiguate repeated display names inside the
+	// same bucket with their host, so every client list stays readable.
+	names := make([]string, len(list))
+	nameCount := make(map[string]int, len(list))
+	for i, s := range list {
+		names[i] = model.CleanDisplayName(s.Name, s.API)
+		nameCount[names[i]]++
+	}
+	usedNames := make(map[string]bool, len(list))
 	sites := make([]model.Site, 0, len(list))
 	used := map[string]bool{}
-	for _, s := range list {
+	for i, s := range list {
+		name := names[i]
+		if nameCount[name] > 1 {
+			host := model.HostLabel(s.API)
+			candidate := fmt.Sprintf("%s (%s)", name, host)
+			for n := 2; usedNames[candidate]; n++ {
+				candidate = fmt.Sprintf("%s (%s %d)", name, host, n)
+			}
+			name = candidate
+		}
+		usedNames[name] = true
 		sites = append(sites, model.Site{
-			Key:         keyOf(s.ID, s.Name, s.API, used, false),
-			Name:        s.Name,
+			Key:         keyOf(s.ID, name, s.API, used, false),
+			Name:        name,
 			Type:        1,
 			API:         s.API,
 			Searchable:  boolInt(s.Searchable),

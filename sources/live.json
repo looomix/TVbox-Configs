@@ -3,7 +3,7 @@
   "lives": [
     {
       "key": "iptv4",
-      "name": "IPTV4 直播源",
+      "name": "IPTV4 Live",
       "url": "https://live.hacks.tools/tv/iptv4.txt",
       "enabled": true
     }

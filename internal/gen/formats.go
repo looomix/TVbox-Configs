@@ -67,13 +67,13 @@ func LibreTV(sites []model.Site, lives []model.Live, adult bool, stamp string) *
 // URLs are listed as comments at the top so the format stays import-compatible.
 func TXT(sites []model.Site, lives []model.Live) string {
 	var b strings.Builder
-	b.WriteString("# TVbox-Configs 已验证视频源\n")
+	b.WriteString("# TVbox-Configs verified video sources\n")
 	for _, l := range lives {
 		if l.Enabled && strings.TrimSpace(l.URL) != "" {
-			b.WriteString("# 直播源: " + sanitizeLine(l.Name) + "|" + sanitizeLine(l.URL) + "\n")
+			b.WriteString("# Live: " + sanitizeLine(l.Name) + "|" + sanitizeLine(l.URL) + "\n")
 		}
 	}
-	b.WriteString(fmt.Sprintf("# 共 %d 条，每行：名称|API|类型|状态\n", len(sites)))
+	b.WriteString(fmt.Sprintf("# %d entries; format: name|API|type|status\n", len(sites)))
 	for _, s := range sites {
 		b.WriteString(fmt.Sprintf("%s|%s|json|verified\n", sanitizeLine(s.Name), s.API))
 	}

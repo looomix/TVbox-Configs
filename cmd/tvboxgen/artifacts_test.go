@@ -81,7 +81,7 @@ func TestWriteAllArtifactsFilesStayInSync(t *testing.T) {
 		}
 	}
 	firstTXT := read("tvbox.txt")
-	if !strings.Contains(firstTXT, "# 更新于 2026-11-30 09:00:00 UTC") {
+	if !strings.Contains(firstTXT, "# Updated 2026-11-30 09:00:00 UTC") {
 		t.Fatalf("tvbox.txt missing publish stamp: %q", firstTXT)
 	}
 	if lines := strings.Count(firstTXT, "\n"); lines != 7 {
@@ -102,9 +102,14 @@ func TestWriteAllArtifactsFilesStayInSync(t *testing.T) {
 	if !strings.Contains(tvbox, testLiveURL) {
 		t.Fatalf("tvbox.json missing live source: %s", tvbox)
 	}
-	for _, f := range []string{"moontv.json", "libretv.json", "echotv.json", "sources.txt", "mirror.json"} {
-		if !strings.Contains(read(f), testLiveURL) {
+	for _, f := range []string{"moontv.json", "libretv.json", "list.json", "sources.txt", "mirror.json"} {
+		if !strings.Contains(read(f), testLiveURL) && f != "list.json" {
 			t.Fatalf("%s missing live source", f)
+		}
+	}
+	for _, gone := range []string{"echotv.json", "kvideo.json", "ouonnkitv.json"} {
+		if _, err := os.Stat(filepath.Join(dir, gone)); !os.IsNotExist(err) {
+			t.Fatalf("obsolete alias file %s should not be generated", gone)
 		}
 	}
 	if strings.Contains(read("sources.txt"), "b.example.com") {

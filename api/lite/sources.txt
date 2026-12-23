@@ -1,64 +1,64 @@
-# TVbox-Configs 已验证视频源
-# 直播源: IPTV4 直播源|https://live.hacks.tools/tv/iptv4.txt
-# 共 61 条，每行：名称|API|类型|状态
-213ms我的 暴风资源2|http://bf.xoxowin86cisyap.com/api.php/provide/vod|json|verified
-67msvv 影视 建安|http://154.219.117.232:9981/jacloudapi.php/provide/vod|json|verified
+# TVbox-Configs verified video sources
+# Live: IPTV4 Live|https://live.hacks.tools/tv/iptv4.txt
+# 61 entries; format: name|API|type|status
+暴风资源2|http://bf.xoxowin86cisyap.com/api.php/provide/vod|json|verified
+建安|http://154.219.117.232:9981/jacloudapi.php/provide/vod|json|verified
 速博|https://tv2.910501.xyz/clean/subocaiji/?ac=list|json|verified
 iKun|https://tv2.910501.xyz/clean/ikun/?ac=list|json|verified
-红牛 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/hongniuzy/?ac=list|json|verified
-豪华 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/hhzyapi/?ac=list|json|verified
-魔都 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/mdzy/?ac=list|json|verified
-光速 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/guangsuapi/?ac=list|json|verified
-金鹰点播 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/jinyingzy/?ac=list|json|verified
-如意 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/rycj/?ac=list|json|verified
-1447msxn--6orr3pi6g9uu 优质采集|https://api.yyzy-tv.vip/inc/apijson.php|json|verified
-暴风 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/bfzy/?ac=list|json|verified
-67msvv 影视 非凡直连|http://ffzy.tv/api.php/provide/vod/|json|verified
-优质资源刺桐 API慢|https://api.yyzy-tv.vip/inc/api_mac10_all.php|json|verified
-优质 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/yzzy/?ac=list|json|verified
+红牛 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/hongniuzy/?ac=list|json|verified
+豪华 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/hhzyapi/?ac=list|json|verified
+魔都 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/mdzy/?ac=list|json|verified
+光速 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/guangsuapi/?ac=list|json|verified
+金鹰点播 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/jinyingzy/?ac=list|json|verified
+如意 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/rycj/?ac=list|json|verified
+优质|https://api.yyzy-tv.vip/inc/apijson.php|json|verified
+暴风 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/bfzy/?ac=list|json|verified
+非凡直连|http://ffzy.tv/api.php/provide/vod/|json|verified
+优质资源刺桐|https://api.yyzy-tv.vip/inc/api_mac10_all.php|json|verified
+优质 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/yzzy/?ac=list|json|verified
 优质库1080zyk|https://api.yyzy-tv.vip/inc/api_mac10.php|json|verified
 1080|https://tv2.910501.xyz/clean/1080zyk/?ac=list|json|verified
-量子 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/lzi/?ac=list|json|verified
-67msvv 影视 星光4K直连|https://xkykmovie.com/api/maccms|json|verified
-67msvv 影视 巨量|https://api.juliang.live/api/provide/vod/|json|verified
-U酷 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/ukuapi/?ac=list|json|verified
-新浪 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/xinlangaa/?ac=list|json|verified
+量子 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/lzi/?ac=list|json|verified
+星光4K直连|https://xkykmovie.com/api/maccms|json|verified
+巨量 (api.juliang.live)|https://api.juliang.live/api/provide/vod/|json|verified
+U酷 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/ukuapi/?ac=list|json|verified
+新浪 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/xinlangaa/?ac=list|json|verified
 U酷影视|https://api.ukuapi88.com/api.php/provide/vod|json|verified
 非凡影视|https://tv2.910501.xyz/clean/ffzy/?ac=list|json|verified
-非凡 (api.ffzyapi.com 2)|https://api.ffzyapi.com/api.php/provide/vod|json|verified
-113msvv 影视 暴風直连|https://apibfzy.com/api.php/provide/vod/|json|verified
+非凡 (api.ffzyapi.com)|https://api.ffzyapi.com/api.php/provide/vod|json|verified
+暴風直连|https://apibfzy.com/api.php/provide/vod/|json|verified
 最大|http://zuidazy.me/api.php/provide/vod|json|verified
-电影天堂 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/dyttzy/?ac=list|json|verified
+电影天堂 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/dyttzy/?ac=list|json|verified
 金鹰|https://jyzyapi.com/provide/vod|json|verified
-382ms123 虎牙|https://www.huyaapi.com/api.php/provide/vod/?ac=list|json|verified
-1447msxn--6orr3pi6g9uu 天堂弹幕|http://dyttzy5.tv/api.php/provide/vod/|json|verified
-极速 采集|https://jszyapicj.com/api.php/provide/vod/|json|verified
-67msvv 影视 无尽|https://api.wujinapi.com/api.php/provide/vod/|json|verified
-最大 (api.zuidapi.com 2)|https://api.zuidapi.com/api.php/provide/vod|json|verified
+虎牙 (huyaapi.com)|https://www.huyaapi.com/api.php/provide/vod/?ac=list|json|verified
+天堂弹幕|http://dyttzy5.tv/api.php/provide/vod/|json|verified
+极速|https://jszyapicj.com/api.php/provide/vod/|json|verified
+无尽|https://api.wujinapi.com/api.php/provide/vod/|json|verified
+最大 (api.zuidapi.com)|https://api.zuidapi.com/api.php/provide/vod|json|verified
 豪华|https://haohuazy.com/api.php/provide/vod|json|verified
-淘片采集 360P中|https://taopianapi.com/cjapi/mc/vod/json.html|json|verified
-虎牙|https://huyazy.net/api.php/provide/vod|json|verified
+淘片|https://taopianapi.com/cjapi/mc/vod/json.html|json|verified
+虎牙 (huyazy.net)|https://huyazy.net/api.php/provide/vod|json|verified
 光速|https://api.guangsuapi.com/api.php/provide/vod|json|verified
 魔都动漫|https://caiji.moduapi.cc/api.php/provide/vod|json|verified
-1447msxn--6orr3pi6g9uu 巨量|http://caiji.jjzyapi.com/api.php/provide/vod/|json|verified
-1447msxn--6orr3pi6g9uu 暴风镜像|https://bfzy2.tv/api.php/provide/vod/|json|verified
+巨量 (caiji.jjzyapi.com)|http://caiji.jjzyapi.com/api.php/provide/vod/|json|verified
+暴风镜像|https://bfzy2.tv/api.php/provide/vod/|json|verified
 金鹰点播|https://jinyingzy.com/api.php/provide/vod|json|verified
-360 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/zy360/?ac=list|json|verified
+360 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/zy360/?ac=list|json|verified
 360|https://360zy.com/api.php/provide/vod|json|verified
 天堂|https://api.dyttcj.com/api.php/provide/vod|json|verified
-爱奇艺 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/aqyzy/?ac=list|json|verified
-极速 (tv2.910501.xyz 2)|https://tv2.910501.xyz/clean/jisu/?ac=list|json|verified
-113msvv 影视 量子直连|https://lzzyapi.com/api.php/provide/vod/?ac=list|json|verified
-360 (360zyzz.com 2)|https://360zyzz.com/api.php/provide/vod|json|verified
+爱奇艺 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/aqyzy/?ac=list|json|verified
+极速 (tv2.910501.xyz)|https://tv2.910501.xyz/clean/jisu/?ac=list|json|verified
+量子直连|https://lzzyapi.com/api.php/provide/vod/?ac=list|json|verified
+360 (360zyzz.com)|https://360zyzz.com/api.php/provide/vod|json|verified
 速播|https://subocj.com/api.php/provide/vod|json|verified
-1447msxn--6orr3pi6g9uu DD|https://dd.jzcbed.xyz/api.php/provide/vod/|json|verified
-101msapple 大众|https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/|json|verified
-豪华 (hhzyapi.com 2)|https://hhzyapi.com/api.php/provide/vod|json|verified
+DD|https://dd.jzcbed.xyz/api.php/provide/vod/|json|verified
+大众|https://cdn.dzzyapi.com/api.php/provide/vod/at/xml/|json|verified
+豪华 (hhzyapi.com)|https://hhzyapi.com/api.php/provide/vod|json|verified
 百度云|https://api.apibdzy.com/api.php/provide/vod|json|verified
-1447msxn--6orr3pi6g9uu 量子二号|https://lzizy8.com/api.php/provide/vod/|json|verified
+量子二号|https://lzizy8.com/api.php/provide/vod/|json|verified
 红牛|http://hongniuzy2.com/api.php/provide/vod|json|verified
 爬虫直连|https://dy.7772888.xyz/api.php/tvbox|json|verified
-1447msxn--6orr3pi6g9uu 极速二号|http://www.jisuziyuan.com/api.php/provide/vod/|json|verified
-速播 (suboziyuan.net 2)|https://www.suboziyuan.net/api.php/provide/vod|json|verified
-1447msxn--6orr3pi6g9uu 厂长二号|https://api.changzhang.tv/api.php/provide/vod/|json|verified
+极速二号|http://www.jisuziyuan.com/api.php/provide/vod/|json|verified
+速播 (suboziyuan.net)|https://www.suboziyuan.net/api.php/provide/vod|json|verified
+厂长二号|https://api.changzhang.tv/api.php/provide/vod/|json|verified
 蛋蛋魔法直连|https://ddmf.net/api.php/provide/vod/?ac=list|json|verified
