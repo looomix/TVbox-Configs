@@ -44,9 +44,9 @@ jobs:
           case "$LABEL" in
             broken-source)
               gh issue comment "$NUM" --body "Thanks for the report. Before a maintainer reviews this:
-- Check the current state in [api/status.json](https://github.com/${GH_REPO}/blob/main/api/status.json) or with \`./bin/tvboxgen -why <name-or-API>\`.
-- Sources in \`limited\` state are excluded from subscriptions automatically and can recover on the next probe.
-- If this source should never be auto-blacklisted, propose a \`whitelisted\` or \`pinned\` entry in \`sources/overrides.json\`."
+          - Check the current state in [api/status.json](https://github.com/${GH_REPO}/blob/main/api/status.json) or with \`./bin/tvboxgen -why <name-or-API>\`.
+          - Sources in \`limited\` state are excluded from subscriptions automatically and can recover on the next probe.
+          - If this source should never be auto-blacklisted, propose a \`whitelisted\` or \`pinned\` entry in \`sources/overrides.json\`."
               ;;
             source-submission)
               gh issue comment "$NUM" --body "Thanks for the submission. The fastest way to get a source merged is to add it to \`sources/overrides.json\` under \`sources\` (or \`whitelisted\` if it is already in a feed). Only public CMS provide/vod endpoints are probed; spider/jar plugins are out of scope. See [Contributing](https://github.com/${GH_REPO}/blob/main/CONTRIBUTING.md)."
