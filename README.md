@@ -23,10 +23,5 @@
 
 ## 说明
 
-- 上游包括资源组、puppet680 cms-config、25175 tvyuan，以及清单中的 TVBox 配置/源列表（完整列表见 [sources/feeds.json](sources/feeds.json)）；仅支持 CMS 的配置会被解析，纯 Spider/JS、插件或网页导航类配置不纳入探活发布。
-- 仅探活通过（返回真实片单与可播链接）的源进入订阅；所有生成配置均内置上述直播源。
-- 受限内容按来源分成两个互不混用的分组：标注为「18+」的源输出在 `api/18plus/`，标注为「成人」或 🔞 的源输出在 `api/adult/`（两者各含 `lite/` 精简版）；均不进入主配置或分类配置，本页不列出其订阅链接。
-- 上游可通过 `group` 字段显式指定分组（`"group": "18+"` 或 `"group": "成人"`），也可由 `sources/groups.json` 的关键词规则自动归类；同一接口同时出现在多个上游时，18+ 优先于成人，成人优先于普通分类。
-- 源配置在 [sources/](sources/)：`feeds.json` 上游、`overrides.json` 增删改、`groups.json` 分类规则、`live.json` 直播源。
 - 项目是纯配置文本生成器，不存储、不代理任何音视频内容。详见 [免责声明](DISCLAIMER.md)、[参与贡献](CONTRIBUTING.md)、[自托管与 CLI](docs/SELF_HOST.md)。
 - License: [MIT](LICENSE)。
