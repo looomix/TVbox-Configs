@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TVbox-Configs manifest",
+  "type": "object",
+  "required": ["version", "generator", "updated_at", "total", "alive", "buckets", "files"],
+  "properties": {
+    "version": { "type": "string" },
+    "generator": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "region": { "type": "string" },
+    "total": { "type": "integer", "minimum": 0 },
+    "alive": { "type": "integer", "minimum": 0 },
+    "unverified": { "type": "integer", "minimum": 0 },
+    "dead": { "type": "integer", "minimum": 0 },
+    "deduped": { "type": "integer" },
+    "clone_deduped": { "type": "integer" },
+    "live_sources": { "type": "integer" },
+    "live_ok": { "type": "integer" },
+    "feeds_ok": { "type": "integer" },
+    "feeds_total": { "type": "integer" },
+    "next_update_at": { "type": "string" },
+    "next_deep_at": { "type": "string" },
+    "buckets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "count"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 },
+          "lite": { "type": "boolean" },
+          "restricted": { "type": "boolean" },
+          "config_url": { "type": "string" }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind", "size", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "type": "string" },
+          "size": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

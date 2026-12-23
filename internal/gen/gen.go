@@ -162,7 +162,7 @@ func AdultSitesOf(rep *model.Report) []model.Site {
 func LiteSitesOf(rep *model.Report, bucket Bucket) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if !s.Enabled || s.State != "ok" || s.Blacklisted || BucketOf(s.Group) != bucket {
+		if !s.Enabled || s.State != "ok" || s.Blacklisted || s.DuplicateOf != "" || BucketOf(s.Group) != bucket {
 			continue
 		}
 		if s.Searchable && s.SuccessRate >= 0.8 {
@@ -175,7 +175,7 @@ func LiteSitesOf(rep *model.Report, bucket Bucket) []model.Site {
 func sitesOf(rep *model.Report, bucket Bucket) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !s.Blacklisted && BucketOf(s.Group) == bucket {
+		if s.Enabled && s.State == "ok" && !s.Blacklisted && s.DuplicateOf == "" && BucketOf(s.Group) == bucket {
 			list = append(list, s)
 		}
 	}
@@ -226,21 +226,35 @@ func sitesFromStatuses(list []model.Status) []model.Site {
 			Filterable:  1,
 			Ext:         "",
 			Group:       groupOf(s.Group),
+			Tags:        append([]string(nil), s.Tags...),
 		})
 	}
 	return sites
 }
 
-// GroupSites returns verified non-restricted sites of one group, used for the
-// per-category TVBox configs.
+// GroupSites returns verified non-restricted sites of one group or content tag,
+// used for the per-category TVBox configs. A source tagged "4K" is listed in
+// the 4K category even when its primary group is 综合.
 func GroupSites(rep *model.Report, group string) []model.Site {
 	list := make([]model.Status, 0, len(rep.Sources))
 	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !s.Blacklisted && !IsRestrictedGroup(s.Group) && groupOf(s.Group) == group {
+		if !s.Enabled || s.State != "ok" || s.Blacklisted || s.DuplicateOf != "" || IsRestrictedGroup(s.Group) {
+			continue
+		}
+		if groupOf(s.Group) == group || hasTag(s.Tags, group) {
 			list = append(list, s)
 		}
 	}
 	return sitesFromStatuses(list)
+}
+
+func hasTag(tags []string, want string) bool {
+	for _, t := range tags {
+		if strings.EqualFold(strings.TrimSpace(t), want) {
+			return true
+		}
+	}
+	return false
 }
 
 // CategorySlug returns the URL/file-safe slug for a group label.
@@ -281,6 +295,13 @@ var CategorySlugs = map[string]string{
 	"纪录片": "documentary", "4K": "4k", "其他": "other",
 }
 
+// CategoryEnglish maps group labels to English display names used in indexes.
+var CategoryEnglish = map[string]string{
+	"综合": "General", "影视": "Movies & TV", "动漫": "Anime", "综艺": "Variety",
+	"短剧": "Short Drama", "少儿": "Kids", "体育": "Sports", "资讯": "News",
+	"纪录片": "Documentary", "4K": "4K / UHD", "其他": "Other",
+}
+
 // Healthy renders a healthy.json from the verified entries of one bucket.
 // Sorted by latency, so a script can take the first N without parsing the
 // full report.
@@ -293,16 +314,20 @@ func Healthy(rep *model.Report, updatedAt string, sites []model.Site) *model.Hea
 	for _, s := range sites {
 		st := byAPI[s.API]
 		out.Sites = append(out.Sites, model.HealthySite{
-			Name:        s.Name,
-			API:         s.API,
-			Group:       s.Group,
-			LatencyMs:   st.LatencyMs,
-			Vods:        st.Vods,
-			Searchable:  st.Searchable,
-			Score:       st.Score,
-			Priority:    st.Priority,
-			SuccessRate: st.SuccessRate,
-			Whitelisted: st.Whitelisted,
+			Name:           s.Name,
+			API:            s.API,
+			Group:          s.Group,
+			LatencyMs:      st.LatencyMs,
+			Vods:           st.Vods,
+			Searchable:     st.Searchable,
+			Playable:       st.Playable,
+			Tags:           append([]string(nil), st.Tags...),
+			Score:          st.Score,
+			Priority:       st.Priority,
+			SuccessRate:    st.SuccessRate,
+			Whitelisted:    st.Whitelisted,
+			Pinned:         st.Pinned,
+			ScoreBreakdown: st.ScoreParts,
 		})
 	}
 	return out
@@ -383,10 +408,21 @@ func Base58Encode(data []byte) string {
 
 // AppendCheck appends one check point and keeps only the newest limit points.
 func AppendCheck(prev []model.Check, ok bool, ms int, now time.Time, limit int) []model.Check {
+	state := "down"
+	if ok {
+		state = "ok"
+	}
+	return AppendCheckState(prev, state, ms, now, limit)
+}
+
+// AppendCheckState stores the full observation state: "limited" observations
+// are neutral and never extend the consecutive-failure streak.
+func AppendCheckState(prev []model.Check, state string, ms int, now time.Time, limit int) []model.Check {
 	out := append(append([]model.Check{}, prev...), model.Check{
-		T:  now.Format("2006-01-02T15:04:05Z07:00"),
-		OK: ok,
-		Ms: ms,
+		T:       now.UTC().Format("2006-01-02T15:04:05Z07:00"),
+		OK:      state == "ok",
+		Limited: state == "limited",
+		Ms:      ms,
 	})
 	if limit > 0 && len(out) > limit {
 		out = out[len(out)-limit:]
@@ -423,6 +459,14 @@ func WriteJSONIfChanged(path string, v any) (bool, error) {
 // WriteText writes a plain text artifact.
 func WriteText(path, text string) error {
 	return writeFile(path, []byte(text))
+}
+
+// WriteTextIfChanged writes text only when it differs from the existing file.
+func WriteTextIfChanged(path, text string) (bool, error) {
+	if old, err := os.ReadFile(path); err == nil && string(old) == text {
+		return false, nil
+	}
+	return true, writeFile(path, []byte(text))
 }
 
 func encode(v any) ([]byte, error) {

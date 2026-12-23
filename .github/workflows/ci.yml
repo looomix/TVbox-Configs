@@ -15,16 +15,16 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version-file: go.mod
-          cache: false
+          cache: true
 
       - name: Format check
         run: |
@@ -38,6 +38,16 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      - name: Staticcheck
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@latest
+          "$(go env GOPATH)/bin/staticcheck" ./...
+
+      - name: Vulnerability check
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          "$(go env GOPATH)/bin/govulncheck" ./...
+
       - name: Test
         run: go test -race ./...
 
@@ -49,3 +59,9 @@ jobs:
           for f in sources/feeds.json sources/groups.json sources/overrides.json sources/live.json sources/sources.json; do
             python3 -m json.tool "$f" > /dev/null
           done
+
+      - name: Artifact and schema validation
+        run: |
+          ./bin/tvboxgen -verify-artifacts
+          python3 -m pip install --quiet jsonschema
+          python3 scripts/validate_schemas.py

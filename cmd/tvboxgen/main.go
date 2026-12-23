@@ -34,7 +34,7 @@ const (
 	defaultGroupsPath = "sources/groups.json"
 	defaultOverrides  = "sources/overrides.json"
 	defaultLivePath   = "sources/live.json"
-	version           = "2.2.0"
+	version           = "3.0.0"
 )
 
 func main() {
@@ -63,6 +63,14 @@ func main() {
 	probeOut := flag.String("probe-out", "", "write the single probe result to this json file")
 	showReport := flag.Bool("report", false, "print a summary of the latest api/status.json and exit")
 	why := flag.String("why", "", "explain the latest status of one api url (or id) and exit")
+	redo := flag.Bool("recheck-blacklisted", false, "reprobe auto-blacklisted sources and clear recovered ones")
+	verifyPlayback := flag.Bool("verify-playback", true, "verify one sampled media link per healthy source")
+	regionName := flag.String("region", envOr("TVBOX_REGION", "global"), "probe region label recorded in status.json")
+	showDoctor := flag.Bool("doctor", false, "check configuration, artifacts and repository health")
+	showDiff := flag.Bool("diff", false, "print the latest source change summary")
+	exportCSV := flag.String("export", "", "export source status as CSV to this path and exit")
+	pruneDays := flag.Int("prune-days", 0, "drop history checkpoints older than N days from status/history and exit")
+	verifyArtifacts := flag.Bool("verify-artifacts", false, "verify generated artifacts, manifest checksums and schemas")
 	importPath := flag.String("import", "", "import sources from a local list file into sources.json and exit")
 	showVersion := flag.Bool("version", false, "print version and exit")
 	flag.Parse()
@@ -84,6 +92,36 @@ func main() {
 		}
 		return
 	}
+	if *showDoctor {
+		if err := runDoctor(*outDir); err != nil {
+			fatal("%v", err)
+		}
+		return
+	}
+	if *showDiff {
+		if err := printChanges(rel("changes.json")); err != nil {
+			fatal("%v", err)
+		}
+		return
+	}
+	if *verifyArtifacts {
+		if err := verifyArtifactsDir(*outDir); err != nil {
+			fatal("%v", err)
+		}
+		return
+	}
+	if *exportCSV != "" {
+		if err := exportSourcesCSV(rel("status.json"), *exportCSV); err != nil {
+			fatal("%v", err)
+		}
+		return
+	}
+	if *pruneDays > 0 {
+		if err := pruneHistory(*outDir, *pruneDays); err != nil {
+			fatal("%v", err)
+		}
+		return
+	}
 	if *importPath != "" {
 		if err := importSources(*sourcesPath, *importPath); err != nil {
 			fatal("%v", err)
@@ -91,6 +129,7 @@ func main() {
 		return
 	}
 
+	probe.SetPlaybackCheck(*verifyPlayback)
 	start := time.Now()
 	var deadline time.Time
 	if *budget > 0 {
@@ -134,7 +173,7 @@ func main() {
 	}
 
 	var prev model.Report
-	hasPrev := gen.ReadJSON(rel("status.json"), &prev) == nil
+	hasPrev := loadReport(*outDir, &prev) == nil
 	if *rebuild {
 		if !hasPrev {
 			fatal("-rebuild requires an existing %s", rel("status.json"))
@@ -143,17 +182,44 @@ func main() {
 		if _, err := gen.WriteJSONIfChanged(*sourcesPath, sf); err != nil {
 			fatal("write %s: %v", *sourcesPath, err)
 		}
+		syncLiveStatuses(&prev, lives)
 		cleanReport(&prev)
+		recomputeScores(&prev)
 		if err := writeAllArtifacts(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
 			fatal("write artifacts: %v", err)
 		}
-		if err := gen.WriteJSON(rel("status.json"), &prev); err != nil {
+		if err := writeReport(*outDir, &prev); err != nil {
 			fatal("write status.json: %v", err)
 		}
 		if err := writeStats(rel("stats.json"), &prev); err != nil {
 			fatal("write stats.json: %v", err)
 		}
+		if _, err := os.Stat(rel("changes.json")); os.IsNotExist(err) {
+			if err := writeChanges(rel("changes.json"), prev, prev, false); err != nil {
+				fatal("write changes.json: %v", err)
+			}
+		}
+		if err := writeManifestAndFeed(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
+			fatal("write manifest: %v", err)
+		}
 		fmt.Printf("rebuilt %s from existing status.json (no probing)\n", *outDir)
+		return
+	}
+	if *redo {
+		if !hasPrev {
+			fatal("-recheck-blacklisted requires an existing %s", rel("status.json"))
+		}
+		recheckBlacklisted(&prev, *timeout)
+		if err := writeAllArtifacts(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
+			fatal("write artifacts: %v", err)
+		}
+		if err := writeReport(*outDir, &prev); err != nil {
+			fatal("write status.json: %v", err)
+		}
+		if err := writeManifestAndFeed(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
+			fatal("write manifest: %v", err)
+		}
+		fmt.Printf("rechecked blacklisted sources in %s\n", *outDir)
 		return
 	}
 	if !*force && !*feedOnly && hasPrev && prev.UpdatedAt != "" {
@@ -186,6 +252,21 @@ func main() {
 			blocked[gen.NormalizeAPI(k)] = true
 		}
 	}
+	for _, w := range validateOverrides(ov) {
+		fmt.Printf("warn: overrides: %s\n", w)
+	}
+	overrideWhitelist, overridePinned := overrideSets(ov)
+
+	// Live playlists are checked first with their own small slice of the budget,
+	// so the source probe can never starve them (the old order left live_ok=0).
+	liveDeadline := deadline
+	if !deadline.IsZero() {
+		ld := start.Add(*budget / 8)
+		if ld.Before(deadline) {
+			liveDeadline = ld
+		}
+	}
+	liveStates := checkLives(lives, *timeout, liveDeadline)
 
 	// Remote lists are merged after manual entries; feeds are optional.
 	feedDeadline := deadline
@@ -340,7 +421,8 @@ func main() {
 		}
 	}
 
-	liveStates := checkLives(lives, *timeout, deadline)
+	// Live statuses were already collected before probing so they always get budget.
+	liveStates = updateLiveNames(liveStates, lives)
 
 	// Measure mirrors against an existing small artifact (or README on first run)
 	// and re-order routes so reachable mirrors lead.
@@ -354,6 +436,11 @@ func main() {
 		mirrorStates = mirror.Probe(mc, *owner, *repo, *branch, probeTarget)
 	}
 
+	// Cross-host clone detection: two different domains that return the same
+	// top titles are almost always mirrors of one library. Keep the fastest as
+	// canonical and record the other as duplicate_of instead of publishing noise.
+	cloneOf, cloneCount := cloneDuplicates(list, results)
+
 	// Build status records with rolling health metrics.
 	nowStamp := start.UTC().Format(time.RFC3339)
 	rep := &model.Report{
@@ -361,11 +448,13 @@ func main() {
 		NextUpdateAt:      start.Add(*interval).UTC().Format(time.RFC3339),
 		IntervalHours:     int(math.Round(interval.Hours())),
 		Mode:              mode,
+		Region:            *regionName,
 		DeepIntervalHours: int(math.Round(deepInterval.Hours())),
 		NextDeepAt:        start.Add(*deepInterval).UTC().Format(time.RFC3339),
 		Total:             len(list),
 		FromFeed:          fromFeed,
 		Deduped:           dup,
+		CloneDeduped:      cloneCount,
 		Feeds:             feedStates,
 		Live:              liveStates,
 		MirrorRoutes:      mirrorStates,
@@ -384,24 +473,35 @@ func main() {
 		if old.ID == "" {
 			old = oldByAPI[gen.NormalizeAPI(s.API)]
 		}
+		tags := append([]string(nil), r.Tags...)
+		if len(tags) == 0 && (r.State == "limited" || r.Reason == probe.ReasonBudget) {
+			tags = append(tags, old.Tags...)
+		}
+		tags = uniqueSorted(tags)
 		st := model.Status{
-			ID:         s.ID,
-			Name:       model.CleanDisplayName(s.Name, s.API),
-			API:        s.API,
-			Group:      s.Group,
-			Note:       s.Note,
-			Origin:     s.Origin,
-			Enabled:    s.Enabled,
-			State:      r.State,
-			Reason:     r.Reason,
-			LatencyMs:  r.LatencyMs,
-			Vods:       r.Vods,
-			Searchable: r.Searchable,
-			CheckedAt:  nowStamp,
-			Aliases:    append([]string(nil), s.Aliases...),
+			ID:          s.ID,
+			Name:        model.CleanDisplayName(s.Name, s.API),
+			API:         s.API,
+			Group:       s.Group,
+			Note:        s.Note,
+			Origin:      s.Origin,
+			Enabled:     s.Enabled,
+			State:       r.State,
+			Reason:      r.Reason,
+			LatencyMs:   r.LatencyMs,
+			Vods:        r.Vods,
+			Searchable:  r.Searchable,
+			Playable:    r.Playable,
+			PlayChecked: r.PlayChecked,
+			PlayURL:     r.PlayURL,
+			Tags:        tags,
+			Region:      *regionName,
+			CheckedAt:   nowStamp,
+			DuplicateOf: cloneOf[i],
+			Aliases:     append([]string(nil), s.Aliases...),
 		}
 		if s.Enabled {
-			st.History = gen.AppendCheck(old.History, r.State == "ok", r.LatencyMs, start, *histLimit)
+			st.History = gen.AppendCheckState(old.History, r.State, r.LatencyMs, start, *histLimit)
 			st.Streak = streakOf(st.History)
 		} else {
 			st.History = old.History
@@ -414,12 +514,21 @@ func main() {
 		if r.State == "ok" {
 			st.LastOKAt = nowStamp
 		}
-		st.SuccessRate, st.Score = scoreOf(st.History, st.LatencyMs, st.Searchable, st.State == "ok" && s.Enabled)
-		if s.Enabled && st.State == "ok" && st.Searchable && st.SuccessRate >= 0.9 && st.LatencyMs > 0 && st.LatencyMs <= 1500 {
+		key := gen.NormalizeAPI(s.API)
+		pinned := overridePinned[key]
+		manualWhite := overrideWhitelist[key]
+		st.Pinned = pinned
+		st.SuccessRate, st.Score, st.ScoreParts = scoreBreakdownOf(st.History, st.LatencyMs, st.Searchable, st.Vods, st.Playable, st.State == "ok" && s.Enabled)
+		if manualWhite {
+			st.Whitelisted = true
+		} else if s.Enabled && st.State == "ok" && st.Searchable && st.SuccessRate >= 0.9 && st.LatencyMs > 0 && st.LatencyMs <= 1500 {
 			st.Whitelisted = true
 		}
-		if s.Enabled && *blacklistAfter > 0 && st.Streak >= *blacklistAfter {
+		// Only explicit down streaks blacklist a source. Limited observations are
+		// transient (timeout/DNS/anti-bot) and never count towards the streak.
+		if s.Enabled && !st.Whitelisted && !st.Pinned && *blacklistAfter > 0 && st.Streak >= *blacklistAfter {
 			st.Blacklisted = true
+			st.BlacklistNote = fmt.Sprintf("%d consecutive failed checks", st.Streak)
 		}
 		switch {
 		case !s.Enabled:
@@ -433,6 +542,7 @@ func main() {
 		rep.Sources = append(rep.Sources, st)
 	}
 	assignPriorities(rep.Sources)
+	rep.Regions = updateRegions(prev.Regions, *regionName, nowStamp, rep)
 	rep.DurationMs = time.Since(probeStart).Milliseconds()
 
 	saveSources()
@@ -440,11 +550,17 @@ func main() {
 	if err := writeAllArtifacts(*outDir, *owner, *repo, *branch, rep, lives); err != nil {
 		fatal("write artifacts: %v", err)
 	}
-	if err := gen.WriteJSON(rel("status.json"), rep); err != nil {
+	if err := writeReport(*outDir, rep); err != nil {
 		fatal("write status.json: %v", err)
 	}
 	if err := writeStats(rel("stats.json"), rep); err != nil {
 		fatal("write stats.json: %v", err)
+	}
+	if err := writeChanges(rel("changes.json"), prev, *rep, hasPrev); err != nil {
+		fatal("write changes.json: %v", err)
+	}
+	if err := writeManifestAndFeed(*outDir, *owner, *repo, *branch, rep, lives); err != nil {
+		fatal("write manifest: %v", err)
 	}
 	notifyWebhook(rep, &prev, hasPrev)
 
@@ -494,7 +610,7 @@ func loadLives(path string) []model.Live {
 		if !os.IsNotExist(err) {
 			fmt.Printf("warn: live %s: %v\n", path, err)
 		}
-		return []model.Live{{Key: "iptv4", Name: "IPTV4 直播源", URL: defaultLiveURL, Enabled: true}}
+		return []model.Live{{Key: "iptv4", Name: "IPTV4 Live", URL: defaultLiveURL, Enabled: true}}
 	}
 	out := make([]model.Live, 0, len(lf.Lives))
 	for _, l := range lf.Lives {
@@ -507,7 +623,7 @@ func loadLives(path string) []model.Live {
 			l.Key = "live"
 		}
 		if l.Name == "" {
-			l.Name = "直播源"
+			l.Name = "Live TV"
 		}
 		out = append(out, l)
 	}
@@ -584,6 +700,7 @@ func cleanReport(rep *model.Report) {
 		st := &rep.Sources[i]
 		st.Name = model.CleanDisplayName(st.Name, st.API)
 		st.History = normalizeHistory(st.History)
+		st.Tags = uniqueSorted(st.Tags)
 		if len(st.Aliases) > 0 {
 			seen := map[string]bool{}
 			out := make([]string, 0, len(st.Aliases))
@@ -645,11 +762,12 @@ func replaceAlias(aliases []string, used, old string) []string {
 	return out
 }
 
-// streakOf counts the trailing run of failed checks ending at the newest one.
+// streakOf counts the trailing run of consecutive failed (down) checks ending
+// at the newest one. A limited observation or a success breaks the run.
 func streakOf(hist []model.Check) int {
 	n := 0
 	for i := len(hist) - 1; i >= 0; i-- {
-		if hist[i].OK {
+		if hist[i].OK || hist[i].Limited {
 			break
 		}
 		n++
@@ -707,6 +825,9 @@ func assignPriorities(list []model.Status) {
 	}
 	sort.SliceStable(idx, func(a, b int) bool {
 		x, y := list[idx[a]], list[idx[b]]
+		if x.Pinned != y.Pinned {
+			return x.Pinned
+		}
 		if x.Score != y.Score {
 			return x.Score > y.Score
 		}
@@ -783,13 +904,27 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 			defer wg.Done()
 			slots <- struct{}{}
 			defer func() { <-slots }()
+			p := prev[jobs[i].URL]
+			states[i].Persistent = jobs[i].Persistent
+			states[i].FailedRuns = p.FailedRuns
+			if p.FailedRuns >= 3 && p.LastError != "" {
+				if ts := parseTime(p.CheckedAt); !ts.IsZero() && now.Sub(ts) < 24*time.Hour {
+					states[i].Status = "quarantined"
+					states[i].Quarantined = true
+					states[i].LastError = "quarantined after repeated failures"
+					states[i].LastOKAt = p.LastOKAt
+					states[i].Stale = staleFeed(p, now)
+					return
+				}
+			}
 			t := limit
 			if !deadline.IsZero() {
 				if left := time.Until(deadline); left < t {
 					if left < 2*time.Second {
 						states[i].LastError = "budget exhausted"
-						states[i].Stale = staleFeed(prev[jobs[i].URL], now)
-						states[i].LastOKAt = prev[jobs[i].URL].LastOKAt
+						states[i].Status = "budget"
+						states[i].LastOKAt = p.LastOKAt
+						states[i].Stale = staleFeed(p, now)
 						return
 					}
 					t = left
@@ -801,8 +936,11 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 			if err != nil {
 				fmt.Printf("feed %s failed: %v\n", jobs[i].Name, err)
 				states[i].LastError = shortError(err)
-				states[i].LastOKAt = prev[jobs[i].URL].LastOKAt
-				states[i].Stale = staleFeed(prev[jobs[i].URL], now)
+				states[i].Status = "error"
+				states[i].FailedRuns = p.FailedRuns + 1
+				states[i].Quarantined = states[i].FailedRuns >= 3
+				states[i].LastOKAt = p.LastOKAt
+				states[i].Stale = staleFeed(p, now)
 				return
 			}
 			fmt.Printf("feed %s -> %d entries\n", jobs[i].Name, len(items))
@@ -811,11 +949,18 @@ func fetchFeeds(ff model.FeedFile, timeout time.Duration, deadline time.Time, no
 				results[i] = items
 				fetched[i] = true
 				states[i].Count = len(items)
+				states[i].Status = "ok"
+				states[i].FailedRuns = 0
+				states[i].Quarantined = false
+				states[i].LastError = ""
 				states[i].LastOKAt = now.UTC().Format(time.RFC3339)
 			} else {
 				states[i].LastError = "empty list"
-				states[i].LastOKAt = prev[jobs[i].URL].LastOKAt
-				states[i].Stale = staleFeed(prev[jobs[i].URL], now)
+				states[i].Status = "error"
+				states[i].FailedRuns = p.FailedRuns + 1
+				states[i].Quarantined = states[i].FailedRuns >= 3
+				states[i].LastOKAt = p.LastOKAt
+				states[i].Stale = staleFeed(p, now)
 			}
 		}(i)
 	}
@@ -1034,6 +1179,14 @@ func writeAllArtifacts(outDir, owner, repo, branch string, rep *model.Report, li
 			return err
 		}
 	}
+	notice := "# Restricted content (18+)\n\nThis directory contains adult-oriented source indexes. By accessing it you confirm that you are of legal age in your jurisdiction. This project only generates configuration text; it hosts no media.\n"
+	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "18plus", "README.md"), notice); err != nil {
+		return err
+	}
+	adultNotice := "# Restricted content (adult)\n\nThis directory contains explicit adult source indexes kept separate from 18+ and general lists. By accessing it you confirm that you are of legal age in your jurisdiction. This project only generates configuration text; it hosts no media.\n"
+	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "adult", "README.md"), adultNotice); err != nil {
+		return err
+	}
 	return writeCategories(outDir, owner, repo, branch, rep, lives)
 }
 
@@ -1042,7 +1195,7 @@ func writeAllArtifacts(outDir, owner, repo, branch string, rep *model.Report, li
 func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Report, sites []model.Site, lives []model.Live, kind gen.Bucket, indexName, multiTitle string) error {
 	arts := gen.BuildArtifacts(sites, lives, kind != gen.BucketGeneral, rep.UpdatedAt)
 	for name, v := range arts {
-		if err := gen.WriteJSON(filepath.Join(outDir, name), v); err != nil {
+		if _, err := gen.WriteJSONIfChanged(filepath.Join(outDir, name), v); err != nil {
 			return err
 		}
 	}
@@ -1054,13 +1207,13 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 	}
 	// Base58 subscription of the MoonTV config (same bytes as moontv.json).
 	if data, err := gen.MarshalJSON(arts["moontv.json"]); err == nil {
-		if err := gen.WriteText(filepath.Join(outDir, "base58", "moontv.txt"), gen.Base58Encode(data)); err != nil {
+		if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "base58", "moontv.txt"), gen.Base58Encode(data)); err != nil {
 			return err
 		}
 	} else {
 		return err
 	}
-	if err := gen.WriteText(filepath.Join(outDir, "sources.txt"), gen.TXT(sites, lives)); err != nil {
+	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "sources.txt"), gen.TXT(sites, lives)); err != nil {
 		return err
 	}
 	mirrors := mirror.List(owner, repo, branch, urlPrefix+"tvbox.json")
@@ -1072,10 +1225,10 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 		name := strings.NewReplacer(",", "-", "\n", " ").Replace(m.Name)
 		multi.WriteString(name + "," + m.URL + "\n")
 	}
-	if err := gen.WriteText(filepath.Join(outDir, "tvbox.txt"), multi.String()); err != nil {
+	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "tvbox.txt"), multi.String()); err != nil {
 		return err
 	}
-	if err := gen.WriteJSON(filepath.Join(outDir, "healthy.json"), gen.Healthy(rep, rep.UpdatedAt, sites)); err != nil {
+	if _, err := gen.WriteJSONIfChanged(filepath.Join(outDir, "healthy.json"), gen.Healthy(rep, rep.UpdatedAt, sites)); err != nil {
 		return err
 	}
 
@@ -1110,10 +1263,11 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 		})
 	}
 	mf := &model.MirrorFile{UpdatedAt: rep.UpdatedAt, Files: groups}
-	if err := gen.WriteJSON(filepath.Join(outDir, "mirror.json"), mf); err != nil {
+	if _, err := gen.WriteJSONIfChanged(filepath.Join(outDir, "mirror.json"), mf); err != nil {
 		return err
 	}
-	return gen.WriteJSON(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, urlPrefix+"tvbox.json", rep.UpdatedAt, indexName))
+	_, err := gen.WriteJSONIfChanged(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, urlPrefix+"tvbox.json", rep.UpdatedAt, indexName))
+	return err
 }
 
 // writeCategories writes one TVBox config per non-restricted group under
@@ -1137,6 +1291,8 @@ func writeCategories(outDir, owner, repo, branch string, rep *model.Report, live
 		}
 		index.Categories = append(index.Categories, model.CategoryEntry{
 			Group: group,
+			Name:  gen.CategoryEnglish[group],
+			Slug:  slug,
 			File:  file,
 			Count: len(sites),
 		})
@@ -1221,7 +1377,8 @@ func writeStats(path string, rep *model.Report) error {
 	if len(hist.Points) > 90 {
 		hist.Points = hist.Points[len(hist.Points)-90:]
 	}
-	return gen.WriteJSON(path, hist)
+	_, err := gen.WriteJSONIfChanged(path, hist)
+	return err
 }
 
 // notifyWebhook reports a sudden drop in verified sources when the optional

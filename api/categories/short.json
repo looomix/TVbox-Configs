@@ -1,0 +1,204 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "bfxoxowin86cisyapcom-735d",
+      "name": "暴风资源2",
+      "type": 1,
+      "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "lzzyapicom-2d8b",
+      "name": "量子直连",
+      "type": 1,
+      "api": "https://lzzyapi.com/api.php/provide/vod/?ac=list",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "影视",
+        "短剧",
+        "综艺"
+      ]
+    },
+    {
+      "key": "tv2910501xyz-745b",
+      "name": "如意 (tv2.910501.xyz)",
+      "type": 1,
+      "api": "https://tv2.910501.xyz/clean/rycj/?ac=list",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "ffzytv-69cd",
+      "name": "非凡直连",
+      "type": 1,
+      "api": "http://ffzy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "apijulianglive-84c8",
+      "name": "巨量",
+      "type": 1,
+      "api": "https://api.juliang.live/api/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "影视",
+        "短剧"
+      ]
+    },
+    {
+      "key": "apidyttcjcom-7dfd",
+      "name": "天堂",
+      "type": 1,
+      "api": "https://api.dyttcj.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "tv2910501xyz-eb77",
+      "name": "魔都 (tv2.910501.xyz)",
+      "type": 1,
+      "api": "https://tv2.910501.xyz/clean/mdzy/?ac=list",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "caijijjzyapicom-63e2",
+      "name": "巨量 (caiji.jjzyapi.com)",
+      "type": 1,
+      "api": "http://caiji.jjzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "mtzy5com-9196",
+      "name": "茅台",
+      "type": 1,
+      "api": "https://mtzy5.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "动漫",
+        "短剧"
+      ]
+    },
+    {
+      "key": "ddmfnet-87e5",
+      "name": "蛋蛋魔法直连",
+      "type": 1,
+      "api": "https://ddmf.net/api.php/provide/vod/?ac=list",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "zitvcc-fa01",
+      "name": "天天影视",
+      "type": 1,
+      "api": "http://www.zitv.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "短剧"
+      ]
+    },
+    {
+      "key": "honghgyxvip-206f",
+      "name": "HG",
+      "type": 1,
+      "api": "https://hong.hgyx.vip/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "影视",
+        "短剧"
+      ]
+    }
+  ],
+  "lives": [
+    {
+      "group": "iptv4",
+      "name": "IPTV4 Live",
+      "type": 0,
+      "url": "https://live.hacks.tools/tv/iptv4.txt",
+      "ua": "",
+      "epg": "",
+      "logo": ""
+    }
+  ],
+  "parses": [],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili"
+  ],
+  "version": "1.0"
+}

@@ -2,15 +2,64 @@
   "spider": "",
   "sites": [
     {
-      "key": "caijimoduapicc-c774",
-      "name": "魔都动漫",
+      "key": "154219117232-7c08",
+      "name": "建安",
       "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "ext": "",
-      "group": "动漫"
+      "group": "综合",
+      "tags": [
+        "动漫",
+        "综艺"
+      ]
+    },
+    {
+      "key": "caijidiyizynet-33fa",
+      "name": "第一",
+      "type": 1,
+      "api": "https://caiji.diyizy.net/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "key": "ww96taieexyz-b4dc",
+      "name": "极速零一",
+      "type": 1,
+      "api": "https://ww96.taiee.xyz/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "动漫",
+        "影视",
+        "综艺"
+      ]
+    },
+    {
+      "key": "mtzy5com-9196",
+      "name": "茅台",
+      "type": 1,
+      "api": "https://mtzy5.com/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": "",
+      "group": "综合",
+      "tags": [
+        "动漫",
+        "短剧"
+      ]
     }
   ],
   "lives": [

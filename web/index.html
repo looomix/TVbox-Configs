@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TVbox-Configs · Source Health Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">TVbox-Configs</div>
+      <div class="subtitle">Source health dashboard · generated from <code>api/status.json</code></div>
+    </div>
+    <div class="updated" id="updated">loading…</div>
+  </header>
+
+  <main>
+    <section class="cards" id="cards"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Subscriptions</h2>
+        <span class="muted">Choose a mirror that works in your network</span>
+      </div>
+      <div id="buckets" class="bucket-grid"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-head"><h2>Health trend</h2><span class="muted">last 90 snapshots</span></div>
+        <div id="trend" class="trend"></div>
+        <div class="legend"><span class="dot ok"></span> alive <span class="dot warn"></span> unverified <span class="dot bad"></span> dead</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Groups</h2><span class="muted">verified sources</span></div>
+        <div id="groups" class="bars"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Sources</h2>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search name, API, tag…" aria-label="Search sources">
+          <select id="state" aria-label="Filter state">
+            <option value="ok">Verified</option>
+            <option value="limited">Unverified</option>
+            <option value="down">Down</option>
+            <option value="">All states</option>
+          </select>
+          <select id="group" aria-label="Filter group"><option value="">All groups</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Group / tags</th><th>State</th><th>Latency</th><th>VODs</th><th>Playable</th><th>Score</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="muted" id="count"></div>
+    </section>
+
+    <section class="panel" id="changes-panel">
+      <div class="panel-head"><h2>Latest changes</h2><span class="muted">vs previous publish</span></div>
+      <div id="changes" class="changes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Config text generator only — no media is hosted or proxied.</span>
+    <span><a href="api/manifest.json">manifest.json</a> · <a href="api/feed.xml">Atom feed</a></span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

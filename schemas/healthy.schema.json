@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TVbox-Configs healthy sources report",
+  "type": "object",
+  "required": ["updated_at", "total", "sites"],
+  "properties": {
+    "updated_at": { "type": "string" },
+    "total": { "type": "integer", "minimum": 0 },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "api", "group", "latency_ms", "vods", "searchable"],
+        "properties": {
+          "name": { "type": "string" },
+          "api": { "type": "string" },
+          "group": { "type": "string" },
+          "latency_ms": { "type": "integer", "minimum": 0 },
+          "vods": { "type": "integer", "minimum": 0 },
+          "searchable": { "type": "boolean" },
+          "playable": { "type": "boolean" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "score": { "type": "number" },
+          "priority": { "type": "integer" },
+          "success_rate": { "type": "number" },
+          "whitelisted": { "type": "boolean" },
+          "pinned": { "type": "boolean" },
+          "score_breakdown": { "type": "object" }
+        }
+      }
+    }
+  }
+}

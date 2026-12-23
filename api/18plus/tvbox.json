@@ -2,21 +2,24 @@
   "spider": "",
   "sites": [
     {
-      "key": "slapibfcom-0dc8",
-      "name": "森林",
-      "type": 1,
-      "api": "https://slapibf.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "18+"
-    },
-    {
       "key": "155apicom-b897",
       "name": "155",
       "type": 1,
       "api": "https://155api.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "key": "slapibfcom-0dc8",
+      "name": "森林",
+      "type": 1,
+      "api": "https://slapibf.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -46,17 +49,6 @@
       "group": "18+"
     },
     {
-      "key": "apiheiapicc-7db8",
-      "name": "嘿嘿",
-      "type": 1,
-      "api": "https://api.heiapi.cc/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "",
-      "group": "18+"
-    },
-    {
       "key": "apidanaizicom-5808",
       "name": "大X子",
       "type": 1,
@@ -79,17 +71,6 @@
       "group": "18+"
     },
     {
-      "key": "apihuosuapicc-a096",
-      "name": "火速",
-      "type": 1,
-      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "18+"
-    },
-    {
       "key": "apiyutucom-4aa7",
       "name": "玉兔",
       "type": 1,
@@ -105,6 +86,32 @@
       "name": "大地av",
       "type": 1,
       "api": "https://dadiapi.com/apple_m3u8.php",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+"
+    },
+    {
+      "key": "apiljcom-3802",
+      "name": "辣椒",
+      "type": 1,
+      "api": "https://apilj.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "",
+      "group": "18+",
+      "tags": [
+        "动漫",
+        "影视"
+      ]
+    },
+    {
+      "key": "xrbspcom-540d",
+      "name": "淫水机资源",
+      "type": 1,
+      "api": "https://www.xrbsp.com/api/xml.php",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 1,
@@ -112,10 +119,10 @@
       "group": "18+"
     },
     {
-      "key": "xrbspcom-540d",
-      "name": "淫水机资源",
+      "key": "kxgavcom-6915",
+      "name": "白嫖资源",
       "type": 1,
-      "api": "https://www.xrbsp.com/api/xml.php",
+      "api": "https://www.kxgav.com/api/xml.php",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 1,
@@ -153,18 +160,10 @@
       "quickSearch": 0,
       "filterable": 1,
       "ext": "",
-      "group": "18+"
-    },
-    {
-      "key": "kxgavcom-6915",
-      "name": "白嫖资源",
-      "type": 1,
-      "api": "https://www.kxgav.com/api/xml.php",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "",
-      "group": "18+"
+      "group": "18+",
+      "tags": [
+        "4K"
+      ]
     }
   ],
   "lives": [

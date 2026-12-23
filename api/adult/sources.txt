@@ -1,24 +1,19 @@
 # TVbox-Configs verified video sources
 # Live: IPTV4 Live|https://live.hacks.tools/tv/iptv4.txt
-# 21 entries; format: name|API|type|status
+# 16 entries; format: name|API|type|status
 百花|https://bhziyuan.com/api.php/provide/vod|json|verified
-大地 (dadiapi.com)|https://dadiapi.com/feifei|json|verified
-小鸡|https://api.xiaojizy.live/provide/vod|json|verified
-魔都|https://www.mdzyapi.com/api.php/provide/vod|json|verified
-森林|https://beiyong.slapibf.com/api.php/provide/vod|json|verified
-黄色仓库|https://hsckzy.xyz/api.php/provide/vod|json|verified
-豆豆|https://api.douapi.cc/api.php/provide/vod|json|verified
-新极品|https://jipinvip1.com/api.php/provide/vod|json|verified
-杏吧资源站|https://json.xingba222.com/api.php/provide/vod|json|verified
-黑料|https://heiliaozyapi.com/api.php/provide/vod|json|verified
-X色仓库|https://hsckzy888.com/api.php/provide/vod|json|verified
-奥斯卡|https://aosikazy.com/api.php/provide/vod|json|verified
+森林 (beiyong.slapibf.com)|https://beiyong.slapibf.com/api.php/provide/vod|json|verified
 杏吧|https://xingba222.com/api.php/provide/vod|json|verified
-老色X|https://apilsbzy1.com/api.php/provide/vod|json|verified
-越南|https://api.vnzyz.com/api.php/provide/vod|json|verified
+X色仓库|https://hsckzy888.com/api.php/provide/vod|json|verified
+魔都|https://www.mdzyapi.com/api.php/provide/vod|json|verified
+小鸡|https://api.xiaojizy.live/provide/vod|json|verified
+大地|https://dadiapi.com/api.php|json|verified
+豆豆|https://api.douapi.cc/api.php/provide/vod|json|verified
 番茄|https://fqzy.me/api.php/provide/vod|json|verified
-桃花|https://thzy1.me/api.php/provide/vod|json|verified
-大地 (dadiapi.com 2)|https://dadiapi.com/api.php|json|verified
-美少女|https://www.msnii.com/api/json.php|json|verified
+黑料|https://heiliaozyapi.com/api.php/provide/vod|json|verified
+奥斯卡|https://aosikazy.com/api.php/provide/vod|json|verified
+新极品|https://jipinvip1.com/api.php/provide/vod|json|verified
+老色X|https://apilsbzy1.com/api.php/provide/vod|json|verified
 X色A-V|https://www.pgxdy.com/api/json.php|json|verified
+美少女|https://www.msnii.com/api/json.php|json|verified
 白嫖|https://www.kxgav.com/api/json.php|json|verified

@@ -1,14 +1,14 @@
 {
   "name": "TVbox-Configs 18+ subscription index",
-  "updated_at": "2026-12-23T06:15:42Z",
+  "updated_at": "2026-12-23T07:08:08Z",
   "urls": [
-    {
-      "name": "gh-proxy",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/18plus/tvbox.json"
-    },
     {
       "name": "jsDelivr CDN",
       "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/18plus/tvbox.json"
+    },
+    {
+      "name": "gh-proxy",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/18plus/tvbox.json"
     },
     {
       "name": "Raw",

@@ -21,7 +21,13 @@ Aggregates public video source lists and TVBox configs, deduplicates them, probe
 
 More routes are listed in [api/mirror.json](api/mirror.json). For TVBox / YSC: Settings → Config URL, then paste any link above; in YSC, enable the imported config under Repo Management.
 
+### Documentation
+
+- [Client compatibility](docs/CLIENTS.md) · [Operations guide](docs/OPERATIONS.md) · [Output formats](docs/FORMATS.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Self-hosting & CLI](docs/SELF_HOST.md) · [FAQ](docs/FAQ.md)
+- [Source health dashboard](https://looomix.github.io/TVbox-Configs/) · [Machine-readable manifest](api/manifest.json) · [Atom updates](api/feed.xml)
+
 ## Notes
 
-- This is a config text generator. It does not store or proxy any audio/video content. See [Disclaimer](DISCLAIMER_EN.md), [Contributing](CONTRIBUTING.md), [Self-hosting & CLI](docs/SELF_HOST.md).
+- This is a config text generator. It does not store or proxy any audio/video content. See [Disclaimer](DISCLAIMER_EN.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Takedown](docs/TAKEDOWN.md).
 - License: [MIT](LICENSE).

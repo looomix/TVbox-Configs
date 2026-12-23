@@ -1,18 +1,17 @@
 # TVbox-Configs verified video sources
 # Live: IPTV4 Live|https://live.hacks.tools/tv/iptv4.txt
-# 15 entries; format: name|API|type|status
-森林|https://slapibf.com/api.php/provide/vod|json|verified
+# 14 entries; format: name|API|type|status
 155|https://155api.com/api.php/provide/vod|json|verified
+森林|https://slapibf.com/api.php/provide/vod|json|verified
 番号|http://fhapi9.com/api.php/provide/vod|json|verified
 滴滴|https://api.ddapi.cc/api.php/provide/vod|json|verified
-嘿嘿|https://api.heiapi.cc/api.php/provide/vod/|json|verified
 大X子|https://apidanaizi.com/api.php/provide/vod|json|verified
 JKUN|https://jkunzyapi.com/api.php/provide/vod|json|verified
-火速|https://api.huosuapi.cc/api.php/provide/vod/|json|verified
 玉兔|https://apiyutu.com/api.php/provide/vod|json|verified
 大地av|https://dadiapi.com/apple_m3u8.php|json|verified
+辣椒|https://apilj.com/api.php/provide/vod|json|verified
 淫水机资源|https://www.xrbsp.com/api/xml.php|json|verified
+白嫖资源|https://www.kxgav.com/api/xml.php|json|verified
 美少女资源|https://www.msnii.com/api/xml.php|json|verified
 黄AV资源|https://www.pgxdy.com/api/xml.php|json|verified
 香奶儿资源|https://www.gdlsp.com/api/xml.php|json|verified
-白嫖资源|https://www.kxgav.com/api/xml.php|json|verified

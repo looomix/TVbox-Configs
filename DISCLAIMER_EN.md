@@ -95,7 +95,7 @@ You represent and warrant that you will:
 
 7.5 **Legal notice:** in jurisdictions including mainland China, producing, copying, publishing, selling or disseminating obscene material — and providing links, pointers or assistance to obscene electronic information — may constitute a criminal offence and attract administrative penalties. **You must judge this for yourself and bear all consequences.**
 
-7.6 **Default policy:** the generator **excludes entries labelled "adult" from every published subscription file** (`api/tvbox.json`, `api/moontv.json`, `api/list.json`, `api/sources.txt`, `api/healthy.json` and the like). Such entries remain only in the source data file `sources/sources.json`. They can reach a subscription file only when the maintainer explicitly enables `-allow-adult` or `TVBOX_ALLOW_ADULT=1`. The maintainer may change this default at any time without notice.
+7.6 **Isolation policy:** the generator separates entries labelled "18+" and "adult / 🔞" into two independent buckets, published only under `api/18plus/` and `api/adult/` respectively (each with its own `lite/` variant). Restricted entries are **never** included in the general configuration (`api/tvbox.json`, `api/moontv.json`, `api/libretv.json`, `api/list.json`, category configs, `api/sources.txt`, `api/healthy.json`), and their subscription links are not listed on the README or the public dashboard. No restricted bucket may be merged into another. The maintainer may change classification rules or remove restricted buckets at any time without notice.
 
 ---
 

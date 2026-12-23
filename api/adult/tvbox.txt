@@ -1,7 +1,7 @@
 # TVbox-Configs adult multi-repo entry (name,config URL)
-# Updated 2026-12-23 06:15:42 UTC
-gh-proxy,https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
+# Updated 2026-12-23 07:08:08 UTC
 jsDelivr CDN,https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/adult/tvbox.json
+gh-proxy,https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
 Raw,https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
 ghproxy,https://ghproxy.net/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json
 ghfast,https://ghfast.top/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json

@@ -1,0 +1,509 @@
+{
+  "version": "1",
+  "generator": "tvboxgen/3.0.0",
+  "updated_at": "2026-12-23T07:08:08Z",
+  "region": "global",
+  "total": 229,
+  "alive": 116,
+  "unverified": 104,
+  "dead": 9,
+  "deduped": 930,
+  "clone_deduped": 50,
+  "buckets": [
+    {
+      "name": "general",
+      "path": "api/",
+      "count": 36,
+      "config_url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json"
+    },
+    {
+      "name": "general-lite",
+      "path": "api/lite/",
+      "count": 24,
+      "lite": true,
+      "config_url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json"
+    },
+    {
+      "name": "18plus",
+      "path": "api/18plus/",
+      "count": 14,
+      "restricted": true,
+      "config_url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/18plus/tvbox.json"
+    },
+    {
+      "name": "18plus-lite",
+      "path": "api/18plus/lite/",
+      "count": 6,
+      "lite": true,
+      "restricted": true,
+      "config_url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/18plus/lite/tvbox.json"
+    },
+    {
+      "name": "adult",
+      "path": "api/adult/",
+      "count": 16,
+      "restricted": true,
+      "config_url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/tvbox.json"
+    },
+    {
+      "name": "adult-lite",
+      "path": "api/adult/lite/",
+      "count": 10,
+      "lite": true,
+      "restricted": true,
+      "config_url": "https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/adult/lite/tvbox.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "api/18plus/README.md",
+      "kind": "file",
+      "size": 226,
+      "sha256": "dab57b6e4fd451c438d8571d3464b9007ef3048841d253c55ff1d756fef7ebf7"
+    },
+    {
+      "path": "api/18plus/base58/moontv.txt",
+      "kind": "text",
+      "size": 3080,
+      "sha256": "222ca8c33b452ed5b6e449e054ff18668c03532ee08afa344b3d29106c68a313"
+    },
+    {
+      "path": "api/18plus/healthy.json",
+      "kind": "json",
+      "size": 6343,
+      "sha256": "75642694cd884ec282fbdfb36878a1820a1ee7d244f593a30141979029191331"
+    },
+    {
+      "path": "api/18plus/index.json",
+      "kind": "json",
+      "size": 846,
+      "sha256": "3349bad3787c086b9c2e7e8d13f6196595ddc82d92a3cdc7e476e738ca08cce3"
+    },
+    {
+      "path": "api/18plus/libretv.json",
+      "kind": "json",
+      "size": 2415,
+      "sha256": "a63d60fe8cfd9b475af4112f4e976b8ec49603bc4c6da84521d929decc4f9b87"
+    },
+    {
+      "path": "api/18plus/list.json",
+      "kind": "json",
+      "size": 4145,
+      "sha256": "dcddda25831fe251ab675c6b6a32405cdc1b9d24f59002375af7f49cad73d3fb"
+    },
+    {
+      "path": "api/18plus/lite/base58/moontv.txt",
+      "kind": "text",
+      "size": 1444,
+      "sha256": "6acebec95e9d9756180949feea27521455e50aa925ea1b3c108529b33565dbab"
+    },
+    {
+      "path": "api/18plus/lite/healthy.json",
+      "kind": "json",
+      "size": 2785,
+      "sha256": "35c2c77715d16d306ea02ca0bc168001566f3ad0543c409e1475bbac67446f65"
+    },
+    {
+      "path": "api/18plus/lite/index.json",
+      "kind": "json",
+      "size": 876,
+      "sha256": "816c3890117fce6026a0366e9b7940ab1759bebc6e2a410b5d1c7e1c639f3087"
+    },
+    {
+      "path": "api/18plus/lite/libretv.json",
+      "kind": "json",
+      "size": 1167,
+      "sha256": "3d907219eff07bbcfeeacfc9ea77a6aa1961f699df1bf0c90ad1448b5cc7ac96"
+    },
+    {
+      "path": "api/18plus/lite/list.json",
+      "kind": "json",
+      "size": 1785,
+      "sha256": "5d741a3f1385e09839142d4dbbba33e5f3e1c3278786fbbca64a60bbf77de23f"
+    },
+    {
+      "path": "api/18plus/lite/mirror.json",
+      "kind": "json",
+      "size": 10500,
+      "sha256": "571b30ada42f210510372a725cae147505f68026fcaa9a3d5813edec364fa9ef"
+    },
+    {
+      "path": "api/18plus/lite/moontv.json",
+      "kind": "json",
+      "size": 1057,
+      "sha256": "0613c93e3a206f4af5dd8dbe6318155e3938b59fba742c3addba19d021e4701c"
+    },
+    {
+      "path": "api/18plus/lite/sources.txt",
+      "kind": "text",
+      "size": 500,
+      "sha256": "8986a024be53329b5c3350414c2886a0214cabdbe4880e30be06e2fdd3206ea4"
+    },
+    {
+      "path": "api/18plus/lite/tvbox.json",
+      "kind": "json",
+      "size": 1968,
+      "sha256": "d7283f7361f8849b28faedb486b3389afc41a05864bd6d67ead86605e0821b05"
+    },
+    {
+      "path": "api/18plus/lite/tvbox.txt",
+      "kind": "text",
+      "size": 613,
+      "sha256": "26b58aa64a2a6ed9cf1331496e4405b8f2a92639207de54808243b0eda0433cf"
+    },
+    {
+      "path": "api/18plus/mirror.json",
+      "kind": "json",
+      "size": 10220,
+      "sha256": "53d490624e320f484101b14298fa31726ea7adea21f3b827678bf4866e9325f1"
+    },
+    {
+      "path": "api/18plus/moontv.json",
+      "kind": "json",
+      "size": 2255,
+      "sha256": "9c5708d8fc6cea39db242dbe0254aad5e3cdcbb513048688e04a8e8effce1021"
+    },
+    {
+      "path": "api/18plus/sources.txt",
+      "kind": "text",
+      "size": 995,
+      "sha256": "68efe67ddf9380783b1c835e5631eb1dafb514fafc08fddb137eb3185ee3317d"
+    },
+    {
+      "path": "api/18plus/tvbox.json",
+      "kind": "json",
+      "size": 4062,
+      "sha256": "ecc78f0cced1c10a7fd18a538c9ec751aa3fbaf163d392a0d41d0cebcc68a71f"
+    },
+    {
+      "path": "api/18plus/tvbox.txt",
+      "kind": "text",
+      "size": 601,
+      "sha256": "cdeb5413be7b91c02d7a5567fcfcd7038189268eb0dc72773b970f295c50f579"
+    },
+    {
+      "path": "api/adult/README.md",
+      "kind": "file",
+      "size": 269,
+      "sha256": "974cb2cd59daf62f9057403e9b291b62bdaf73ad26acc51f739298d5dcfd3ab4"
+    },
+    {
+      "path": "api/adult/base58/moontv.txt",
+      "kind": "text",
+      "size": 3602,
+      "sha256": "71ba1c9d885fe1aa9fa0577260b777bfd1aeb19ef744879d9ed5c61ac040ec9c"
+    },
+    {
+      "path": "api/adult/healthy.json",
+      "kind": "json",
+      "size": 7425,
+      "sha256": "d8c2395ed1a0c0bc1bb5beaf37625e7d4f575f873cd944d5ab5c08dc9526258f"
+    },
+    {
+      "path": "api/adult/index.json",
+      "kind": "json",
+      "size": 843,
+      "sha256": "93316b66fcaba50393863aa748f7b356139c25d844506cace64f6f97e69ff801"
+    },
+    {
+      "path": "api/adult/libretv.json",
+      "kind": "json",
+      "size": 2780,
+      "sha256": "5f624e3199529677074982b750d5ccfcfbed40e2e8c838b0d62d5d85921388e1"
+    },
+    {
+      "path": "api/adult/list.json",
+      "kind": "json",
+      "size": 4855,
+      "sha256": "a8da439d4dac67e90f81f6499dd2f15a6916d7ccec0117f2563af86150862a55"
+    },
+    {
+      "path": "api/adult/lite/base58/moontv.txt",
+      "kind": "text",
+      "size": 2357,
+      "sha256": "ea2f0e1042cf1bc29d20b386c236173b89c8f5f4698055163437cfa492b0985b"
+    },
+    {
+      "path": "api/adult/lite/healthy.json",
+      "kind": "json",
+      "size": 4772,
+      "sha256": "e1e23087e47182b8073964bed73b3ce1d9f11482498574f80a47da8074b4b585"
+    },
+    {
+      "path": "api/adult/lite/index.json",
+      "kind": "json",
+      "size": 873,
+      "sha256": "d3452f03179ae1bef20d84f623d9e4c1e3fdd2d0431889511f651535eb117496"
+    },
+    {
+      "path": "api/adult/lite/libretv.json",
+      "kind": "json",
+      "size": 1841,
+      "sha256": "2a9770bfc7477bb6e0144ac0c41293a1148702bb2b1bbeab1b786af5adcd4ac8"
+    },
+    {
+      "path": "api/adult/lite/list.json",
+      "kind": "json",
+      "size": 3057,
+      "sha256": "6d2eda61a91179185fb948941a0a7bf3e6396d2c5396cad67d4c3f5eb6de226a"
+    },
+    {
+      "path": "api/adult/lite/mirror.json",
+      "kind": "json",
+      "size": 10444,
+      "sha256": "e5f1154bd6ef2eaf1c4920d413f13370e062316a93e1da1170f9b4bb23481d17"
+    },
+    {
+      "path": "api/adult/lite/moontv.json",
+      "kind": "json",
+      "size": 1726,
+      "sha256": "07c993f80917887c0b9308067833a55f8e63494cd9955ff7e5f9ae954da8dc23"
+    },
+    {
+      "path": "api/adult/lite/sources.txt",
+      "kind": "text",
+      "size": 781,
+      "sha256": "716340f052c7c77b6799409d7911a7bad39c669cef63da1300b0c93ccb72de56"
+    },
+    {
+      "path": "api/adult/lite/tvbox.json",
+      "kind": "json",
+      "size": 3175,
+      "sha256": "0ab329a675dbff099e86187b3d3e8755a365f99db1d4999b66b6524f5a720e1a"
+    },
+    {
+      "path": "api/adult/lite/tvbox.txt",
+      "kind": "text",
+      "size": 610,
+      "sha256": "4ebe7512dc9be76450259f59ceb107076868a51ff4a14a22bf9cf74660efc236"
+    },
+    {
+      "path": "api/adult/mirror.json",
+      "kind": "json",
+      "size": 10164,
+      "sha256": "c55a865e0e5f0753f8ebf0c957547d3bac703517aa8c8b419f47d32b99c1391f"
+    },
+    {
+      "path": "api/adult/moontv.json",
+      "kind": "json",
+      "size": 2637,
+      "sha256": "572e991ad228b65a69c7aa8bdd0bd1f2eb989ad4a08a0b24188c816db872a2ed"
+    },
+    {
+      "path": "api/adult/sources.txt",
+      "kind": "text",
+      "size": 1148,
+      "sha256": "0ab1a6a1e92924517ce6dd0e98b4385ffa6a2be59d871be65813933ca894e028"
+    },
+    {
+      "path": "api/adult/tvbox.json",
+      "kind": "json",
+      "size": 4756,
+      "sha256": "35fdecd1069cdaa3a3718eb4dba3d2e0140fc10e599d5afa156d9249580daaaa"
+    },
+    {
+      "path": "api/adult/tvbox.txt",
+      "kind": "text",
+      "size": 598,
+      "sha256": "533b207b515c6b33c8246908b5ea4fb658f24bd7b78db884efeb0658938e7e97"
+    },
+    {
+      "path": "api/base58/moontv.txt",
+      "kind": "text",
+      "size": 8190,
+      "sha256": "81ad6102f60e2f397485b85765b633412714e40d24385ae7c202e2f174f01847"
+    },
+    {
+      "path": "api/categories/4k.json",
+      "kind": "json",
+      "size": 1340,
+      "sha256": "5d8c1646bf0ce46c1970fd8c2e6d7e2a3636821f55ece9fda6d6577fd44e56e0"
+    },
+    {
+      "path": "api/categories/anime.json",
+      "kind": "json",
+      "size": 1716,
+      "sha256": "ee064b3d4c2bc588b7f68101cbfd9f895ea69235e4a1b15a69b60d9b676eab67"
+    },
+    {
+      "path": "api/categories/general.json",
+      "kind": "json",
+      "size": 10654,
+      "sha256": "5fe3a1bcc018cf98380badfef1bdb407a94c021fd52731e59ec7903fe06106c5"
+    },
+    {
+      "path": "api/categories/index.json",
+      "kind": "json",
+      "size": 929,
+      "sha256": "27f84f8631786297ecace97fcae72a87bf010595d36c2ae002dc715e2d1c9e3b"
+    },
+    {
+      "path": "api/categories/short.json",
+      "kind": "json",
+      "size": 4198,
+      "sha256": "435ec720f3545d76a6d8498eabb6ef6b562207bc28ae01465b72daa38f056609"
+    },
+    {
+      "path": "api/categories/variety.json",
+      "kind": "json",
+      "size": 2050,
+      "sha256": "1fbfa1ab8aa8d4fce78f8e51d2a3dcec49948eb42935efa7ff72e91d0bc2053d"
+    },
+    {
+      "path": "api/categories/video.json",
+      "kind": "json",
+      "size": 2669,
+      "sha256": "348b8af0b0daedf3afa8b8552c97f6bcaa6ebc0c16ce1c876509cc67e4477694"
+    },
+    {
+      "path": "api/changes.json",
+      "kind": "json",
+      "size": 199,
+      "sha256": "ab6e8482c0e2d9a027a851734867aa538bfc0dd1049f0b5fe70097826329b2d3"
+    },
+    {
+      "path": "api/feed.xml",
+      "kind": "feed",
+      "size": 823,
+      "sha256": "d66bf59af941c434d4a2656a7a6a07b9fe77b8a8fc6cdeefedee9cd0c18c31fc"
+    },
+    {
+      "path": "api/healthy.json",
+      "kind": "json",
+      "size": 17378,
+      "sha256": "6e76fedf831ce75998d5633311e83b945f23b618ca3ad046a4de384ff3629c99"
+    },
+    {
+      "path": "api/history.json",
+      "kind": "json",
+      "size": 120718,
+      "sha256": "32127c8f23dc165cffadd44eeee38fdd31dea976cf3581e9a68dac94e1445786"
+    },
+    {
+      "path": "api/index.json",
+      "kind": "json",
+      "size": 807,
+      "sha256": "99b40f1caf478b21405f4bfa675f2ec3a033cf9b95aac1f80fbda5f8ac1e302b"
+    },
+    {
+      "path": "api/libretv.json",
+      "kind": "json",
+      "size": 6241,
+      "sha256": "00e2bd669ba290cfbd8214d55377a9321e1d7269d29f31b7cbdceae4cbf2a513"
+    },
+    {
+      "path": "api/list.json",
+      "kind": "json",
+      "size": 11275,
+      "sha256": "81094ac7a50f65c24ab05c7bbe327b46e5ce75ca0bf60f7437edfc8acdfd3daa"
+    },
+    {
+      "path": "api/lite/base58/moontv.txt",
+      "kind": "text",
+      "size": 5656,
+      "sha256": "f4dd0f649a1304967322ca6046d36512258c4e74cc6b78e4e4090cd1174103e5"
+    },
+    {
+      "path": "api/lite/healthy.json",
+      "kind": "json",
+      "size": 11696,
+      "sha256": "91370f7e10841525c5cf602a99ba5d5aebfefae35e7e592e3e93949d22820a28"
+    },
+    {
+      "path": "api/lite/index.json",
+      "kind": "json",
+      "size": 837,
+      "sha256": "dd2ea649376aeedbdef4e7d0810f1976def61ce67a6990c88e778918d5f57560"
+    },
+    {
+      "path": "api/lite/libretv.json",
+      "kind": "json",
+      "size": 4318,
+      "sha256": "f712025fe24dc5c013248b2ea35069fb9247c09f67113738021f744b0e43c843"
+    },
+    {
+      "path": "api/lite/list.json",
+      "kind": "json",
+      "size": 7631,
+      "sha256": "2a87bdf6235e6387668f237fcb10da49ba406c1afe870230debf2cdcc23c4551"
+    },
+    {
+      "path": "api/lite/mirror.json",
+      "kind": "json",
+      "size": 10108,
+      "sha256": "f2f295cc25ef40d27d61c2cfd42eb8fcb29b014657cd281dd4ed84f358d8ca27"
+    },
+    {
+      "path": "api/lite/moontv.json",
+      "kind": "json",
+      "size": 4141,
+      "sha256": "59374a932af09ca0a62f908788c7769c7c72f537e66608f01d378ab5fe30e756"
+    },
+    {
+      "path": "api/lite/sources.txt",
+      "kind": "text",
+      "size": 1884,
+      "sha256": "a7eaf765aa247a4cf275197d5201f8d5335e0fad6c07fa42b2fb36ce09a8fbc8"
+    },
+    {
+      "path": "api/lite/tvbox.json",
+      "kind": "json",
+      "size": 7404,
+      "sha256": "50e5a353ceec91e542b7027d30513020ac5b39ddcf198717e5f86998626f72ed"
+    },
+    {
+      "path": "api/lite/tvbox.txt",
+      "kind": "text",
+      "size": 599,
+      "sha256": "a71ba87e15d1e27235cb48b498b96f0980619c587e57b2d96c99b3011e72c212"
+    },
+    {
+      "path": "api/mirror.json",
+      "kind": "json",
+      "size": 9828,
+      "sha256": "ae5a25a3ce83677a834efa13852e3c89cb8ffb01c2ca6187dc3ad08145970b59"
+    },
+    {
+      "path": "api/moontv.json",
+      "kind": "json",
+      "size": 5997,
+      "sha256": "22c710efe1526ddf75e41c024900d1ccfd777a994db3b3311dcd6c0f53cc0088"
+    },
+    {
+      "path": "api/sources.txt",
+      "kind": "text",
+      "size": 2659,
+      "sha256": "a656a9892912fc8525fe1d91c5a6542576a6aae53d35a447bc42113bfe9ab30a"
+    },
+    {
+      "path": "api/stats.json",
+      "kind": "json",
+      "size": 754,
+      "sha256": "e9b138b4434f5b823ab7a767e1a3348bd58593ad254d7952d3cdb357609fd6eb"
+    },
+    {
+      "path": "api/status.json",
+      "kind": "json",
+      "size": 199488,
+      "sha256": "2bf0ebb5e155ce43b7bf331b995b0af94114fb6d8a9da8d17a3729a5efe67ed6"
+    },
+    {
+      "path": "api/tvbox.json",
+      "kind": "json",
+      "size": 10948,
+      "sha256": "3cf4d66e7894ebecf0d8315850ecffece533fb99626298ec5dafb8443694054f"
+    },
+    {
+      "path": "api/tvbox.txt",
+      "kind": "text",
+      "size": 562,
+      "sha256": "62b96a928a04a956a0516b4bd378b821bf2b9bdf1d6c17d05aaab835a7771ea9"
+    }
+  ],
+  "live_sources": 1,
+  "live_ok": 1,
+  "feeds_ok": 15,
+  "feeds_total": 15,
+  "next_update_at": "2027-01-07T07:08:08Z",
+  "next_deep_at": "2027-01-07T07:08:08Z"
+}

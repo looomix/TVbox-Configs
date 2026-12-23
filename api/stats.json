@@ -19,18 +19,18 @@
     },
     {
       "date": "2026-12-23",
-      "updated_at": "2026-12-23T06:15:42Z",
+      "updated_at": "2026-12-23T07:08:08Z",
       "total": 229,
-      "alive": 120,
-      "unverified": 100,
+      "alive": 116,
+      "unverified": 104,
       "dead": 9,
-      "general_sites": 84,
-      "r18_sites": 15,
-      "adult_sites": 21,
-      "avg_latency_ms": 1235,
+      "general_sites": 36,
+      "r18_sites": 14,
+      "adult_sites": 16,
+      "avg_latency_ms": 1336,
       "feeds_ok": 15,
       "feeds_total": 15,
-      "live_ok": 0,
+      "live_ok": 1,
       "live_total": 1
     }
   ]

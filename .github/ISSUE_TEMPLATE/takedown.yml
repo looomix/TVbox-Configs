@@ -1,32 +1,33 @@
-name: 内容/版权移除请求
-description: 请求移除某个上游源链接或相关内容引用
-title: "[移除请求] "
+name: Content / copyright removal request
+description: Request removal of an upstream source link or related reference
+title: "[Takedown] "
+labels: ["takedown"]
 body:
   - type: markdown
     attributes:
-      value: 本项目仅生成公开接口索引，不托管任何音视频内容。请提供可核验的权属与具体链接，以便定位到对应的 API 条目。
+      value: This project only generates configurations of public API endpoints and hosts no audio/video content. Provide verifiable ownership evidence and the exact link so we can locate the entry.
   - type: input
     id: target
     attributes:
-      label: 需要移除的 API 地址或源名称
+      label: API URL or source name to remove
     validations:
       required: true
   - type: textarea
     id: reason
     attributes:
-      label: 说明与证明
-      description: 请描述权利依据或平台政策依据，并附可公开核验的链接。
+      label: Explanation and evidence
+      description: Describe the rights basis or platform policy basis and include publicly verifiable links.
     validations:
       required: true
   - type: input
     id: contact
     attributes:
-      label: 联系方式（可选）
-      description: 仅在需要进一步核实时使用。
+      label: Contact details (optional)
+      description: Used only for follow-up verification.
   - type: checkboxes
     id: goodfaith
     attributes:
-      label: 诚信声明
+      label: Good-faith statement
       options:
-        - label: 我确认以上信息真实，并理解虚假投诉可能被忽略。
+        - label: I confirm the information above is accurate and understand false notices may be ignored.
           required: true

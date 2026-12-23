@@ -1,20 +1,47 @@
 {
-  "updated_at": "2026-12-23T06:15:42Z",
+  "updated_at": "2026-12-23T07:08:08Z",
   "categories": [
     {
       "group": "综合",
+      "name": "General",
+      "slug": "general",
       "file": "categories/general.json",
-      "count": 82
+      "count": 35
+    },
+    {
+      "group": "影视",
+      "name": "Movies \u0026 TV",
+      "slug": "video",
+      "file": "categories/video.json",
+      "count": 7
     },
     {
       "group": "动漫",
+      "name": "Anime",
+      "slug": "anime",
       "file": "categories/anime.json",
-      "count": 1
+      "count": 4
+    },
+    {
+      "group": "综艺",
+      "name": "Variety",
+      "slug": "variety",
+      "file": "categories/variety.json",
+      "count": 5
+    },
+    {
+      "group": "短剧",
+      "name": "Short Drama",
+      "slug": "short",
+      "file": "categories/short.json",
+      "count": 12
     },
     {
       "group": "4K",
+      "name": "4K / UHD",
+      "slug": "4k",
       "file": "categories/4k.json",
-      "count": 1
+      "count": 3
     }
   ]
 }

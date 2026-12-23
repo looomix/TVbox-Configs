@@ -1,53 +1,83 @@
-# 常见问题
+# FAQ
 
-## 订阅链接怎么选？
+## Which subscription link should I use?
 
-- TVBox / 影视仓：`api/tvbox.json`；想更稳定可选 `api/lite/tvbox.json`。
-- 多仓 / 只支持 TXT 导入：`api/tvbox.txt`。
-- MoonTV / LunaTV：`api/moontv.json`；纯文本订阅可用 `api/base58/moontv.txt`。
-- LibreTV / EchoTV：`api/libretv.json`。
-- OuonnkiTV / KVideo：`api/list.json`。
+- TVBox / YSC: `api/tvbox.json`; for more stability use `api/lite/tvbox.json`.
+- Multi-repo / TXT-only clients: `api/tvbox.txt`.
+- MoonTV / LunaTV: `api/moontv.json`; text subscription: `api/base58/moontv.txt`.
+- LibreTV / EchoTV: `api/libretv.json`.
+- OuonnkiTV / KVideo: `api/list.json`.
 
-所有配置都内置直播源 `https://live.hacks.tools/tv/iptv4.txt`，可在客户端直播/电视入口查看。
+Every config embeds the live playlist `https://live.hacks.tools/tv/iptv4.txt`; it appears under
+the Live TV / TV section of your client. The health dashboard is published from the `web/`
+directory by GitHub Pages.
 
-## 为什么源数量比上游少？
+## Why are there fewer sources than upstream?
 
-只有探活返回真实片单且包含可播链接（`state=ok`）的源才会发布。上游返回 HTML、空列表、403、超时或只有插件 jar 的条目都会停留在 `status.json` 的 `unverified`/`down` 中，不会进入订阅。可用 `./bin/tvboxgen -why <名称或API>` 查看原因。
+Only sources whose probe returns a real catalogue with playable links (`state=ok`) are
+published. HTML pages, empty lists, 403 responses, timeouts and plugin-only jars stay in
+`status.json` as `unverified` or `down` and never reach a subscription. Use
+`./bin/tvboxgen -why <name-or-api>` to inspect the decision, including score breakdown, tags
+and playback verification.
 
-## 为什么某个源今天能用、明天消失了？
+## Why did a source work today and disappear tomorrow?
 
-连续 3 次检查失败（`-blacklist-after=3`）会触发自动黑名单并从订阅中剔除；探活恢复后自动回归。可用 `sources/overrides.json` 的 `patch` 设置 `"enabled": false` 永久下线，或屏蔽整个接口：
+Three consecutive `down` checks (`-blacklist-after=3`) trigger automatic blacklisting and remove
+the source from subscriptions; it returns automatically once probes succeed again. Transient
+`limited` results (timeout, DNS, anti-bot) do not count towards that streak. Manual controls live
+in `sources/overrides.json`:
 
 ```json
 {
   "version": 1,
   "blocked": ["example.com/api.php/provide/vod"],
+  "whitelisted": ["https://stable.example.com/api.php/provide/vod"],
+  "pinned": ["https://fast.example.com/api.php/provide/vod"],
   "sources": [],
-  "patch": [{ "api": "https://example.com/api.php/provide/vod", "name": "新名字", "group": "动漫" }]
+  "patch": [
+    { "api": "https://example.com/api.php/provide/vod", "name": "New name", "group": "动漫", "enabled": true }
+  ]
 }
 ```
 
-## 18+ 和成人分组在哪？
+- `blocked` — never publish this endpoint.
+- `whitelisted` — never auto-blacklist, even if the latency threshold is missed.
+- `pinned` — always rank first in priority ordering.
+- `sources` — add an endpoint directly.
+- `patch` — rename, re-group, disable, whitelist or pin an existing endpoint.
 
-两者是独立目录、互不混入，也不进入主配置和分类配置：
+## Where do 18+ and adult buckets live?
 
-- `api/18plus/`（完整版）与 `api/18plus/lite/`（精简版）：来自显式标记 `group: "18+"` 的上游接口，例如 `https://clun.top/fun.json`（「TVBox 18+ 接口」）。
-- `api/adult/`（完整版）与 `api/adult/lite/`（精简版）：关键词命中成人规则、带 🔞 标记或源清单 `isAdult=true` 的源（含「PG / porn」类上游）。
+They are separate directories and never appear in general or category configs:
 
-同一接口同时出现在多个上游时，18+ 优先于成人，成人优先于普通分类，保证专门接口的来源不被混回主配置。两个目录都使用与普通订阅相同的探活和评分规则，但 README 不列出链接，可分别使用 `api/18plus/tvbox.json`、`api/adult/tvbox.json` 构造订阅地址。
+- `api/18plus/` and `api/18plus/lite/` — feeds explicitly pinned with `group: "18+"` (for example the "TVBox 18+ API" upstream).
+- `api/adult/` and `api/adult/lite/` — sources matching adult keyword rules, carrying 🔞 or `isAdult=true`.
 
-## raw.githubusercontent.com 打不开怎么办？
+When one endpoint appears in multiple upstreams, priority is `18+` > `adult` > general, so a
+dedicated restricted source never leaks into the general list. Both buckets use the same probe
+and scoring rules; README does not list their links, construct them from `api/18plus/tvbox.json`
+or `api/adult/tvbox.json`.
 
-在链接前加 `https://gh-proxy.com/`，或使用 `https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/<文件>`。`api/mirror.json` 列出了每个文件的全部线路，`api/index.json` 按最近一次实测速度排序。分叉仓库请把 `looomix/TVbox-Configs` 换成自己的 `owner/repo`。
+## `raw.githubusercontent.com` is blocked
 
-## 我想加源/改分类/加直播源
+Prefix the link with `https://gh-proxy.com/` or use
+`https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/<file>`. `api/mirror.json` lists all
+routes for every file and `api/index.json` is sorted by measured speed. For forks, replace
+`looomix/TVbox-Configs` with your own `owner/repo`.
 
-修改 `sources/overrides.json`、`sources/groups.json`、`sources/live.json` 后提交 PR。Actions 检测到这些文件比 `api/status.json` 新会自动全量生成。详细字段见 [参与贡献](../CONTRIBUTING.md)。
+## How do I add a source, change a category or add a live playlist?
 
-## 项目会生成 GitHub Pages 吗？
+Edit `sources/overrides.json`, `sources/groups.json` or `sources/live.json` and open a PR.
+Actions detects that these files are newer than `api/status.json` and runs a fresh generation.
+Field details are in [Contributing](../CONTRIBUTING.md).
 
-不会。本项目已移除 `.github.io` 链接与静态站点，仅输出 GitHub 上的配置文本和原始文件链接。
+## Does the project publish a GitHub Pages site?
 
-## 免责声明
+Yes. The read-only health dashboard in `web/` is deployed by `.github/workflows/pages.yml`
+together with `api/`. Subscription links still use raw/gh-proxy/jsDelivr; the Pages site is for
+status visualisation only.
 
-本项目只聚合和探测公开接口文本，不存储、不代理、不转码任何音视频内容。使用前请阅读 [中文免责声明](../DISCLAIMER.md) / [English](../DISCLAIMER_EN.md)。
+## Disclaimer
+
+This project only aggregates and probes public API text. It does not store, proxy or transcode
+any audio/video content. Read [Disclaimer](../DISCLAIMER_EN.md) before use.

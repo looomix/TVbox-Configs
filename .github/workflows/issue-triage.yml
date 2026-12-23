@@ -1,0 +1,57 @@
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label and guide new issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+          ensure_label() {
+            gh label create "$1" --color "$2" --description "$3" >/dev/null 2>&1 || true
+          }
+          ensure_label "source-submission" "1d76db" "New source submission"
+          ensure_label "broken-source" "d93f0b" "Broken source report"
+          ensure_label "enhancement" "a2eeef" "Feature request"
+          ensure_label "takedown" "5319e7" "Content or copyright removal request"
+          ensure_label "triaged" "0e8a16" "Reviewed by automation"
+
+          case "$TITLE" in
+            "[New source]"*) LABEL="source-submission" ;;
+            "[Broken source]"*) LABEL="broken-source" ;;
+            "[Feature]"*) LABEL="enhancement" ;;
+            "[Takedown]"*) LABEL="takedown" ;;
+            *) LABEL="" ;;
+          esac
+          if [ -n "$LABEL" ]; then
+            gh issue edit "$NUM" --add-label "$LABEL" --add-label "triaged"
+          fi
+
+          case "$LABEL" in
+            broken-source)
+              gh issue comment "$NUM" --body "Thanks for the report. Before a maintainer reviews this:
+- Check the current state in [api/status.json](https://github.com/${GH_REPO}/blob/main/api/status.json) or with \`./bin/tvboxgen -why <name-or-API>\`.
+- Sources in \`limited\` state are excluded from subscriptions automatically and can recover on the next probe.
+- If this source should never be auto-blacklisted, propose a \`whitelisted\` or \`pinned\` entry in \`sources/overrides.json\`."
+              ;;
+            source-submission)
+              gh issue comment "$NUM" --body "Thanks for the submission. The fastest way to get a source merged is to add it to \`sources/overrides.json\` under \`sources\` (or \`whitelisted\` if it is already in a feed). Only public CMS provide/vod endpoints are probed; spider/jar plugins are out of scope. See [Contributing](https://github.com/${GH_REPO}/blob/main/CONTRIBUTING.md)."
+              ;;
+            takedown)
+              gh issue comment "$NUM" --body "Thanks for the notice. We will verify within 3 business days as described in [Takedown](https://github.com/${GH_REPO}/blob/main/docs/TAKEDOWN.md). Please make sure the exact API URL or source name is included."
+              ;;
+          esac

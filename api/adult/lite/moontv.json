@@ -12,7 +12,7 @@
       "detail": "https://api.xiaojizy.live"
     },
     "beiyongslapibfcom7cb2": {
-      "name": "森林",
+      "name": "森林 (beiyong.slapibf.com)",
       "api": "https://beiyong.slapibf.com/api.php/provide/vod",
       "detail": "https://beiyong.slapibf.com"
     },
@@ -21,13 +21,8 @@
       "api": "https://bhziyuan.com/api.php/provide/vod",
       "detail": "https://bhziyuan.com"
     },
-    "dadiapicom6f2f": {
-      "name": "大地 (dadiapi.com)",
-      "api": "https://dadiapi.com/feifei",
-      "detail": "https://dadiapi.com"
-    },
     "dadiapicomc875": {
-      "name": "大地 (dadiapi.com 2)",
+      "name": "大地",
       "api": "https://dadiapi.com/api.php",
       "detail": "https://dadiapi.com"
     },
@@ -41,30 +36,15 @@
       "api": "https://hsckzy888.com/api.php/provide/vod",
       "detail": "https://hsckzy888.com"
     },
-    "hsckzyxyze46f": {
-      "name": "黄色仓库",
-      "api": "https://hsckzy.xyz/api.php/provide/vod",
-      "detail": "https://hsckzy.xyz"
-    },
     "jipinvip1com71c5": {
       "name": "新极品",
       "api": "https://jipinvip1.com/api.php/provide/vod",
       "detail": "https://jipinvip1.com"
     },
-    "jsonxingba222comdcf2": {
-      "name": "杏吧资源站",
-      "api": "https://json.xingba222.com/api.php/provide/vod",
-      "detail": "https://json.xingba222.com"
-    },
     "mdzyapicomf19e": {
       "name": "魔都",
       "api": "https://www.mdzyapi.com/api.php/provide/vod",
       "detail": "https://www.mdzyapi.com"
-    },
-    "thzy1me83c3": {
-      "name": "桃花",
-      "api": "https://thzy1.me/api.php/provide/vod",
-      "detail": "https://thzy1.me"
     },
     "xingba222comb774": {
       "name": "杏吧",

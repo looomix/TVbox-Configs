@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TVbox-Configs source history",
+  "type": "object",
+  "required": ["version", "updated_at", "histories"],
+  "properties": {
+    "version": { "type": "integer" },
+    "updated_at": { "type": "string" },
+    "histories": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["t", "ok", "ms"],
+          "properties": {
+            "t": { "type": "string" },
+            "ok": { "type": "boolean" },
+            "limited": { "type": "boolean" },
+            "ms": { "type": "integer" }
+          }
+        }
+      }
+    }
+  }
+}

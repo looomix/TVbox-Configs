@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-23T06:15:42Z",
+  "updated_at": "2026-12-23T07:08:08Z",
   "files": [
     {
       "file": "api/lite/tvbox.json",
       "label": "TVBox / YSC single config (type 1)",
       "kind": "config",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.json",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.json",
           "kind": "backup"
         },
         {
@@ -38,16 +38,16 @@
       "file": "api/lite/moontv.json",
       "label": "MoonTV / LunaTV / KatelyaTV / DecoTV / MoonTVPlus sources",
       "kind": "config",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/moontv.json",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/moontv.json",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/moontv.json",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/moontv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/moontv.json",
           "kind": "backup"
         },
         {
@@ -71,16 +71,16 @@
       "file": "api/lite/libretv.json",
       "label": "LibreTV / EchoTV source list (with live sources)",
       "kind": "config",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/libretv.json",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/libretv.json",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/libretv.json",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/libretv.json",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/libretv.json",
           "kind": "backup"
         },
         {
@@ -104,16 +104,16 @@
       "file": "api/lite/list.json",
       "label": "OuonnkiTV / KVideo / LibreTV shared source list",
       "kind": "config",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/list.json",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/list.json",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/list.json",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/list.json",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/list.json",
           "kind": "backup"
         },
         {
@@ -137,16 +137,16 @@
       "file": "api/lite/base58/moontv.txt",
       "label": "MoonTV Base58 subscription",
       "kind": "data",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/base58/moontv.txt",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/base58/moontv.txt",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/base58/moontv.txt",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/base58/moontv.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/base58/moontv.txt",
           "kind": "backup"
         },
         {
@@ -170,16 +170,16 @@
       "file": "api/lite/sources.txt",
       "label": "Plain text source list (paste to import)",
       "kind": "text",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/sources.txt",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/sources.txt",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/sources.txt",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/sources.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/sources.txt",
           "kind": "backup"
         },
         {
@@ -203,16 +203,16 @@
       "file": "api/lite/tvbox.txt",
       "label": "TVBox / YSC multi-repo TXT entry",
       "kind": "text",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.txt",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.txt",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.txt",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/tvbox.txt",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/tvbox.txt",
           "kind": "backup"
         },
         {
@@ -236,16 +236,16 @@
       "file": "api/lite/healthy.json",
       "label": "Healthy source report (scripts / dashboards, not a client config)",
       "kind": "data",
-      "primary": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/healthy.json",
+      "primary": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/healthy.json",
       "mirrors": [
-        {
-          "name": "gh-proxy",
-          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/healthy.json",
-          "kind": "primary"
-        },
         {
           "name": "jsDelivr CDN",
           "url": "https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/lite/healthy.json",
+          "kind": "primary"
+        },
+        {
+          "name": "gh-proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/lite/healthy.json",
           "kind": "backup"
         },
         {

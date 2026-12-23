@@ -16,15 +16,10 @@
       "api": "https://api.ddapi.cc/api.php/provide/vod",
       "detail": "https://api.ddapi.cc"
     },
-    "apiheiapicc7db8": {
-      "name": "嘿嘿",
-      "api": "https://api.heiapi.cc/api.php/provide/vod/",
-      "detail": "https://api.heiapi.cc"
-    },
-    "apihuosuapicca096": {
-      "name": "火速",
-      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
-      "detail": "https://api.huosuapi.cc"
+    "apiljcom3802": {
+      "name": "辣椒",
+      "api": "https://apilj.com/api.php/provide/vod",
+      "detail": "https://apilj.com"
     },
     "apiyutucom4aa7": {
       "name": "玉兔",

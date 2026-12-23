@@ -1,175 +1,286 @@
 {
-  "updated_at": "2026-12-23T06:15:42Z",
-  "total": 15,
+  "updated_at": "2026-12-23T07:08:08Z",
+  "total": 14,
   "sites": [
-    {
-      "name": "森林",
-      "api": "https://slapibf.com/api.php/provide/vod",
-      "group": "18+",
-      "latency_ms": 998,
-      "vods": 20,
-      "searchable": true,
-      "score": 103,
-      "priority": 38,
-      "success_rate": 1,
-      "whitelisted": true
-    },
     {
       "name": "155",
       "api": "https://155api.com/api.php/provide/vod",
       "group": "18+",
-      "latency_ms": 1102,
+      "latency_ms": 775,
       "vods": 16,
       "searchable": true,
-      "score": 102.8,
-      "priority": 42,
+      "playable": true,
+      "tags": [
+        "动漫"
+      ],
+      "score": 89.3,
+      "priority": 11,
       "success_rate": 1,
-      "whitelisted": true
+      "whitelisted": true,
+      "score_breakdown": {
+        "catalogue": 1.6,
+        "latency": 12.7,
+        "playback": 10,
+        "search": 10,
+        "uptime": 55
+      }
+    },
+    {
+      "name": "森林",
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 966,
+      "vods": 20,
+      "searchable": true,
+      "playable": true,
+      "score": 89.1,
+      "priority": 14,
+      "success_rate": 1,
+      "whitelisted": true,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 12.1,
+        "playback": 10,
+        "search": 10,
+        "uptime": 55
+      }
     },
     {
       "name": "番号",
       "api": "http://fhapi9.com/api.php/provide/vod",
       "group": "18+",
-      "latency_ms": 1263,
+      "latency_ms": 1272,
       "vods": 2,
       "searchable": true,
-      "score": 102.5,
-      "priority": 51,
+      "playable": true,
+      "score": 86.4,
+      "priority": 54,
       "success_rate": 1,
-      "whitelisted": true
+      "whitelisted": true,
+      "score_breakdown": {
+        "catalogue": 0.2,
+        "latency": 11.2,
+        "playback": 10,
+        "search": 10,
+        "uptime": 55
+      }
     },
     {
       "name": "滴滴",
       "api": "https://api.ddapi.cc/api.php/provide/vod",
       "group": "18+",
-      "latency_ms": 1281,
+      "latency_ms": 1294,
       "vods": 1,
       "searchable": true,
-      "score": 102.4,
-      "priority": 53,
+      "playable": true,
+      "score": 86.2,
+      "priority": 56,
       "success_rate": 1,
-      "whitelisted": true
-    },
-    {
-      "name": "嘿嘿",
-      "api": "https://api.heiapi.cc/api.php/provide/vod/",
-      "group": "18+",
-      "latency_ms": 1618,
-      "vods": 1,
-      "searchable": true,
-      "score": 101.8,
-      "priority": 58,
-      "success_rate": 1
+      "whitelisted": true,
+      "score_breakdown": {
+        "catalogue": 0.1,
+        "latency": 11.1,
+        "playback": 10,
+        "search": 10,
+        "uptime": 55
+      }
     },
     {
       "name": "大X子",
       "api": "https://apidanaizi.com/api.php/provide/vod",
       "group": "18+",
-      "latency_ms": 2059,
+      "latency_ms": 2069,
       "vods": 1,
       "searchable": true,
-      "score": 100.9,
-      "priority": 66,
-      "success_rate": 1
+      "playable": true,
+      "score": 83.9,
+      "priority": 72,
+      "success_rate": 1,
+      "score_breakdown": {
+        "catalogue": 0.1,
+        "latency": 8.8,
+        "playback": 10,
+        "search": 10,
+        "uptime": 55
+      }
     },
     {
       "name": "JKUN",
       "api": "https://jkunzyapi.com/api.php/provide/vod",
       "group": "18+",
-      "latency_ms": 378,
+      "latency_ms": 435,
       "vods": 20,
       "searchable": false,
-      "score": 99.2,
+      "playable": true,
+      "score": 80.7,
       "priority": 79,
-      "success_rate": 1
-    },
-    {
-      "name": "火速",
-      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
-      "group": "18+",
-      "latency_ms": 432,
-      "vods": 20,
-      "searchable": false,
-      "score": 99.1,
-      "priority": 81,
-      "success_rate": 1
+      "success_rate": 1,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 13.7,
+        "playback": 10,
+        "search": 0,
+        "uptime": 55
+      }
     },
     {
       "name": "玉兔",
       "api": "https://apiyutu.com/api.php/provide/vod",
       "group": "18+",
-      "latency_ms": 687,
+      "latency_ms": 1077,
       "vods": 10,
       "searchable": false,
-      "score": 98.6,
-      "priority": 90,
-      "success_rate": 1
+      "playable": true,
+      "score": 77.8,
+      "priority": 96,
+      "success_rate": 1,
+      "score_breakdown": {
+        "catalogue": 1,
+        "latency": 11.8,
+        "playback": 10,
+        "search": 0,
+        "uptime": 55
+      }
     },
     {
       "name": "大地av",
       "api": "https://dadiapi.com/apple_m3u8.php",
       "group": "18+",
-      "latency_ms": 1768,
+      "latency_ms": 7540,
       "vods": 20,
-      "searchable": false,
-      "score": 96.5,
-      "priority": 103,
-      "success_rate": 1
+      "searchable": true,
+      "playable": true,
+      "score": 77,
+      "priority": 99,
+      "success_rate": 1,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 0,
+        "playback": 10,
+        "search": 10,
+        "uptime": 55
+      }
+    },
+    {
+      "name": "辣椒",
+      "api": "https://apilj.com/api.php/provide/vod",
+      "group": "18+",
+      "latency_ms": 2769,
+      "vods": 20,
+      "searchable": true,
+      "playable": true,
+      "tags": [
+        "动漫",
+        "影视"
+      ],
+      "score": 63.1,
+      "priority": 109,
+      "success_rate": 0.625,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 6.7,
+        "playback": 10,
+        "search": 10,
+        "uptime": 34.4
+      }
     },
     {
       "name": "淫水机资源",
       "api": "https://www.xrbsp.com/api/xml.php",
       "group": "18+",
-      "latency_ms": 314,
+      "latency_ms": 227,
       "vods": 20,
       "searchable": false,
-      "score": 49.4,
-      "priority": 146,
-      "success_rate": 0.5
-    },
-    {
-      "name": "美少女资源",
-      "api": "https://www.msnii.com/api/xml.php",
-      "group": "18+",
-      "latency_ms": 432,
-      "vods": 20,
-      "searchable": false,
-      "score": 49.1,
-      "priority": 147,
-      "success_rate": 0.5
-    },
-    {
-      "name": "黄AV资源",
-      "api": "https://www.pgxdy.com/api/xml.php",
-      "group": "18+",
-      "latency_ms": 637,
-      "vods": 20,
-      "searchable": false,
-      "score": 48.7,
-      "priority": 148,
-      "success_rate": 0.5
-    },
-    {
-      "name": "香奶儿资源",
-      "api": "https://www.gdlsp.com/api/xml.php",
-      "group": "18+",
-      "latency_ms": 644,
-      "vods": 20,
-      "searchable": false,
-      "score": 48.7,
-      "priority": 149,
-      "success_rate": 0.5
+      "playable": true,
+      "score": 63,
+      "priority": 110,
+      "success_rate": 0.667,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 14.3,
+        "playback": 10,
+        "search": 0,
+        "uptime": 36.7
+      }
     },
     {
       "name": "白嫖资源",
       "api": "https://www.kxgav.com/api/xml.php",
       "group": "18+",
-      "latency_ms": 1479,
+      "latency_ms": 256,
       "vods": 20,
       "searchable": false,
-      "score": 47,
-      "priority": 152,
-      "success_rate": 0.5
+      "playable": true,
+      "score": 62.9,
+      "priority": 111,
+      "success_rate": 0.667,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 14.2,
+        "playback": 10,
+        "search": 0,
+        "uptime": 36.7
+      }
+    },
+    {
+      "name": "美少女资源",
+      "api": "https://www.msnii.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 336,
+      "vods": 20,
+      "searchable": false,
+      "playable": true,
+      "score": 62.7,
+      "priority": 112,
+      "success_rate": 0.667,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 14,
+        "playback": 10,
+        "search": 0,
+        "uptime": 36.7
+      }
+    },
+    {
+      "name": "黄AV资源",
+      "api": "https://www.pgxdy.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 591,
+      "vods": 20,
+      "searchable": false,
+      "playable": true,
+      "score": 61.9,
+      "priority": 113,
+      "success_rate": 0.667,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 13.2,
+        "playback": 10,
+        "search": 0,
+        "uptime": 36.7
+      }
+    },
+    {
+      "name": "香奶儿资源",
+      "api": "https://www.gdlsp.com/api/xml.php",
+      "group": "18+",
+      "latency_ms": 5542,
+      "vods": 20,
+      "searchable": false,
+      "playable": true,
+      "tags": [
+        "4K"
+      ],
+      "score": 48.7,
+      "priority": 120,
+      "success_rate": 0.667,
+      "score_breakdown": {
+        "catalogue": 2,
+        "latency": 0,
+        "playback": 10,
+        "search": 0,
+        "uptime": 36.7
+      }
     }
   ]
 }

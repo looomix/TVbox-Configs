@@ -23,7 +23,9 @@ package probe
 
 import (
 	"context"
+	"crypto/sha1"
 	"crypto/tls"
+	"encoding/hex"
 	"encoding/json"
 	"encoding/xml"
 	"errors"
@@ -64,8 +66,19 @@ const (
 	ReasonDNS       = "dns"
 	ReasonTLS       = "tls"
 	ReasonConn      = "conn"
-	ReasonBudget    = "budget" // run budget ran out before a verdict
+	ReasonBudget    = "budget"        // run budget ran out before a verdict
+	ReasonPlayback  = "playback_dead" // media link returned 404/410
 )
+
+// playbackCheck controls the optional sample playback probe. It is turned on by
+// the CLI (-verify-playback) and kept off by unit tests that only serve lists.
+var playbackCheck = false
+
+// SetPlaybackCheck enables or disables sample playback verification.
+func SetPlaybackCheck(on bool) { playbackCheck = on }
+
+// PlaybackTimeout caps one media sample request.
+const PlaybackTimeout = 4 * time.Second
 
 // searchKeywords are mainstream titles most indexes carry. The keyword query is
 // what proves a station supports search, so they must stay Chinese: an English
@@ -76,17 +89,26 @@ var searchKeywords = []string{"庆余年", "流浪地球"}
 
 // Result is the verdict of one endpoint.
 type Result struct {
-	State      string // ok | limited | down | off
-	LatencyMs  int
-	Vods       int
-	Searchable bool
-	Reason     string // empty when ok
+	State       string // ok | limited | down | off
+	LatencyMs   int
+	Vods        int
+	Searchable  bool
+	Reason      string // empty when ok
+	Playable    bool
+	PlayChecked bool
+	PlayURL     string
+	Tags        []string
+	Fingerprint string
 }
 
 // NewClient builds one reusable, SSRF-guarded http client for probing.
 func NewClient(timeout time.Duration) *http.Client {
 	return safehttp.NewClient(timeout, false, allowLoopback)
 }
+
+// SetAllowLoopback is a test helper so httptest servers on 127.0.0.1 can be
+// probed; production code keeps the SSRF guard enabled.
+func SetAllowLoopback(on bool) { allowLoopback = on }
 
 // plainClient clones c with certificate verification disabled, used as a second
 // chance when the TLS handshake fails for a certificate reason. It preserves
@@ -102,10 +124,11 @@ func plainClient(c *http.Client) *http.Client {
 }
 
 type item struct {
-	Name string `json:"vod_name"`
-	Play string `json:"vod_play_url"`
-	Down string `json:"vod_down_url"`
-	URL  string `json:"vod_url"`
+	Name     string `json:"vod_name"`
+	Play     string `json:"vod_play_url"`
+	Down     string `json:"vod_down_url"`
+	URL      string `json:"vod_url"`
+	TypeName string `json:"type_name"`
 }
 
 type payload struct {
@@ -117,21 +140,25 @@ type payload struct {
 
 // xmlVideo is one <video> node of the Apple CMS XML output.
 type xmlVideo struct {
-	Name string   `xml:"name"`
-	Play string   `xml:"play_url"`
-	DDs  []string `xml:"dl>dd"`
+	Name     string   `xml:"name"`
+	TypeName string   `xml:"type_name"`
+	Play     string   `xml:"play_url"`
+	DDs      []string `xml:"dl>dd"`
 }
 
 // outcome is the internal, more granular result used while probing. It keeps
 // the difference between "refused", "wrong content" and "unreachable" so the
 // final verdict never collapses them into a single "dead".
 type outcome struct {
-	kind   string // ok | limited | notfound | server | unreachable
-	reason string
-	rank   int
-	vods   int
-	ms     int
-	search uint8 // 1 = keyword search worked
+	kind        string // ok | limited | notfound | server | unreachable
+	reason      string
+	rank        int
+	vods        int
+	ms          int
+	search      uint8 // 1 = keyword search worked
+	playLinks   []string
+	tags        []string
+	fingerprint string
 }
 
 func (o outcome) better(than outcome) bool { return o.rank > than.rank }
@@ -338,22 +365,105 @@ func parseXML(data []byte) (outcome, bool) {
 	list := make([]item, 0, len(videos))
 	for _, v := range videos {
 		play := v.Play + strings.Join(v.DDs, "#")
-		list = append(list, item{Name: v.Name, Play: play})
+		list = append(list, item{Name: v.Name, TypeName: v.TypeName, Play: play})
 	}
 	return judgeItems(list), true
 }
 
+// extractLinks returns every http(s) URL embedded in a CMS play/download field.
+// Apple CMS encodes episodes as "Episode 1$https://…#Episode 2$https://…".
+func extractLinks(raw string) []string {
+	raw = strings.ReplaceAll(raw, "$$$", "#")
+	fields := strings.FieldsFunc(raw, func(r rune) bool {
+		return r == '#' || r == '$' || r == ' ' || r == '\n' || r == '\r' || r == '\t'
+	})
+	seen := map[string]bool{}
+	var out []string
+	for _, f := range fields {
+		f = strings.TrimSpace(f)
+		low := strings.ToLower(f)
+		if !strings.HasPrefix(low, "http://") && !strings.HasPrefix(low, "https://") {
+			continue
+		}
+		if strings.ContainsAny(f, "\"'<>") {
+			continue
+		}
+		if !seen[f] {
+			seen[f] = true
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+var tagKeywords = []struct {
+	tag  string
+	keys []string
+}{
+	{"4K", []string{"4k", "uhd", "2160", "蓝光", "超清"}},
+	{"动漫", []string{"动漫", "动画", "番剧", "二次元", "anime"}},
+	{"综艺", []string{"综艺", "真人秀", "variety"}},
+	{"短剧", []string{"短剧", "微短剧", "short"}},
+	{"少儿", []string{"少儿", "儿童", "儿歌", "kids"}},
+	{"体育", []string{"体育", "足球", "篮球", "sports"}},
+	{"资讯", []string{"新闻", "资讯", "news"}},
+	{"纪录片", []string{"纪录片", "纪实", "探索", "documentary"}},
+	{"影视", []string{"电影", "电视剧", "连续剧", "影视", "movie", "tv"}},
+}
+
+func deriveTags(list []item) []string {
+	seen := map[string]bool{}
+	for _, it := range list {
+		hay := strings.ToLower(it.TypeName + " " + it.Name)
+		for _, rule := range tagKeywords {
+			if seen[rule.tag] {
+				continue
+			}
+			for _, k := range rule.keys {
+				if strings.Contains(hay, k) {
+					seen[rule.tag] = true
+					break
+				}
+			}
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for _, rule := range tagKeywords {
+		if seen[rule.tag] {
+			out = append(out, rule.tag)
+		}
+	}
+	return out
+}
+
+func fingerprintItems(list []item) string {
+	var parts []string
+	for _, it := range list {
+		n := strings.ToLower(strings.Join(strings.Fields(it.Name), " "))
+		if n != "" {
+			parts = append(parts, n)
+		}
+		if len(parts) == 3 {
+			break
+		}
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	sum := sha1.Sum([]byte(strings.Join(parts, "|")))
+	return hex.EncodeToString(sum[:6])
+}
+
 func judgeItems(list []item) outcome {
 	named, playable := 0, 0
+	var links []string
 	for _, it := range list {
 		if strings.TrimSpace(it.Name) != "" {
 			named++
 		}
-		links := it.Play + it.Down + it.URL
-		if strings.Contains(strings.ToLower(links), "http") {
-			playable++
-		}
+		links = append(links, extractLinks(it.Play+" "+it.Down+" "+it.URL)...)
 	}
+	playable = len(links)
 	if len(list) == 0 || named == 0 {
 		return outcome{kind: "limited", reason: ReasonEmpty, rank: 5, vods: len(list)}
 	}
@@ -363,7 +473,81 @@ func judgeItems(list []item) outcome {
 	// search stays 0 here: only the caller knows whether this response answered
 	// a keyword query or a plain listing. Setting it unconditionally made every
 	// published site claim "searchable", which hides sites with search disabled.
-	return outcome{kind: "ok", reason: "", rank: 6, vods: len(list)}
+	return outcome{
+		kind:        "ok",
+		rank:        6,
+		vods:        len(list),
+		playLinks:   links,
+		tags:        deriveTags(list),
+		fingerprint: fingerprintItems(list),
+	}
+}
+
+// pickMediaLink prefers a direct media URL over a player web page.
+func pickMediaLink(links []string) string {
+	for _, l := range links {
+		path := strings.ToLower(strings.SplitN(l, "?", 2)[0])
+		for _, ext := range []string{".m3u8", ".mp4", ".flv", ".mkv", ".ts", ".mov"} {
+			if strings.HasSuffix(path, ext) {
+				return l
+			}
+		}
+	}
+	return ""
+}
+
+// checkPlayback samples one media link and confirms the server actually serves
+// it. A 403/network error is inconclusive (many CDNs require a Referer), so it
+// is recorded as unchecked rather than downgrading a valid catalogue.
+func checkPlayback(c *http.Client, link string, deadline time.Time) (playable, checked bool, reason string) {
+	if link == "" || c == nil {
+		return false, false, ""
+	}
+	ctx := context.Background()
+	var cancel context.CancelFunc
+	dl := time.Now().Add(PlaybackTimeout)
+	if !deadline.IsZero() && deadline.Before(dl) {
+		dl = deadline
+	}
+	ctx, cancel = context.WithDeadline(ctx, dl)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, link, nil)
+	if err != nil {
+		return false, false, ReasonBadURL
+	}
+	req.Header.Set("User-Agent", ua)
+	req.Header.Set("Range", "bytes=0-4095")
+	req.Header.Set("Accept", "*/*")
+	resp, err := c.Do(req)
+	if err != nil {
+		return false, false, shortReason(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusGone {
+		return false, true, ReasonPlayback
+	}
+	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusPartialContent {
+		return false, false, ""
+	}
+	body, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
+	if len(body) == 0 {
+		return false, true, ReasonPlayback
+	}
+	path := strings.ToLower(strings.SplitN(link, "?", 2)[0])
+	if strings.HasSuffix(path, ".m3u8") || strings.HasPrefix(strings.TrimSpace(string(body)), "#EXTM3U") {
+		if !strings.Contains(string(body), "#EXTM3U") {
+			return false, true, ReasonPlayback
+		}
+	}
+	return true, true, ""
+}
+
+func shortReason(err error) string {
+	if err == nil {
+		return ""
+	}
+	o := netOutcome(err)
+	return o.reason
 }
 
 // fetchOnce performs one request. Certificate failures are retried once with
@@ -476,7 +660,7 @@ func verify(c *http.Client, api string, deadline time.Time, maxCandidates int) R
 			best, found = o, true
 		}
 		if o.kind == "ok" {
-			return finalize(o)
+			return finishResult(c, o, deadline)
 		}
 		if o.kind == "server" {
 			serverHits++
@@ -514,7 +698,32 @@ func verify(c *http.Client, api string, deadline time.Time, maxCandidates int) R
 		}
 		best.kind = "limited"
 	}
-	return finalize(best)
+	return finishResult(c, best, deadline)
+}
+
+func finishResult(c *http.Client, o outcome, deadline time.Time) Result {
+	r := finalize(o)
+	r.Tags = append([]string(nil), o.tags...)
+	r.Fingerprint = o.fingerprint
+	if o.kind != "ok" {
+		return r
+	}
+	link := pickMediaLink(o.playLinks)
+	if link == "" && len(o.playLinks) > 0 {
+		link = o.playLinks[0]
+	}
+	r.PlayURL = link
+	if !playbackCheck || link == "" {
+		return r
+	}
+	ok, checked, reason := checkPlayback(c, link, deadline)
+	r.PlayChecked = checked
+	r.Playable = ok
+	if checked && !ok && reason == ReasonPlayback {
+		r.State = "limited"
+		r.Reason = ReasonPlayback
+	}
+	return r
 }
 
 func finalize(o outcome) Result {
