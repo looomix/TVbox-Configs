@@ -1,16 +1,18 @@
-// TVBox 订阅生成器：读取 sources.json，并发探测每个 CMS 接口，
-// 只把真正可用的源写入 api/tvbox.json，供 TVBox / 影视仓等客户端订阅。
+// TVBox 订阅生成器：抓取 sources.json 中的上游源链接，解析合并去重后
+// 并发探测每个 CMS 接口，只把真正可用的源写入 api/tvbox.json。
 package main
 
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"hash/crc32"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -25,9 +27,12 @@ import (
 const (
 	sourcesFile = "sources.json"
 	outputFile  = "api/tvbox.json"
-	workers     = 24
-	probeTime   = 10 * time.Second
-	totalTime   = 75 * time.Second
+	workers     = 32
+	maxSites    = 80
+	probeTime   = 8 * time.Second
+	feedTime    = 25 * time.Second
+	totalTime   = 100 * time.Second
+	maxFeed     = 6 << 20
 	maxBody     = 2 << 20
 )
 
@@ -37,6 +42,11 @@ var allowedGroups = map[string]bool{
 }
 
 var flags = []string{"youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv", "mgtv", "wasu", "bilibili"}
+
+type feed struct {
+	Name string `json:"name"`
+	URL  string `json:"url"`
+}
 
 type source struct {
 	Name  string `json:"name"`
@@ -51,8 +61,9 @@ type live struct {
 }
 
 type sourceConfig struct {
-	Lives   []live   `json:"lives"`
-	Sources []source `json:"sources"`
+	Feeds []feed   `json:"feeds"`
+	Extra []source `json:"extra"`
+	Lives []live   `json:"lives"`
 }
 
 type site struct {
@@ -72,9 +83,6 @@ type liveOut struct {
 	Name  string `json:"name"`
 	Type  int    `json:"type"`
 	URL   string `json:"url"`
-	UA    string `json:"ua,omitempty"`
-	EPG   string `json:"epg,omitempty"`
-	Logo  string `json:"logo,omitempty"`
 }
 
 type tvboxConfig struct {
@@ -91,15 +99,18 @@ type result struct {
 	latency int
 }
 
-var client = &http.Client{
-	Timeout: probeTime,
-	CheckRedirect: func(req *http.Request, via []*http.Request) error {
-		if len(via) >= 5 {
-			return errors.New("too many redirects")
-		}
-		return nil
-	},
-}
+var (
+	feedClient = &http.Client{Timeout: 12 * time.Second}
+	probeHTTP  = &http.Client{
+		Timeout: probeTime,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 5 {
+				return errors.New("too many redirects")
+			}
+			return nil
+		},
+	}
+)
 
 func main() {
 	cfg, err := loadSources(sourcesFile)
@@ -107,22 +118,29 @@ func main() {
 		log.Fatal(err)
 	}
 
-	candidates := prepare(cfg.Sources)
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+
+	fetched := fetchAll(ctx, cfg.Feeds)
+	all := append(fetched, cfg.Extra...)
+	candidates := prepare(all)
 	if len(candidates) == 0 {
-		log.Fatal("sources.json 中没有可探测的源")
+		log.Fatal("没有找到可探测的源")
 	}
 
 	results := probeAll(candidates)
 	if len(results) == 0 {
 		log.Fatal("没有探测到可用源，保留原有 api/tvbox.json 不变")
 	}
-
 	sort.Slice(results, func(i, j int) bool {
 		if results[i].latency != results[j].latency {
 			return results[i].latency < results[j].latency
 		}
 		return results[i].source.Name < results[j].source.Name
 	})
+	if len(results) > maxSites {
+		results = results[:maxSites]
+	}
 
 	out := buildConfig(results, cfg.Lives)
 	changed, err := writeJSON(outputFile, out)
@@ -130,9 +148,9 @@ func main() {
 		log.Fatal(err)
 	}
 	if changed {
-		fmt.Printf("已生成 %s：%d/%d 个源可用\n", outputFile, len(out.Sites), len(candidates))
+		fmt.Printf("已生成 %s：%d 个可用源（候选 %d 个）\n", outputFile, len(out.Sites), len(candidates))
 	} else {
-		fmt.Printf("%s 无变化：%d/%d 个源可用\n", outputFile, len(out.Sites), len(candidates))
+		fmt.Printf("%s 无变化：%d 个可用源（候选 %d 个）\n", outputFile, len(out.Sites), len(candidates))
 	}
 }
 
@@ -148,6 +166,331 @@ func loadSources(path string) (*sourceConfig, error) {
 	return &cfg, nil
 }
 
+// fetchAll 并发抓取全部上游链接并解析出源列表。
+func fetchAll(ctx context.Context, feeds []feed) []source {
+	var (
+		wg sync.WaitGroup
+		mu sync.Mutex
+		ok []source
+	)
+	for _, f := range feeds {
+		wg.Add(1)
+		go func(f feed) {
+			defer wg.Done()
+			items, err := fetchFeed(ctx, f)
+			if err != nil {
+				log.Printf("抓取 %s 失败: %v", f.Name, err)
+				return
+			}
+			log.Printf("抓取 %s：解析到 %d 个源", f.Name, len(items))
+			mu.Lock()
+			ok = append(ok, items...)
+			mu.Unlock()
+		}(f)
+	}
+	wg.Wait()
+	return ok
+}
+
+func fetchFeed(parent context.Context, f feed) ([]source, error) {
+	ctx, cancel := context.WithTimeout(parent, feedTime)
+	defer cancel()
+	var lastErr error
+	for _, candidate := range feedCandidates(f.URL) {
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, candidate, nil)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; TVBoxConfigs/1.0)")
+		resp, err := feedClient.Do(req)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxFeed+1))
+		resp.Body.Close()
+		if readErr != nil || resp.StatusCode != http.StatusOK || len(body) > maxFeed {
+			lastErr = fmt.Errorf("HTTP %d: %v", resp.StatusCode, readErr)
+			continue
+		}
+		items := parseFeed(body)
+		if len(items) > 0 {
+			return items, nil
+		}
+		lastErr = errors.New("解析结果为空")
+	}
+	if lastErr == nil {
+		lastErr = errors.New("无可用抓取地址")
+	}
+	return nil, lastErr
+}
+
+// feedCandidates 返回原始地址及 GitHub raw 的镜像回退地址。
+func feedCandidates(raw string) []string {
+	raw = strings.TrimSpace(raw)
+	out := []string{raw}
+	norm := strings.Replace(raw, "https://github.com/", "https://raw.githubusercontent.com/", 1)
+	norm = strings.Replace(norm, "/blob/", "/", 1)
+	norm = strings.Replace(norm, "/refs/heads/", "/", 1)
+	if norm != raw && norm != "" {
+		out = append(out, norm)
+	}
+	const prefix = "https://raw.githubusercontent.com/"
+	if strings.HasPrefix(norm, prefix) {
+		parts := strings.SplitN(strings.TrimPrefix(norm, prefix), "/", 4)
+		if len(parts) == 4 {
+			out = append(out, fmt.Sprintf("https://cdn.jsdelivr.net/gh/%s/%s@%s/%s", parts[0], parts[1], parts[2], parts[3]))
+		}
+		out = append(out, "https://gh-proxy.com/"+norm)
+	}
+	seen := map[string]bool{}
+	uniq := out[:0]
+	for _, u := range out {
+		if u != "" && !seen[u] {
+			seen[u] = true
+			uniq = append(uniq, u)
+		}
+	}
+	return uniq
+}
+
+func parseFeed(data []byte) []source {
+	data = bytes.TrimSpace(bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF}))
+	if len(data) == 0 {
+		return nil
+	}
+	if data[0] == '{' || data[0] == '[' {
+		if items, ok := parseJSON(data); ok {
+			return items
+		}
+	}
+	if decoded, ok := decodeBase64(string(data)); ok && (bytes.HasPrefix(bytes.TrimSpace(decoded), []byte("{")) || bytes.HasPrefix(bytes.TrimSpace(decoded), []byte("["))) {
+		return parseFeed(decoded)
+	}
+	return parseLines(string(data))
+}
+
+func decodeBase64(text string) ([]byte, bool) {
+	text = strings.TrimSpace(text)
+	if len(text) < 16 {
+		return nil, false
+	}
+	for _, enc := range []*base64.Encoding{base64.StdEncoding, base64.RawStdEncoding, base64.URLEncoding, base64.RawURLEncoding} {
+		if out, err := enc.DecodeString(text); err == nil && len(out) > 0 {
+			return out, true
+		}
+	}
+	return nil, false
+}
+
+func parseJSON(data []byte) ([]source, bool) {
+	var root any
+	if err := json.Unmarshal(data, &root); err != nil {
+		if err := json.Unmarshal(repairJSON(data), &root); err != nil {
+			return nil, false
+		}
+	}
+	items := sourcesFromAny(root)
+	return items, len(items) > 0
+}
+
+func sourcesFromAny(v any) []source {
+	switch node := v.(type) {
+	case []any:
+		var out []source
+		for _, elem := range node {
+			switch e := elem.(type) {
+			case map[string]any:
+				if s, ok := itemSource(e, ""); ok {
+					out = append(out, s)
+				}
+			case string:
+				out = append(out, parseLines(e)...)
+			}
+		}
+		return out
+	case map[string]any:
+		for _, key := range []string{"api_site", "apiSite", "sites_map"} {
+			if m, ok := node[key].(map[string]any); ok {
+				keys := make([]string, 0, len(m))
+				for k := range m {
+					keys = append(keys, k)
+				}
+				sort.Strings(keys)
+				var out []source
+				for _, k := range keys {
+					switch entry := m[k].(type) {
+					case map[string]any:
+						if s, ok := itemSource(entry, k); ok {
+							out = append(out, s)
+						}
+					case string:
+						if usableURL(entry) {
+							out = append(out, source{Name: k, API: entry})
+						}
+					}
+				}
+				return out
+			}
+		}
+		for _, key := range []string{"sites", "sources", "list", "data", "api_sites"} {
+			if arr, ok := node[key].([]any); ok {
+				return sourcesFromAny(arr)
+			}
+		}
+	}
+	return nil
+}
+
+// itemSource 将上游 JSON 中的一个站点条目转换为源；过滤插件源和受限内容。
+func itemSource(m map[string]any, fallbackName string) (source, bool) {
+	if truthy(m["disabled"]) || (m["enabled"] != nil && !truthy(m["enabled"])) {
+		return source{}, false
+	}
+	if t := fmt.Sprint(m["type"]); t == "3" || t == "4" {
+		return source{}, false
+	}
+	api := firstString(m, "api", "url", "baseUrl", "base_url")
+	if !usableURL(api) {
+		return source{}, false
+	}
+	lowerAPI := strings.ToLower(api)
+	if strings.HasPrefix(lowerAPI, "csp_") || strings.Contains(lowerAPI, ".jar") ||
+		strings.HasSuffix(lowerAPI, ".js") || strings.HasSuffix(lowerAPI, ".py") {
+		return source{}, false
+	}
+	name := firstString(m, "name", "title", "key")
+	if name == "" {
+		name = fallbackName
+	}
+	group := firstString(m, "group", "category")
+	if truthy(m["isAdult"]) || truthy(m["adult"]) || truthy(m["nsfw"]) || isRestricted(name, group, api) {
+		return source{}, false
+	}
+	return source{Name: name, API: api, Group: group}, true
+}
+
+func firstString(m map[string]any, keys ...string) string {
+	for _, k := range keys {
+		if s, ok := m[k].(string); ok && strings.TrimSpace(s) != "" {
+			return strings.TrimSpace(s)
+		}
+	}
+	return ""
+}
+
+func truthy(v any) bool {
+	switch x := v.(type) {
+	case bool:
+		return x
+	case float64:
+		return x != 0
+	case string:
+		s := strings.ToLower(strings.TrimSpace(x))
+		return s == "true" || s == "1" || s == "yes" || s == "on"
+	}
+	return false
+}
+
+func parseLines(text string) []source {
+	var out []source
+	for _, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(strings.TrimSuffix(line, "\r"))
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		cols := strings.Split(line, "|")
+		if len(cols) == 1 {
+			cols = strings.SplitN(line, ",", 2)
+		}
+		name, api := "", strings.TrimSpace(cols[0])
+		if len(cols) >= 2 {
+			name = strings.TrimSpace(cols[0])
+			api = strings.TrimSpace(cols[1])
+		}
+		api = strings.TrimRight(api, "/")
+		if !usableURL(api) || isRestricted(name, "", api) {
+			continue
+		}
+		out = append(out, source{Name: name, API: api})
+	}
+	return out
+}
+
+// repairJSON 去掉上游配置里常见的注释与尾随逗号（跳过字符串内部）。
+func repairJSON(data []byte) []byte {
+	s := strings.TrimPrefix(string(data), "\ufeff")
+	var b strings.Builder
+	b.Grow(len(s))
+	inStr, escaped := false, false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if inStr {
+			b.WriteByte(c)
+			if escaped {
+				escaped = false
+			} else if c == '\\' {
+				escaped = true
+			} else if c == '"' {
+				inStr = false
+			}
+			continue
+		}
+		if c == '"' {
+			inStr = true
+			b.WriteByte(c)
+		} else if c == '/' && i+1 < len(s) && s[i+1] == '/' {
+			for i < len(s) && s[i] != '\n' {
+				i++
+			}
+			if i < len(s) {
+				b.WriteByte('\n')
+			}
+		} else if c == '/' && i+1 < len(s) && s[i+1] == '*' {
+			i += 2
+			for i+1 < len(s) && !(s[i] == '*' && s[i+1] == '/') {
+				i++
+			}
+			i++
+		} else {
+			b.WriteByte(c)
+		}
+	}
+	out := b.String()
+	cleaned := make([]byte, 0, len(out))
+	inStr, escaped = false, false
+	for i := 0; i < len(out); i++ {
+		c := out[i]
+		if inStr {
+			cleaned = append(cleaned, c)
+			if escaped {
+				escaped = false
+			} else if c == '\\' {
+				escaped = true
+			} else if c == '"' {
+				inStr = false
+			}
+			continue
+		}
+		if c == '"' {
+			inStr = true
+			cleaned = append(cleaned, c)
+		} else if c == ',' {
+			j := i + 1
+			for j < len(out) && (out[j] == ' ' || out[j] == '\t' || out[j] == '\r' || out[j] == '\n') {
+				j++
+			}
+			if j == len(out) || (out[j] != '}' && out[j] != ']') {
+				cleaned = append(cleaned, c)
+			}
+		} else {
+			cleaned = append(cleaned, c)
+		}
+	}
+	return cleaned
+}
+
 // prepare 清洗接口地址、排除受限分组并按域名+路径去重。
 func prepare(list []source) []source {
 	out := make([]source, 0, len(list))
@@ -155,7 +498,7 @@ func prepare(list []source) []source {
 	for _, s := range list {
 		s.Name = cleanName(s.Name)
 		s.Group = normalizeGroup(s.Group)
-		if s.Group == "" || isRestricted(s.Name, s.API) {
+		if s.Group == "" || isRestricted(s.Name, s.Group, s.API) {
 			continue
 		}
 		api, host, ok := normalizeAPI(s.API)
@@ -202,8 +545,29 @@ func apiPath(api string) string {
 	return strings.ToLower(strings.TrimRight(u.Path, "/"))
 }
 
+func usableURL(raw string) bool {
+	raw = strings.TrimSpace(raw)
+	u, err := url.Parse(raw)
+	if err != nil || u.Hostname() == "" {
+		return false
+	}
+	scheme := strings.ToLower(u.Scheme)
+	if scheme != "http" && scheme != "https" {
+		return false
+	}
+	host := strings.ToLower(u.Hostname())
+	if host == "localhost" {
+		return false
+	}
+	if ip := net.ParseIP(host); ip != nil && (ip.IsLoopback() || ip.IsPrivate() || ip.IsUnspecified() || ip.IsLinkLocalUnicast()) {
+		return false
+	}
+	return true
+}
+
 func cleanName(name string) string {
 	name = strings.Join(strings.Fields(name), " ")
+	name = strings.Trim(name, " -_|")
 	return strings.Map(func(r rune) rune {
 		if unicode.IsControl(r) || r == '|' || r == ',' {
 			return ' '
@@ -214,20 +578,17 @@ func cleanName(name string) string {
 
 func normalizeGroup(group string) string {
 	group = strings.TrimSpace(group)
-	if group == "" {
-		return "综合"
-	}
-	if group == "成人" || group == "18+" {
+	if group == "成人" || group == "18+" || group == "18+ 成人" {
 		return ""
 	}
-	if !allowedGroups[group] {
-		return "综合"
+	if allowedGroups[group] {
+		return group
 	}
-	return group
+	return "综合"
 }
 
-func isRestricted(name, api string) bool {
-	text := strings.ToLower(name + " " + api)
+func isRestricted(name, group, api string) bool {
+	text := strings.ToLower(name + " " + group + " " + api)
 	for _, word := range []string{"成人", "18+", "🔞", "nsfw", "porn"} {
 		if strings.Contains(text, word) {
 			return true
@@ -278,7 +639,7 @@ func probe(ctx context.Context, api string) (int, bool) {
 	req.Header.Set("Accept", "application/json,text/plain,*/*")
 
 	start := time.Now()
-	resp, err := client.Do(req)
+	resp, err := probeHTTP.Do(req)
 	if err != nil {
 		return 0, false
 	}
@@ -312,7 +673,6 @@ func buildConfig(results []result, lives []live) *tvboxConfig {
 	for _, r := range results {
 		nameCount[r.source.Name]++
 	}
-
 	usedNames := make(map[string]bool, len(results))
 	usedKeys := make(map[string]bool, len(results))
 	sites := make([]site, 0, len(results))
