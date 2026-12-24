@@ -8,7 +8,7 @@
 | :-- | :-- |
 | GitHub Raw | `https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json` |
 | gh-proxy 加速 | `https://gh-proxy.com/https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json` |
-| jsDelivr 加速 | `https://gcore.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json` |
+| jsDelivr 加速 | `https://cdn.jsdelivr.net/gh/looomix/TVbox-Configs@main/api/tvbox.json` |
 
 TVBox / 影视仓使用方法：打开 **设置 → 配置地址**（影视仓在 **仓库管理**），粘贴上面任意一条链接并确认导入即可。
 
