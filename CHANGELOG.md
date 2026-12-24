@@ -7,6 +7,7 @@
 - **解析健壮性** — `repairJSON` 跳过字符串字面量，不再误处理其中的尾随逗号；Base64 解码结果为空时回退解析原始文本。
 - **看板与产物校验** — 健康看板从 manifest 的 `config_url` 动态解析仓库地址，不再硬编码；支持自定义 `-out` 目录的 manifest 路径与 `-doctor` 源路径；补充 manifest 计数校验、CSV 刷新错误检查、黑名单源不参与优先级排序，以及 schema 校验脚本的 manifest 覆盖检查。
 - **冗余清理** — 移除未使用的函数、参数与前端变量，精简重复逻辑。
+- **精简工作流** — 删除每月自动生成 Issue 的 `Monthly Source Report` 工作流与无实际依赖更新需求的 Dependabot 配置，仅保留 CI、配置更新、看板部署、发布与 Issue 分诊。
 - **全面中文化** — README、docs 文档、Issue/PR 模板、自动化分诊回复、Web 看板、生成产物的年龄门槛说明与更新说明全部切换为中文；法律免责声明保持中英双语（`DISCLAIMER.md` / `DISCLAIMER_EN.md`）。
 
 ## v3.0.0 — 2026-12-23

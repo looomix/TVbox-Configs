@@ -20,7 +20,7 @@
 - **资源限制** — 上游 Feed / 直播响应分别限制为 4 MiB / 2 MiB；探测响应 2 MiB；最多 5 次重定向；播放抽样限制 Range 与时长。
 - **输入清洗** — Spider/插件条目（type 3/4、`csp_`、jar）在解析阶段丢弃；发布前会剥离名称中的控制字符与分隔符；限制别名数量；18+/成人目录带有年龄门槛说明并与综合配置隔离。
 - **最小权限** — 工作流默认只读权限（仅更新工作流申请 `contents: write`）；不持久化 PAT；所有发布链接均为公开、无须凭据。第三方 Action 固定到 commit SHA。
-- **供应链安全** — 零第三方 Go 依赖；启用 Dependabot、CI 门禁（`vet`、`staticcheck`、`govulncheck`、race 测试、schema 校验）以及 SHA-256 发布校验和。
+- **供应链安全** — 零第三方 Go 依赖；CI 门禁（`vet`、`staticcheck`、`govulncheck`、race 测试、schema 校验）以及 SHA-256 发布校验和。
 - **下架与合规** — 见 [下架与合规](docs/TAKEDOWN.md)；报告会通过下架 Issue 模板私下处理。
 
 ## 不在范围内
