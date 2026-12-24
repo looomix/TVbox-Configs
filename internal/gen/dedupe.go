@@ -129,7 +129,7 @@ func Dedupe(list []model.Source) ([]model.Source, int) {
 		}
 		s.API = strings.TrimSpace(s.API)
 		if s.Aliases != nil {
-			cleaned := s.Aliases[:0]
+			cleaned := make([]string, 0, len(s.Aliases))
 			for _, a := range s.Aliases {
 				a = strings.TrimSpace(a)
 				if a != "" && a != s.API && NormalizeAPI(a) == key {

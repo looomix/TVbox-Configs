@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -35,12 +37,12 @@ func TestAppendCheckStateLimitedBreaksDownStreak(t *testing.T) {
 }
 
 func TestScoreBreakdownParts(t *testing.T) {
-	_, score, parts := scoreBreakdownOf(nil, 100, true, 50, true, true)
+	_, score, parts := scoreBreakdownOf(nil, 100, true, 50, true)
 	if score != 0 || parts != nil {
 		t.Fatalf("no history must yield no score, got %v %v", score, parts)
 	}
 	hist := []model.Check{{OK: true}, {OK: true}, {OK: true}, {OK: true}}
-	rate, score, parts := scoreBreakdownOf(hist, 200, true, 100, true, true)
+	rate, score, parts := scoreBreakdownOf(hist, 200, true, 100, true)
 	if rate != 1 {
 		t.Fatalf("rate = %v, want 1", rate)
 	}
@@ -53,7 +55,7 @@ func TestScoreBreakdownParts(t *testing.T) {
 	}
 	// Missing playback/search/catalogue contributions must be visible in parts,
 	// never silently folded into another bucket.
-	_, _, parts = scoreBreakdownOf(hist, 0, false, 0, false, false)
+	_, _, parts = scoreBreakdownOf(hist, 0, false, 0, false)
 	if parts["playback"] != 0 || parts["search"] != 0 || parts["catalogue"] != 0 {
 		t.Fatalf("disabled features must score zero: %v", parts)
 	}
@@ -219,6 +221,9 @@ func TestPruneHistoryRemovesOldCheckpoints(t *testing.T) {
 	if err := writeReport(dir, rep); err != nil {
 		t.Fatal(err)
 	}
+	if err := writeManifestAndFeed(dir, "o", "r", "m", rep, nil); err != nil {
+		t.Fatal(err)
+	}
 	if err := pruneHistory(dir, 30); err != nil {
 		t.Fatal(err)
 	}
@@ -228,6 +233,28 @@ func TestPruneHistoryRemovesOldCheckpoints(t *testing.T) {
 	}
 	if len(loaded.Sources[0].History) != 1 || loaded.Sources[0].History[0].T != "2026-12-01T00:00:00Z" {
 		t.Fatalf("old history point should be pruned, got %+v", loaded.Sources[0].History)
+	}
+	var m model.Manifest
+	if err := gen.ReadJSON(filepath.Join(dir, "manifest.json"), &m); err != nil {
+		t.Fatal(err)
+	}
+	histData, err := os.ReadFile(filepath.Join(dir, "history.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(histData)
+	digest := hex.EncodeToString(sum[:])
+	found := false
+	for _, f := range m.Files {
+		if filepath.Base(filepath.FromSlash(f.Path)) == "history.json" {
+			found = true
+			if f.SHA256 != digest || f.Size != int64(len(histData)) {
+				t.Fatalf("manifest history.json checksum was not refreshed after prune")
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("manifest has no history.json entry")
 	}
 }
 

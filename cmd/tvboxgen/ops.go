@@ -73,13 +73,14 @@ func overrideSets(ov model.OverrideFile) (whitelist, pinned map[string]bool) {
 	return whitelist, pinned
 }
 
-// validateOverrides reports configuration mistakes early instead of silently
-// ignoring a contributor's entry.
+// isHTTPAPI reports whether raw is a plain http(s) URL without whitespace.
 func isHTTPAPI(raw string) bool {
 	s := strings.ToLower(strings.TrimSpace(raw))
 	return (strings.HasPrefix(s, "http://") || strings.HasPrefix(s, "https://")) && !strings.ContainsAny(s, " \t\r\n")
 }
 
+// validateOverrides reports configuration mistakes early instead of silently
+// ignoring a contributor's entry.
 func validateOverrides(ov model.OverrideFile) []string {
 	var warnings []string
 	blocked := map[string]int{}
@@ -116,7 +117,7 @@ func validateOverrides(ov model.OverrideFile) []string {
 			warnings = append(warnings, fmt.Sprintf("source %q is not an http(s) API URL", s.API))
 		}
 	}
-	white, pin := overrideSets(ov)
+	white, _ := overrideSets(ov)
 	for n := range blocked {
 		if white[n] {
 			warnings = append(warnings, fmt.Sprintf("%s is both blocked and whitelisted; blocked wins", n))
@@ -129,11 +130,6 @@ func validateOverrides(ov model.OverrideFile) []string {
 		}
 		if p.Group != "" && !gen.ValidGroup(p.Group) {
 			warnings = append(warnings, fmt.Sprintf("patch %s uses unknown group %q", p.API, p.Group))
-		}
-	}
-	for n := range pin {
-		if n == "" {
-			warnings = append(warnings, "pinned contains an empty entry")
 		}
 	}
 	return warnings
@@ -185,7 +181,7 @@ func betterResult(a, b probe.Result) bool {
 
 // scoreBreakdownOf computes an explainable 0-100 health score:
 // uptime 55, latency 15, searchability 10, catalogue size 10, playback 10.
-func scoreBreakdownOf(hist []model.Check, latencyMs int, searchable bool, vods int, playable bool, currentlyOK bool) (rate, score float64, parts map[string]float64) {
+func scoreBreakdownOf(hist []model.Check, latencyMs int, searchable bool, vods int, playable bool) (rate, score float64, parts map[string]float64) {
 	if len(hist) == 0 {
 		return 0, 0, nil
 	}
@@ -291,7 +287,8 @@ func writeReport(outDir string, rep *model.Report) error {
 func recomputeScores(rep *model.Report) {
 	for i := range rep.Sources {
 		st := &rep.Sources[i]
-		st.SuccessRate, st.Score, st.ScoreParts = scoreBreakdownOf(st.History, st.LatencyMs, st.Searchable, st.Vods, st.Playable, st.State == "ok" && st.Enabled)
+		st.Streak = streakOf(st.History)
+		st.SuccessRate, st.Score, st.ScoreParts = scoreBreakdownOf(st.History, st.LatencyMs, st.Searchable, st.Vods, st.Playable)
 	}
 	assignPriorities(rep.Sources)
 }
@@ -314,19 +311,6 @@ func syncLiveStatuses(rep *model.Report, lives []model.Live) {
 		out = append(out, st)
 	}
 	rep.Live = out
-}
-
-func updateLiveNames(states []model.LiveStatus, lives []model.Live) []model.LiveStatus {
-	names := map[string]string{}
-	for _, l := range lives {
-		names[l.URL] = l.Name
-	}
-	for i := range states {
-		if n, ok := names[states[i].URL]; ok && n != "" {
-			states[i].Name = n
-		}
-	}
-	return states
 }
 
 func writeChanges(path string, prev, rep model.Report, hasPrev bool) error {
@@ -372,7 +356,7 @@ func writeFeed(outDir string, owner, repo, branch string, rep *model.Report) err
 	var b strings.Builder
 	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
 	b.WriteString(`<feed xmlns="http://www.w3.org/2005/Atom">` + "\n")
-	b.WriteString("  <title>TVbox-Configs updates</title>\n")
+	b.WriteString("  <title>TVbox-Configs 更新通知</title>\n")
 	b.WriteString(fmt.Sprintf("  <link href=\"https://raw.githubusercontent.com/%s/%s/%s/api/feed.xml\" rel=\"self\"/>\n", owner, repo, branch))
 	b.WriteString(fmt.Sprintf("  <updated>%s</updated>\n", rep.UpdatedAt))
 	b.WriteString("  <id>https://github.com/" + owner + "/" + repo + "</id>\n")
@@ -381,12 +365,12 @@ func writeFeed(outDir string, owner, repo, branch string, rep *model.Report) err
 		b.WriteString("    <id>" + xmlEscape(id) + "</id>\n")
 		b.WriteString("    <title>" + xmlEscape(title) + "</title>\n")
 		b.WriteString("    <updated>" + xmlEscape(ts) + "</updated>\n")
-		b.WriteString("    <summary>" + xmlEscape(fmt.Sprintf("%s: %d sources", kind, n)) + "</summary>\n")
+		b.WriteString("    <summary>" + xmlEscape(fmt.Sprintf("%s：%d 个源", kind, n)) + "</summary>\n")
 		b.WriteString("  </entry>\n")
 	}
-	entry("general", "General config updated", "general", len(gen.SitesOf(rep)), rep.UpdatedAt)
-	entry("18plus", "18+ config updated", "18+", len(gen.R18SitesOf(rep)), rep.UpdatedAt)
-	entry("adult", "Adult config updated", "adult", len(gen.AdultSitesOf(rep)), rep.UpdatedAt)
+	entry("general", "综合配置已更新", "general", len(gen.SitesOf(rep)), rep.UpdatedAt)
+	entry("18plus", "18+ 配置已更新", "18+", len(gen.R18SitesOf(rep)), rep.UpdatedAt)
+	entry("adult", "成人配置已更新", "adult", len(gen.AdultSitesOf(rep)), rep.UpdatedAt)
 	b.WriteString("</feed>\n")
 	_, err := gen.WriteTextIfChanged(filepath.Join(outDir, "feed.xml"), b.String())
 	return err
@@ -430,11 +414,36 @@ func writeManifestAndFeed(outDir, owner, repo, branch string, rep *model.Report,
 			m.FeedsOK++
 		}
 	}
-	err := filepath.Walk(outDir, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
+	files, err := manifestFiles(outDir)
+	if err != nil {
+		return err
+	}
+	m.Files = files
+	_, err = gen.WriteJSONIfChanged(filepath.Join(outDir, "manifest.json"), &m)
+	return err
+}
+
+// manifestFiles hashes every artifact under outDir (except manifest.json and
+// dashboard.html). Paths are recorded relative to outDir's parent so custom
+// output directory names still verify correctly.
+func manifestFiles(outDir string) ([]model.ManifestFile, error) {
+	absOut, err := filepath.Abs(outDir)
+	if err != nil {
+		return nil, err
+	}
+	prefix := filepath.Base(absOut)
+	var files []model.ManifestFile
+	err = filepath.Walk(absOut, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
 			return err
 		}
-		rel, _ := filepath.Rel(outDir, path)
+		if info.IsDir() {
+			return nil
+		}
+		rel, err := filepath.Rel(absOut, path)
+		if err != nil {
+			return err
+		}
 		rel = filepath.ToSlash(rel)
 		if rel == "manifest.json" || rel == "dashboard.html" {
 			return nil
@@ -444,16 +453,35 @@ func writeManifestAndFeed(outDir, owner, repo, branch string, rep *model.Report,
 			return err
 		}
 		sum := sha256.Sum256(data)
-		m.Files = append(m.Files, model.ManifestFile{
-			Path: "api/" + rel, Kind: manifestKind(rel), Size: info.Size(), SHA256: hex.EncodeToString(sum[:]),
+		files = append(files, model.ManifestFile{
+			Path: prefix + "/" + rel, Kind: manifestKind(rel), Size: info.Size(), SHA256: hex.EncodeToString(sum[:]),
 		})
 		return nil
 	})
 	if err != nil {
+		return nil, err
+	}
+	sort.Slice(files, func(i, j int) bool { return files[i].Path < files[j].Path })
+	return files, nil
+}
+
+// refreshManifestFiles re-hashes the output directory into an existing
+// manifest without regenerating the published artifacts.
+func refreshManifestFiles(outDir string) error {
+	path := filepath.Join(outDir, "manifest.json")
+	var m model.Manifest
+	if err := gen.ReadJSON(path, &m); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
 		return err
 	}
-	sort.Slice(m.Files, func(i, j int) bool { return m.Files[i].Path < m.Files[j].Path })
-	_, err = gen.WriteJSONIfChanged(filepath.Join(outDir, "manifest.json"), &m)
+	files, err := manifestFiles(outDir)
+	if err != nil {
+		return err
+	}
+	m.Files = files
+	_, err = gen.WriteJSONIfChanged(path, &m)
 	return err
 }
 
@@ -480,7 +508,11 @@ func verifyArtifactsDir(outDir string) error {
 	if len(m.Files) == 0 {
 		return fmt.Errorf("manifest has no files")
 	}
-	base := filepath.Dir(filepath.Clean(outDir))
+	absOut, err := filepath.Abs(outDir)
+	if err != nil {
+		return err
+	}
+	base := filepath.Dir(absOut)
 	for _, f := range m.Files {
 		path := filepath.Join(base, filepath.FromSlash(f.Path))
 		data, err := os.ReadFile(path)
@@ -501,11 +533,12 @@ func verifyArtifactsDir(outDir string) error {
 		}
 	}
 	var rep model.Report
-	if err := loadReport(outDir, &rep); err != nil {
+	if err := loadReport(absOut, &rep); err != nil {
 		return fmt.Errorf("read status: %w", err)
 	}
-	if rep.Total != m.Total || rep.Alive != m.Alive {
-		return fmt.Errorf("status/manifest counts disagree: status=%d/%d manifest=%d/%d", rep.Total, rep.Alive, m.Total, m.Alive)
+	if rep.Total != m.Total || rep.Alive != m.Alive || rep.Unverified != m.Unverified || rep.Dead != m.Dead {
+		return fmt.Errorf("status/manifest counts disagree: status=%d/%d/%d/%d manifest=%d/%d/%d/%d",
+			rep.Total, rep.Alive, rep.Unverified, rep.Dead, m.Total, m.Alive, m.Unverified, m.Dead)
 	}
 	fmt.Printf("verified %d files, %d buckets, %d sources (%d alive)\n", len(m.Files), len(m.Buckets), m.Total, m.Alive)
 	return nil
@@ -552,12 +585,13 @@ func runDoctor(outDir string) error {
 			check("artifacts", true, "checksums match")
 		}
 	}
-	for _, p := range []string{"../sources/feeds.json", "../sources/groups.json", "../sources/overrides.json", "../sources/live.json", "../sources/sources.json"} {
+	sourcesDir := filepath.Join(filepath.Dir(filepath.Clean(outDir)), "sources")
+	for _, name := range []string{"feeds.json", "groups.json", "overrides.json", "live.json", "sources.json"} {
 		var v any
-		if err := gen.ReadJSON(filepath.Join(outDir, p), &v); err != nil {
-			check(filepath.Base(p), false, err.Error())
+		if err := gen.ReadJSON(filepath.Join(sourcesDir, name), &v); err != nil {
+			check(name, false, err.Error())
 		} else {
-			check(filepath.Base(p), true, "valid JSON")
+			check(name, true, "valid JSON")
 		}
 	}
 	if problems > 0 {
@@ -595,9 +629,7 @@ func exportSourcesCSV(statusPath, outPath string) error {
 	if err != nil {
 		return err
 	}
-	defer f.Close()
 	w := csv.NewWriter(f)
-	defer w.Flush()
 	_ = w.Write([]string{"id", "name", "api", "group", "tags", "state", "reason", "latency_ms", "vods", "searchable", "playable", "score", "success_rate", "priority", "blacklisted", "whitelisted", "pinned", "region", "checked_at"})
 	for _, s := range rep.Sources {
 		_ = w.Write([]string{
@@ -607,7 +639,12 @@ func exportSourcesCSV(statusPath, outPath string) error {
 			strconv.FormatBool(s.Blacklisted), strconv.FormatBool(s.Whitelisted), strconv.FormatBool(s.Pinned), s.Region, s.CheckedAt,
 		})
 	}
+	w.Flush()
 	if err := w.Error(); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
 		return err
 	}
 	fmt.Printf("exported %d sources to %s\n", len(rep.Sources), outPath)
@@ -634,14 +671,18 @@ func pruneHistory(outDir string, days int) error {
 		}
 		rep.Sources[i].History = kept
 	}
+	recomputeScores(&rep)
 	if err := writeReport(outDir, &rep); err != nil {
+		return err
+	}
+	if err := refreshManifestFiles(outDir); err != nil {
 		return err
 	}
 	fmt.Printf("pruned %d history checkpoints older than %d days\n", removed, days)
 	return nil
 }
 
-func recheckBlacklisted(rep *model.Report, timeout time.Duration) {
+func recheckBlacklisted(rep *model.Report, timeout time.Duration) int {
 	client := probe.NewClient(timeout)
 	probe.SetPlaybackCheck(false)
 	recovered := 0
@@ -655,7 +696,11 @@ func recheckBlacklisted(rep *model.Report, timeout time.Duration) {
 		s.CheckedAt = time.Now().UTC().Format(time.RFC3339)
 		if r.State == "ok" {
 			s.State, s.Reason, s.Blacklisted, s.Streak, s.BlacklistNote = "ok", "", false, 0, ""
-			s.LatencyMs, s.Vods, s.Searchable, s.Playable, s.PlayChecked = r.LatencyMs, r.Vods, r.Searchable, r.Playable, r.PlayChecked
+			s.LatencyMs, s.Vods, s.Searchable = r.LatencyMs, r.Vods, r.Searchable
+			s.Playable, s.PlayChecked, s.PlayURL = r.Playable, r.PlayChecked, r.PlayURL
+			if len(r.Tags) > 0 {
+				s.Tags = uniqueSorted(r.Tags)
+			}
 			s.LastOKAt = s.CheckedAt
 			s.History = append(s.History, model.Check{T: s.CheckedAt, OK: true, Ms: r.LatencyMs})
 			switch oldState {
@@ -674,4 +719,5 @@ func recheckBlacklisted(rep *model.Report, timeout time.Duration) {
 		recomputeScores(rep)
 	}
 	fmt.Printf("rechecked blacklisted sources, recovered %d\n", recovered)
+	return recovered
 }

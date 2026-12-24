@@ -225,7 +225,7 @@ func TestStreakOf(t *testing.T) {
 
 func TestScoreAndPriorities(t *testing.T) {
 	hist := []model.Check{{OK: true}, {OK: true}, {OK: false}, {OK: true}}
-	rate, score := scoreOf(hist, 500, true, true)
+	rate, score, _ := scoreBreakdownOf(hist, 500, true, 10, true)
 	if rate != 0.75 {
 		t.Fatalf("rate = %v, want 0.75", rate)
 	}
@@ -236,9 +236,10 @@ func TestScoreAndPriorities(t *testing.T) {
 		{Name: "a", Enabled: true, Score: 50, LatencyMs: 100},
 		{Name: "b", Enabled: true, Score: 90, LatencyMs: 300},
 		{Name: "off", Enabled: false, Score: 99},
+		{Name: "blk", Enabled: true, Blacklisted: true, Score: 99},
 	}
 	assignPriorities(list)
-	if list[0].Priority != 2 || list[1].Priority != 1 || list[2].Priority != 0 {
+	if list[0].Priority != 2 || list[1].Priority != 1 || list[2].Priority != 0 || list[3].Priority != 0 {
 		t.Fatalf("priorities = %+v", list)
 	}
 }

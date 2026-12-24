@@ -1,37 +1,30 @@
-# Takedown and Compliance
+# 下架与合规
 
-This project is a **configuration text generator**. It does not host, store, cache, transcode
-or proxy any audio/video content. It only arranges public third-party API addresses and
-category labels into JSON/TXT files.
+本项目是**配置文本生成器**，不托管、存储、缓存、转码或代理任何音视频内容，只把公开的第三方 API 地址与分类标签整理为 JSON/TXT 文件。
 
-## Submitting a takedown request
+## 提交下架请求
 
-Use the repository issue template **Content / copyright removal request**. Please provide:
+请使用仓库的 Issue 模板 **内容 / 版权移除请求**，并提供：
 
-1. The exact API URL, source name or file path to remove or block.
-2. The rights basis or platform policy basis, with publicly verifiable evidence.
-3. Contact details for follow-up (optional).
+1. 需要移除或屏蔽的精确 API URL、源名称或文件路径。
+2. 权利依据或平台政策依据，以及可公开验证的证据。
+3. 后续联系信息（可选）。
 
-## Handling process
+## 处理流程
 
-- **Acknowledge**: within 3 business days.
-- **Review**: verify the notice and locate the endpoint in `sources/overrides.json` or
-  `sources/sources.json`.
-- **Action**: add the normalized endpoint to `blocked` in `sources/overrides.json` and
-  regenerate; the entry is removed from every published config and cannot be re-added by
-  feeds (`removed` tombstone).
-- **Notify**: reply to the issue once the removal is published.
-- **Repeat notices**: abusive or knowingly false notices may be closed without action.
+- **确认**：3 个工作日内回复。
+- **核查**：验证通知内容，并在 `sources/overrides.json` 或 `sources/sources.json` 中定位对应接口。
+- **处理**：将规范化后的接口加入 `sources/overrides.json` 的 `blocked` 并重新生成；该条目会从所有发布配置中移除，且不会被 Feed 重新加入（`removed` 墓碑机制）。
+- **通知**：移除发布后回复 Issue。
+- **重复通知**：恶意或明显不实的通知可能直接关闭而不处理。
 
-## Age-restricted content
+## 年龄受限内容
 
-- 18+ and adult content are isolated in `api/18plus/` and `api/adult/`, never mixed with each
-  other or general configs.
-- Each restricted directory contains an age-gate `README.md`.
-- README does not list restricted subscription links.
-- Users are responsible for compliance with the laws of their jurisdiction.
+- 18+ 与成人内容分别隔离在 `api/18plus/` 与 `api/adult/`，不会互相混合或进入综合配置。
+- 每个受限目录都包含年龄门槛说明 `README.md`。
+- README 不列出受限订阅链接。
+- 用户需自行遵守所在司法辖区的法律法规。
 
-## Security disclosure
+## 安全披露
 
-Do not report exploitable security issues in public issues. Use GitHub **Security → Report a
-vulnerability**. See [Security Policy](../SECURITY.md).
+请勿在公开 Issue 中报告可利用的安全问题，请使用 GitHub **Security → Report a vulnerability**。详见 [安全策略](../SECURITY.md)。

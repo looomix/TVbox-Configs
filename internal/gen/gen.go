@@ -108,14 +108,6 @@ func keyOf(id, name, api string, used map[string]bool, strict bool) string {
 	return k
 }
 
-// IsAdultGroup reports whether a group label is the explicit adult bucket.
-// Adult sources are not restricted: they are published with the same probe
-// rules, into a separate directory and subscription link.
-func IsAdultGroup(group string) bool { return model.IsAdultGroup(group) }
-
-// IsR18Group reports whether a group label is the 18+ restricted bucket.
-func IsR18Group(group string) bool { return model.IsR18Group(group) }
-
 // IsRestrictedGroup reports whether a group must stay out of general configs.
 func IsRestrictedGroup(group string) bool { return model.IsRestrictedGroup(group) }
 
@@ -303,8 +295,8 @@ var CategoryEnglish = map[string]string{
 }
 
 // Healthy renders a healthy.json from the verified entries of one bucket.
-// Sorted by latency, so a script can take the first N without parsing the
-// full report.
+// Sorted in config order (best score first), so a script can take the first N
+// without parsing the full report.
 func Healthy(rep *model.Report, updatedAt string, sites []model.Site) *model.Healthy {
 	byAPI := make(map[string]model.Status, len(rep.Sources))
 	for _, s := range rep.Sources {
@@ -406,15 +398,6 @@ func Base58Encode(data []byte) string {
 	return sb.String()
 }
 
-// AppendCheck appends one check point and keeps only the newest limit points.
-func AppendCheck(prev []model.Check, ok bool, ms int, now time.Time, limit int) []model.Check {
-	state := "down"
-	if ok {
-		state = "ok"
-	}
-	return AppendCheckState(prev, state, ms, now, limit)
-}
-
 // AppendCheckState stores the full observation state: "limited" observations
 // are neutral and never extend the consecutive-failure streak.
 func AppendCheckState(prev []model.Check, state string, ms int, now time.Time, limit int) []model.Check {
@@ -457,11 +440,6 @@ func WriteJSONIfChanged(path string, v any) (bool, error) {
 }
 
 // WriteText writes a plain text artifact.
-func WriteText(path, text string) error {
-	return writeFile(path, []byte(text))
-}
-
-// WriteTextIfChanged writes text only when it differs from the existing file.
 func WriteTextIfChanged(path, text string) (bool, error) {
 	if old, err := os.ReadFile(path); err == nil && string(old) == text {
 		return false, nil

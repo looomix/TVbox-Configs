@@ -1,41 +1,50 @@
-# Changelog
+# 更新日志
+
+## v3.0.1 — 2026-12-24
+
+- **探测与评分修复** — `-prune-days` 清理历史后会自动刷新 manifest 校验和并重算评分；`-rebuild` 与 `-recheck-blacklisted` 会恢复镜像顺序，并补写完整字段（统计、变更、更新时间与区域统计）；新增 `mirror.OrderFromStatuses` 持久化镜像顺序。
+- **Feed 抓取修复** — 修正 `refs/heads/<branch>` 链接生成的 jsDelivr 分支错误；多候选镜像与重试均受总超时预算约束。
+- **解析健壮性** — `repairJSON` 跳过字符串字面量，不再误处理其中的尾随逗号；Base64 解码结果为空时回退解析原始文本。
+- **看板与产物校验** — 健康看板从 manifest 的 `config_url` 动态解析仓库地址，不再硬编码；支持自定义 `-out` 目录的 manifest 路径与 `-doctor` 源路径；补充 manifest 计数校验、CSV 刷新错误检查、黑名单源不参与优先级排序，以及 schema 校验脚本的 manifest 覆盖检查。
+- **冗余清理** — 移除未使用的函数、参数与前端变量，精简重复逻辑。
+- **全面中文化** — README、docs 文档、Issue/PR 模板、自动化分诊回复、Web 看板、生成产物的年龄门槛说明与更新说明全部切换为中文；法律免责声明保持中英双语（`DISCLAIMER.md` / `DISCLAIMER_EN.md`）。
 
 ## v3.0.0 — 2026-12-23
 
-- **Reliable probing** — source history now stores neutral `limited` observations; only consecutive `down` checks count towards auto-blacklisting, so timeout/DNS/anti-bot noise no longer removes healthy sources. Live playlists are probed first with a dedicated budget slice (1/8), fixing the `live_ok=0` starvation.
-- **Playback, scoring and tags** — optional sampled media playback verification (`-verify-playback`) checks HTTP 200/206 and HLS `#EXTM3U`; explainable score breakdown (uptime 55 / latency 15 / search 10 / catalogue 10 / playback 10); content tags derived from probe responses; cross-host clone detection by catalogue fingerprint (`duplicate_of`).
-- **Multi-region metadata** — `-region` labels each run and stores per-region summaries in `status.json.regions`; all per-source records carry `region`.
-- **Cleaner API surface** — `status.json` is compact; rolling history moved to `history.json`; new `manifest.json` (bucket list + SHA-256 checksums), `changes.json` (diff vs previous publish), `feed.xml` (Atom) and per-bucket `README.md` age gates under `api/18plus/` and `api/adult/`.
-- **Idempotent publishing** — all artifacts use write-if-changed; `-rebuild` re-syncs live metadata and recomputes scores without probing; `-verify-artifacts` checks manifest checksums and JSON validity; `scripts/validate_schemas.py` validates every published JSON against JSON Schema in CI.
-- **Overrides and feeds** — `overrides.json` supports `whitelisted`, `pinned`, patch `whitelist`/`pin` and validates conflicts; feed health records `status`, `failed_runs` and quarantine after 3 failures (24h cooldown).
-- **Operator CLI** — `-doctor`, `-diff`, `-export <csv>`, `-prune-days`, `-recheck-blacklisted`, `-verify-artifacts`, `-verify-playback`, `-region`.
-- **Dashboard and community** — static health dashboard in `web/` deployed by GitHub Pages; English issue templates and triage automation; release workflow pinned to action SHAs; docs reorganised (CLIENTS, OPERATIONS, TAKEDOWN) and fully translated to English.
-- **CI hardening** — actions pinned to commit SHAs, Go module cache enabled, `staticcheck`, `govulncheck`, race tests, artifact checksum and schema validation.
+- **可靠探测** — 源历史改为记录中性的 `limited` 观察结果；只有连续的 `down` 检查才会计入自动拉黑，避免超时、DNS、反爬等噪声误删健康源。直播源优先探测并占用独立预算份额（1/8），修复 `live_ok=0` 的饥饿问题。
+- **播放验证、评分与标签** — 支持可选的抽样媒体播放验证（`-verify-playback`），检查 HTTP 200/206 与 HLS `#EXTM3U`；提供可解释的评分明细（可用性 55 / 延迟 15 / 搜索 10 / 目录 10 / 播放 10）；根据探测响应推导内容标签；通过目录指纹识别跨域名克隆源（`duplicate_of`）。
+- **多区域元数据** — `-region` 为每次运行打上区域标签，并在 `status.json.regions` 中保存各区域汇总；逐源记录包含 `region`。
+- **更精简的 API 输出** — `status.json` 保持精简，滚动历史移至 `history.json`；新增 `manifest.json`（分桶列表与 SHA-256 校验和）、`changes.json`（对比上次发布的变更）、`feed.xml`（Atom 订阅）以及 `api/18plus/`、`api/adult/` 下的年龄门槛 `README.md`。
+- **幂等发布** — 所有产物均采用“有变化才写入”；`-rebuild` 无需探测即可同步直播元数据并重算评分；`-verify-artifacts` 校验 manifest 校验和与 JSON 有效性；`scripts/validate_schemas.py` 在 CI 中按 JSON Schema 校验全部已发布 JSON。
+- **覆盖配置与 Feed** — `overrides.json` 支持 `whitelisted`、`pinned` 及 patch 级的 `whitelist`/`pin` 并校验冲突；Feed 健康状态记录 `status`、`failed_runs`，连续失败 3 次后进入 24 小时隔离。
+- **运维命令行** — 新增 `-doctor`、`-diff`、`-export <csv>`、`-prune-days`、`-recheck-blacklisted`、`-verify-artifacts`、`-verify-playback`、`-region`。
+- **看板与社区** — `web/` 中的静态健康看板通过 GitHub Pages 部署；提供中文 Issue 模板与自动分诊；发布工作流固定到 Action SHA；文档重新整理（CLIENTS、OPERATIONS、TAKEDOWN）。
+- **CI 加固** — Actions 固定到 commit SHA，启用 Go 模块缓存，运行 `staticcheck`、`govulncheck`、race 测试、产物校验和与 schema 校验。
 
 ## v2.2.0 — 2026-12-23
 
-- Added an independent `18+` bucket: `api/18plus/` and `api/18plus/lite/` with full configs, mirrors, health list and subscription index, kept separate from `api/adult/`, general configs and category configs.
-- `sources/feeds.json` supports a feed-level `group` field (`18+` / `成人`) to pin an entire upstream to a restricted bucket; merge priority is 18+ > adult > general.
-- Classification rules extended: `groups.json` gained 18+ rules and adult keywords; `isAdult` / `adult` flags parsed and NSFW / 🔞 handling fixed.
-- Parser tolerance for `//`, `/* */` comments and trailing commas; loopback proxy placeholders (`127.0.0.1`) dropped; CMS type 1 sites inside `sites` / `sources` configs preserved.
-- Upstream feeds expanded with 12 lists/configs (persistent), including clvr024 tvbox-pub, Bensonliu666 tvbox-config, dxzhang456 mylist, chhjb cms-monitor and restricted sources.
-- Stats gained `r18_sites`; README, FORMATS, FAQ and ARCHITECTURE updated.
+- 新增独立的 `18+` 分桶：`api/18plus/` 与 `api/18plus/lite/`，包含完整配置、镜像、健康列表与订阅索引，并与 `api/adult/`、综合配置及分类配置严格隔离。
+- `sources/feeds.json` 支持 Feed 级别的 `group` 字段（`18+` / `成人`），可将整个上游固定到受限分桶；合并优先级为 18+ > 成人 > 综合。
+- 分类规则扩展：`groups.json` 增加 18+ 规则与成人关键词；解析 `isAdult` / `adult` 标记并修复 NSFW / 🔞 处理。
+- 解析器兼容 `//`、`/* */` 注释与尾随逗号；丢弃回环代理占位地址（`127.0.0.1`）；保留 `sites` / `sources` 配置中的 CMS type 1 站点。
+- 上游 Feed 扩充 12 个列表/配置（持久化），包括 clvr024 tvbox-pub、Bensonliu666 tvbox-config、dxzhang456 mylist、chhjb cms-monitor 及受限源。
+- 统计新增 `r18_sites`；同步更新 README、FORMATS、FAQ 与 ARCHITECTURE。
 
 ## v2.1.0 — 2026-12-16
 
-- Update cadence restored to ~15 days (`0 16 */15 * *`) with a `-interval=360h` guard.
-- Upstream list reduced to three core feeds (资源组, puppet680 cms-config, 25175 tvyuan) and regenerated from a clean merged store.
-- README subscription table lists Raw, gh-proxy, jsDelivr and ghfast links directly.
+- 更新周期恢复为约 15 天（`0 16 */15 * *`），配合 `-interval=360h` 间隔保护。
+- 上游列表精简为三个核心 Feed（资源组、puppet680 cms-config、25175 tvyuan），并从干净的合并库重新生成。
+- README 订阅表直接列出 Raw、gh-proxy、jsDelivr 与 ghfast 链接。
 
 ## v2.0.0 — 2026-12-16
 
-- Security: added `internal/safehttp` SSRF guard (private/loopback/CGNAT/link-local/metadata blocking, per-hop redirect validation, response size and hop limits) used by all source, live, mirror and webhook requests.
-- Generation: added `api/lite/`, `api/adult/lite/`, LibreTV / EchoTV, OuonnkiTV / KVideo configs, `base58/moontv.txt`, `api/categories/`, `api/stats.json`, and `sources/live.json` embedded in every config.
-- Health: 30-day rolling success rate, health score, priority ranking, whitelist/auto-blacklist, alias failover, feed status with raw → gh-proxy → jsDelivr fallback, mirror latency re-ordering.
-- Configuration: `sources/overrides.json`, `sources/groups.json`, `sources/live.json`.
-- CLI: `-report`, `-why`, `-import`, `-version`, `-deep-interval`, `-blacklist-after`, `-probe-mirrors`.
-- Engineering: CI gates, multi-platform release binaries, Dockerfile, Makefile, Issue/PR templates, Dependabot, documentation set and Cloudflare Worker template.
+- 安全：新增 `internal/safehttp` SSRF 防护（拦截私网/回环/CGNAT/链路本地/元数据地址，逐跳校验重定向，限制响应大小与跳转次数），所有源、直播、镜像与 Webhook 请求均经由该模块。
+- 生成：新增 `api/lite/`、`api/adult/lite/`、LibreTV / EchoTV、OuonnkiTV / KVideo 配置、`base58/moontv.txt`、`api/categories/`、`api/stats.json`，并在所有配置中内嵌 `sources/live.json`。
+- 健康：30 天滚动成功率、健康评分、优先级排序、白名单/自动拉黑、别名故障转移、Feed 状态与 raw → gh-proxy → jsDelivr 回退、镜像延迟重排。
+- 配置：`sources/overrides.json`、`sources/groups.json`、`sources/live.json`。
+- 命令行：`-report`、`-why`、`-import`、`-version`、`-deep-interval`、`-blacklist-after`、`-probe-mirrors`。
+- 工程：CI 门禁、多平台发布二进制、Dockerfile、Makefile、Issue/PR 模板、Dependabot、文档体系以及 Cloudflare Worker 模板。
 
 ## v1.x
 
-- Initial private version: 6 upstreams, dedupe + probe, TVBox/MoonTV configs, 15-day Actions refresh, separate adult directory.
+- 初始私有版本：6 个上游、去重与探测、TVBox/MoonTV 配置、15 天 Actions 自动刷新、独立成人目录。

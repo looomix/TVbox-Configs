@@ -61,8 +61,34 @@ func SetOrder(names []string) {
 	orderMu.Unlock()
 }
 
-// ResetOrder restores the static default order.
-func ResetOrder() { SetOrder(defaultOrder) }
+// OrderFromStatuses derives a route preference from measured route statuses:
+// reachable routes first (fastest first), then the rest in their recorded
+// order. Offline rebuilds use it to restore the last measured order.
+func OrderFromStatuses(statuses []model.MirrorStatus) []string {
+	good := make([]model.MirrorStatus, 0, len(statuses))
+	bad := make([]model.MirrorStatus, 0, len(statuses))
+	for _, s := range statuses {
+		if s.OK {
+			good = append(good, s)
+		} else {
+			bad = append(bad, s)
+		}
+	}
+	sort.SliceStable(good, func(i, j int) bool { return good[i].LatencyMs < good[j].LatencyMs })
+	seen := map[string]bool{}
+	out := make([]string, 0, len(statuses))
+	add := func(list []model.MirrorStatus) {
+		for _, s := range list {
+			if s.Name != "" && !seen[s.Name] {
+				seen[s.Name] = true
+				out = append(out, s.Name)
+			}
+		}
+	}
+	add(good)
+	add(bad)
+	return out
+}
 
 // List returns the available routes, preferred one first.
 func List(owner, repo, branch, file string) []model.Mirror {
@@ -175,6 +201,19 @@ func Probe(c *http.Client, owner, repo, branch, file string) []model.MirrorStatu
 			}
 		}
 		SetOrder(next)
+		// Return statuses in the chosen order so status.json records the
+		// preference used to publish mirror.json.
+		byName := map[string]model.MirrorStatus{}
+		for _, st := range statuses {
+			byName[st.Name] = st
+		}
+		ordered := make([]model.MirrorStatus, 0, len(statuses))
+		for _, n := range next {
+			if st, ok := byName[n]; ok {
+				ordered = append(ordered, st)
+			}
+		}
+		return ordered
 	}
 	return statuses
 }

@@ -58,8 +58,8 @@
     {
       "path": "api/18plus/README.md",
       "kind": "file",
-      "size": 226,
-      "sha256": "dab57b6e4fd451c438d8571d3464b9007ef3048841d253c55ff1d756fef7ebf7"
+      "size": 203,
+      "sha256": "dd089e072de8009caec8c503e5fa40eb0f568dfe1f7e36ef375415c675875f26"
     },
     {
       "path": "api/18plus/base58/moontv.txt",
@@ -184,8 +184,8 @@
     {
       "path": "api/adult/README.md",
       "kind": "file",
-      "size": 269,
-      "sha256": "974cb2cd59daf62f9057403e9b291b62bdaf73ad26acc51f739298d5dcfd3ab4"
+      "size": 235,
+      "sha256": "94020b880d910f9748bea0a78e63cdd6f963b3b929e01b7d1eb853418a66b3e5"
     },
     {
       "path": "api/adult/base58/moontv.txt",
@@ -364,8 +364,8 @@
     {
       "path": "api/feed.xml",
       "kind": "feed",
-      "size": 823,
-      "sha256": "d66bf59af941c434d4a2656a7a6a07b9fe77b8a8fc6cdeefedee9cd0c18c31fc"
+      "size": 829,
+      "sha256": "1d5ed9082acf03e81c09b243b9d002f231d4f7ab513e33d905ec63c195ff8cc1"
     },
     {
       "path": "api/healthy.json",
@@ -484,8 +484,8 @@
     {
       "path": "api/status.json",
       "kind": "json",
-      "size": 199488,
-      "sha256": "2bf0ebb5e155ce43b7bf331b995b0af94114fb6d8a9da8d17a3729a5efe67ed6"
+      "size": 199482,
+      "sha256": "2bdd11fffd22157902db416b7496911de3e3c8aa36d8eb1929cbd333c521f5ae"
     },
     {
       "path": "api/tvbox.json",

@@ -1,11 +1,11 @@
-## What changed
+## 变更内容
 
-<!-- Describe what changed and why. -->
+<!-- 描述本次改了什么以及为什么改。 -->
 
-## Checklist
+## 检查清单
 
-- [ ] Ran `gofmt -w cmd internal` and `go test ./...`
-- [ ] For source or classification changes, edited `sources/overrides.json` / `sources/groups.json` instead of hand-editing `sources/sources.json`
-- [ ] No private-network addresses, private APIs or jar plugin sources introduced
-- [ ] Documentation / README stay concise and do not link restricted `api/18plus/` or `api/adult/` files
-- [ ] For output-format changes, updated schemas, tests and `docs/FORMATS.md`
+- [ ] 已运行 `gofmt -w cmd internal` 与 `go test ./...`
+- [ ] 涉及源或分类的改动，已编辑 `sources/overrides.json` / `sources/groups.json`，而非手动修改 `sources/sources.json`
+- [ ] 未引入私网地址、私有 API 或 jar 插件源
+- [ ] 文档 / README 保持精简，且未链接受限的 `api/18plus/` 或 `api/adult/` 文件
+- [ ] 涉及输出格式的改动，已同步更新 schemas、测试与 `docs/FORMATS.md`

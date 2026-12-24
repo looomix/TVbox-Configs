@@ -1,34 +1,30 @@
-# Security Policy
+# 安全策略
 
-## Scope
+## 适用范围
 
-This policy covers the source under `cmd/` and `internal/`, GitHub Actions workflows, scripts
-and generated configuration text. Security issues in third-party sites themselves should be
-reported directly to those sites.
+本策略覆盖 `cmd/` 与 `internal/` 下的源码、GitHub Actions 工作流、脚本以及生成的配置文本。第三方站点自身的安全问题请直接向对应站点反馈。
 
-## Reporting a vulnerability
+## 报告漏洞
 
-Use **Security → Report a vulnerability** (Private Vulnerability Reporting) in this repository.
-Please do not open a public issue. Include:
+请使用本仓库的 **Security → Report a vulnerability**（私密漏洞报告），不要公开提交 Issue。请包含：
 
-- affected version / commit and reproduction steps;
-- impact description (for example SSRF bypass, command injection, supply-chain risk);
-- a minimal fix suggestion if possible.
+- 受影响的版本 / 提交及复现步骤；
+- 影响说明（例如 SSRF 绕过、命令注入、供应链风险）；
+- 如有可能，附上最小修复建议。
 
-Maintainers will acknowledge as soon as possible and credit reporters after a fix is released
-(if desired).
+维护者会尽快确认，并在修复发布后致谢报告者（如愿意）。
 
-## Built-in protections
+## 内置防护
 
-- **SSRF protection** — `internal/safehttp` resolves DNS at dial time and rejects loopback, private, CGNAT, link-local, multicast and unspecified addresses (including `169.254.169.254`). Every redirect hop is re-validated; only `http`/`https` are allowed. Only tests opt into loopback.
-- **Resource limits** — upstream feed/live responses are capped at 4 MiB / 2 MiB; probe responses at 2 MiB; at most 5 redirects; playback samples are range-limited and time-boxed.
-- **Input sanitisation** — Spider/plugin entries (type 3/4, `csp_`, jar) are dropped at parse time; names are stripped of control characters and separators before publishing; alias counts are bounded; 18+/adult directories carry age-gate notices and stay isolated from general configs.
-- **Least privilege** — workflows default to read-only permissions (the update workflow only requests `contents: write`); no PAT is persisted; all published URLs are public and credential-free. Third-party actions are pinned to commit SHAs.
-- **Supply chain** — zero third-party Go dependencies; Dependabot, CI gates (`vet`, `staticcheck`, `govulncheck`, race tests, schema validation) and SHA-256 release checksums are enabled.
-- **Takedown and compliance** — see [Takedown](TAKEDOWN.md); reports are handled privately through the takedown issue template.
+- **SSRF 防护** — `internal/safehttp` 在拨号时解析 DNS，并拒绝回环、私网、CGNAT、链路本地、组播和未指定地址（包括 `169.254.169.254`）。每一跳重定向都会重新校验；仅允许 `http`/`https`。只有测试会显式放开回环地址。
+- **资源限制** — 上游 Feed / 直播响应分别限制为 4 MiB / 2 MiB；探测响应 2 MiB；最多 5 次重定向；播放抽样限制 Range 与时长。
+- **输入清洗** — Spider/插件条目（type 3/4、`csp_`、jar）在解析阶段丢弃；发布前会剥离名称中的控制字符与分隔符；限制别名数量；18+/成人目录带有年龄门槛说明并与综合配置隔离。
+- **最小权限** — 工作流默认只读权限（仅更新工作流申请 `contents: write`）；不持久化 PAT；所有发布链接均为公开、无须凭据。第三方 Action 固定到 commit SHA。
+- **供应链安全** — 零第三方 Go 依赖；启用 Dependabot、CI 门禁（`vet`、`staticcheck`、`govulncheck`、race 测试、schema 校验）以及 SHA-256 发布校验和。
+- **下架与合规** — 见 [下架与合规](docs/TAKEDOWN.md)；报告会通过下架 Issue 模板私下处理。
 
-## Out of scope
+## 不在范围内
 
-- legality, availability and regional restrictions of third-party video sources;
-- risks introduced by local changes to `sources/overrides.json` or forks;
-- intermediate links when accessing public files through unofficial mirrors (gh-proxy / jsDelivr).
+- 第三方视频源的合法性、可用性与地区限制；
+- 本地修改 `sources/overrides.json` 或 Fork 引入的风险；
+- 通过非官方镜像（gh-proxy / jsDelivr）访问公开文件时的中间链路风险。

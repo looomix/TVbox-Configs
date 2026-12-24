@@ -78,6 +78,14 @@ def main():
             entry = next(f for f in manifest["files"] if f["path"] == rel)
             if entry["sha256"] != digest or entry["size"] != len(data):
                 errors.append(f"manifest checksum mismatch: {rel}")
+        for p in sorted(API.rglob("*")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(ROOT).as_posix()
+            if rel == "api/manifest.json" or p.name == "dashboard.html":
+                continue
+            if rel not in listed:
+                errors.append(f"manifest does not list file: {rel}")
 
     if errors:
         print(f"schema validation failed with {len(errors)} error(s):", file=sys.stderr)

@@ -185,6 +185,7 @@ func main() {
 		syncLiveStatuses(&prev, lives)
 		cleanReport(&prev)
 		recomputeScores(&prev)
+		applyMirrorOrder(&prev)
 		if err := writeAllArtifacts(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
 			fatal("write artifacts: %v", err)
 		}
@@ -209,12 +210,29 @@ func main() {
 		if !hasPrev {
 			fatal("-recheck-blacklisted requires an existing %s", rel("status.json"))
 		}
-		recheckBlacklisted(&prev, *timeout)
+		before := prev
+		before.Sources = append([]model.Status(nil), prev.Sources...)
+		recovered := recheckBlacklisted(&prev, *timeout)
+		applyMirrorOrder(&prev)
+		if recovered > 0 {
+			now := time.Now()
+			prev.UpdatedAt = now.UTC().Format(time.RFC3339)
+			prev.NextUpdateAt = now.Add(*interval).UTC().Format(time.RFC3339)
+			prev.Regions = updateRegions(prev.Regions, *regionName, prev.UpdatedAt, &prev)
+		}
 		if err := writeAllArtifacts(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
 			fatal("write artifacts: %v", err)
 		}
 		if err := writeReport(*outDir, &prev); err != nil {
 			fatal("write status.json: %v", err)
+		}
+		if err := writeStats(rel("stats.json"), &prev); err != nil {
+			fatal("write stats.json: %v", err)
+		}
+		if recovered > 0 {
+			if err := writeChanges(rel("changes.json"), before, prev, true); err != nil {
+				fatal("write changes.json: %v", err)
+			}
 		}
 		if err := writeManifestAndFeed(*outDir, *owner, *repo, *branch, &prev, lives); err != nil {
 			fatal("write manifest: %v", err)
@@ -356,12 +374,12 @@ func main() {
 			fromFeed++
 		}
 	}
-	version := sf.Version
-	if version == 0 {
-		version = 1
+	schemaVersion := sf.Version
+	if schemaVersion == 0 {
+		schemaVersion = 1
 	}
 	saveSources := func() {
-		newFile := model.SourceFile{Version: version, UpdatedAt: sf.UpdatedAt, Removed: sf.Removed, Sources: allList}
+		newFile := model.SourceFile{Version: schemaVersion, UpdatedAt: sf.UpdatedAt, Removed: sf.Removed, Sources: allList}
 		changed, err := gen.WriteJSONIfChanged(*sourcesPath, newFile)
 		if err != nil {
 			fatal("write %s: %v", *sourcesPath, err)
@@ -421,19 +439,18 @@ func main() {
 		}
 	}
 
-	// Live statuses were already collected before probing so they always get budget.
-	liveStates = updateLiveNames(liveStates, lives)
-
 	// Measure mirrors against an existing small artifact (or README on first run)
 	// and re-order routes so reachable mirrors lead.
 	var mirrorStates []model.MirrorStatus
 	if *probeMirrors {
 		probeTarget := "README.md"
 		if _, err := os.Stat(rel("status.json")); err == nil {
-			probeTarget = "api/status.json"
+			probeTarget = filepath.ToSlash(rel("status.json"))
 		}
 		mc := safehttp.NewClient(3*time.Second, true, false)
 		mirrorStates = mirror.Probe(mc, *owner, *repo, *branch, probeTarget)
+	} else {
+		applyMirrorOrder(&prev)
 	}
 
 	// Cross-host clone detection: two different domains that return the same
@@ -518,7 +535,7 @@ func main() {
 		pinned := overridePinned[key]
 		manualWhite := overrideWhitelist[key]
 		st.Pinned = pinned
-		st.SuccessRate, st.Score, st.ScoreParts = scoreBreakdownOf(st.History, st.LatencyMs, st.Searchable, st.Vods, st.Playable, st.State == "ok" && s.Enabled)
+		st.SuccessRate, st.Score, st.ScoreParts = scoreBreakdownOf(st.History, st.LatencyMs, st.Searchable, st.Vods, st.Playable)
 		if manualWhite {
 			st.Whitelisted = true
 		} else if s.Enabled && st.State == "ok" && st.Searchable && st.SuccessRate >= 0.9 && st.LatencyMs > 0 && st.LatencyMs <= 1500 {
@@ -582,6 +599,17 @@ func fatal(format string, args ...any) {
 func parseTime(s string) time.Time {
 	t, _ := time.Parse(time.RFC3339, s)
 	return t
+}
+
+// applyMirrorOrder restores the mirror route order recorded in the report, so
+// offline rebuilds and rechecks keep the measured fastest route first.
+func applyMirrorOrder(rep *model.Report) {
+	if len(rep.MirrorRoutes) == 0 {
+		return
+	}
+	if order := mirror.OrderFromStatuses(rep.MirrorRoutes); len(order) > 0 {
+		mirror.SetOrder(order)
+	}
 }
 
 // loadGroupConfig reads sources/groups.json and applies rules and vocabulary.
@@ -775,48 +803,12 @@ func streakOf(hist []model.Check) int {
 	return n
 }
 
-// scoreOf computes the rolling success rate (last 30 checks) and a 0-100+
-// health score. Searchable sources and fast responses score higher; a source
-// with no history (disabled / never probed) scores 0.
-func scoreOf(hist []model.Check, latencyMs int, searchable bool, currentlyOK bool) (rate, score float64) {
-	if len(hist) == 0 {
-		return 0, 0
-	}
-	h := hist
-	if len(h) > 30 {
-		h = h[len(h)-30:]
-	}
-	okCount := 0
-	for _, c := range h {
-		if c.OK {
-			okCount++
-		}
-	}
-	rate = math.Round(float64(okCount)/float64(len(h))*1000) / 1000
-	lat := latencyMs
-	if lat < 0 {
-		lat = 0
-	}
-	if lat > 10000 {
-		lat = 10000
-	}
-	score = rate*100 - float64(lat)/1000.0*2
-	if searchable {
-		score += 5
-	}
-	if score < 0 {
-		score = 0
-	}
-	score = math.Round(score*10) / 10
-	return rate, score
-}
-
-// assignPriorities ranks enabled sources by score (then latency) 1..N.
+// assignPriorities ranks enabled, publishable sources by score (then latency) 1..N.
 func assignPriorities(list []model.Status) {
 	idx := make([]int, 0, len(list))
 	for i := range list {
 		list[i].Priority = 0
-		if list[i].Enabled {
+		if list[i].Enabled && !list[i].Blacklisted {
 			idx = append(idx, i)
 		}
 	}
@@ -1176,11 +1168,11 @@ func writeAllArtifacts(outDir, owner, repo, branch string, rep *model.Report, li
 			return err
 		}
 	}
-	notice := "# Restricted content (18+)\n\nThis directory contains adult-oriented source indexes. By accessing it you confirm that you are of legal age in your jurisdiction. This project only generates configuration text; it hosts no media.\n"
+	notice := "# 受限内容（18+）\n\n本目录包含成人向源索引。访问本目录即表示你确认已年满所在司法辖区的法定年龄。本项目仅生成配置文本，不托管任何媒体内容。\n"
 	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "18plus", "README.md"), notice); err != nil {
 		return err
 	}
-	adultNotice := "# Restricted content (adult)\n\nThis directory contains explicit adult source indexes kept separate from 18+ and general lists. By accessing it you confirm that you are of legal age in your jurisdiction. This project only generates configuration text; it hosts no media.\n"
+	adultNotice := "# 受限内容（成人）\n\n本目录包含与 18+ 及综合列表隔离的成人源索引。访问本目录即表示你确认已年满所在司法辖区的法定年龄。本项目仅生成配置文本，不托管任何媒体内容。\n"
 	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "adult", "README.md"), adultNotice); err != nil {
 		return err
 	}
@@ -1203,11 +1195,11 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 		}
 	}
 	// Base58 subscription of the MoonTV config (same bytes as moontv.json).
-	if data, err := gen.MarshalJSON(arts["moontv.json"]); err == nil {
-		if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "base58", "moontv.txt"), gen.Base58Encode(data)); err != nil {
-			return err
-		}
-	} else {
+	data, err := gen.MarshalJSON(arts["moontv.json"])
+	if err != nil {
+		return err
+	}
+	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "base58", "moontv.txt"), gen.Base58Encode(data)); err != nil {
 		return err
 	}
 	if _, err := gen.WriteTextIfChanged(filepath.Join(outDir, "sources.txt"), gen.TXT(sites, lives)); err != nil {
@@ -1263,7 +1255,7 @@ func writeBucket(outDir, urlPrefix, owner, repo, branch string, rep *model.Repor
 	if _, err := gen.WriteJSONIfChanged(filepath.Join(outDir, "mirror.json"), mf); err != nil {
 		return err
 	}
-	_, err := gen.WriteJSONIfChanged(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, urlPrefix+"tvbox.json", rep.UpdatedAt, indexName))
+	_, err = gen.WriteJSONIfChanged(filepath.Join(outDir, "index.json"), mirror.Index(owner, repo, branch, urlPrefix+"tvbox.json", rep.UpdatedAt, indexName))
 	return err
 }
 
@@ -1421,7 +1413,7 @@ func printReport(path string) error {
 	}
 	fmt.Printf("TVbox-Configs status (%s, mode=%s)\n", rep.UpdatedAt, rep.Mode)
 	fmt.Printf("sources: total=%d alive=%d unverified=%d dead=%d\n", rep.Total, rep.Alive, rep.Unverified, rep.Dead)
-	fmt.Printf("general sites=%d, 18+ sites=%d, adult sites=%d\n", countSites(rep, gen.BucketGeneral), countSites(rep, gen.BucketR18), countSites(rep, gen.BucketAdult))
+	fmt.Printf("general sites=%d, 18+ sites=%d, adult sites=%d\n", len(gen.SitesOf(&rep)), len(gen.R18SitesOf(&rep)), len(gen.AdultSitesOf(&rep)))
 	fmt.Printf("deep check: last=%s next=%s\n", rep.DeepCheckedAt, rep.NextDeepAt)
 	feedsOK := 0
 	for _, f := range rep.Feeds {
@@ -1452,16 +1444,6 @@ func printReport(path string) error {
 		fmt.Printf("  #%d %s [%s] score=%.1f rate=%.2f latency=%dms %s\n", s.Priority, s.Name, s.Group, s.Score, s.SuccessRate, s.LatencyMs, s.API)
 	}
 	return nil
-}
-
-func countSites(rep model.Report, bucket gen.Bucket) int {
-	n := 0
-	for _, s := range rep.Sources {
-		if s.Enabled && s.State == "ok" && !s.Blacklisted && gen.BucketOf(s.Group) == bucket {
-			n++
-		}
-	}
-	return n
 }
 
 // explainSource prints the stored status (and a live probe) for one source.
@@ -1521,6 +1503,7 @@ func importSources(sourcesPath, file string) error {
 	if sf.Version == 0 {
 		sf.Version = 1
 	}
+	sf.UpdatedAt = now
 	if err := gen.WriteJSON(sourcesPath, sf); err != nil {
 		return err
 	}

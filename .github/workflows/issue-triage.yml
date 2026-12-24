@@ -1,4 +1,4 @@
-name: Issue Triage
+name: Issue 自动分诊
 
 on:
   issues:
@@ -12,7 +12,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - name: Label and guide new issues
+      - name: 为新 Issue 打标签并自动回复指引
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -24,17 +24,17 @@ jobs:
           ensure_label() {
             gh label create "$1" --color "$2" --description "$3" >/dev/null 2>&1 || true
           }
-          ensure_label "source-submission" "1d76db" "New source submission"
-          ensure_label "broken-source" "d93f0b" "Broken source report"
-          ensure_label "enhancement" "a2eeef" "Feature request"
-          ensure_label "takedown" "5319e7" "Content or copyright removal request"
-          ensure_label "triaged" "0e8a16" "Reviewed by automation"
+          ensure_label "source-submission" "1d76db" "新源提交"
+          ensure_label "broken-source" "d93f0b" "失效源报告"
+          ensure_label "enhancement" "a2eeef" "功能建议"
+          ensure_label "takedown" "5319e7" "内容或版权移除请求"
+          ensure_label "triaged" "0e8a16" "已由自动化流程分诊"
 
           case "$TITLE" in
-            "[New source]"*) LABEL="source-submission" ;;
-            "[Broken source]"*) LABEL="broken-source" ;;
-            "[Feature]"*) LABEL="enhancement" ;;
-            "[Takedown]"*) LABEL="takedown" ;;
+            "[新源]"*|"[New source]"*) LABEL="source-submission" ;;
+            "[失效源]"*|"[Broken source]"*) LABEL="broken-source" ;;
+            "[功能建议]"*|"[Feature]"*) LABEL="enhancement" ;;
+            "[下架请求]"*|"[Takedown]"*) LABEL="takedown" ;;
             *) LABEL="" ;;
           esac
           if [ -n "$LABEL" ]; then
@@ -43,15 +43,15 @@ jobs:
 
           case "$LABEL" in
             broken-source)
-              gh issue comment "$NUM" --body "Thanks for the report. Before a maintainer reviews this:
-          - Check the current state in [api/status.json](https://github.com/${GH_REPO}/blob/main/api/status.json) or with \`./bin/tvboxgen -why <name-or-API>\`.
-          - Sources in \`limited\` state are excluded from subscriptions automatically and can recover on the next probe.
-          - If this source should never be auto-blacklisted, propose a \`whitelisted\` or \`pinned\` entry in \`sources/overrides.json\`."
+              gh issue comment "$NUM" --body "感谢反馈。在维护者查看之前，你可以先确认：
+          - 在 [api/status.json](https://github.com/${GH_REPO}/blob/main/api/status.json) 中查看当前状态，或运行 \`./bin/tvboxgen -why <名称或API>\`。
+          - 处于 \`limited\` 状态的源会自动从订阅中排除，并可能在下次探测时恢复。
+          - 如果该源不应被自动拉黑，欢迎在 \`sources/overrides.json\` 中为其补充 \`whitelisted\` 或 \`pinned\` 条目。"
               ;;
             source-submission)
-              gh issue comment "$NUM" --body "Thanks for the submission. The fastest way to get a source merged is to add it to \`sources/overrides.json\` under \`sources\` (or \`whitelisted\` if it is already in a feed). Only public CMS provide/vod endpoints are probed; spider/jar plugins are out of scope. See [Contributing](https://github.com/${GH_REPO}/blob/main/CONTRIBUTING.md)."
+              gh issue comment "$NUM" --body "感谢提交。最快的合入方式是直接把它添加到 \`sources/overrides.json\` 的 \`sources\` 中（若已存在于某个 Feed，则加入 \`whitelisted\`）。我们仅探测公开的 CMS provide/vod 接口，不包含爬虫或 jar 插件。详见 [贡献指南](https://github.com/${GH_REPO}/blob/main/CONTRIBUTING.md)。"
               ;;
             takedown)
-              gh issue comment "$NUM" --body "Thanks for the notice. We will verify within 3 business days as described in [Takedown](https://github.com/${GH_REPO}/blob/main/docs/TAKEDOWN.md). Please make sure the exact API URL or source name is included."
+              gh issue comment "$NUM" --body "感谢通知。我们会按照 [下架流程](https://github.com/${GH_REPO}/blob/main/docs/TAKEDOWN.md) 在 3 个工作日内核查。请确保已填写准确的 API 地址或源名称。"
               ;;
           esac

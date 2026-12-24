@@ -106,10 +106,6 @@ func NewClient(timeout time.Duration) *http.Client {
 	return safehttp.NewClient(timeout, false, allowLoopback)
 }
 
-// SetAllowLoopback is a test helper so httptest servers on 127.0.0.1 can be
-// probed; production code keeps the SSRF guard enabled.
-func SetAllowLoopback(on bool) { allowLoopback = on }
-
 // plainClient clones c with certificate verification disabled, used as a second
 // chance when the TLS handshake fails for a certificate reason. It preserves
 // the guarded dialer so the fallback cannot bypass the SSRF check.
@@ -286,14 +282,16 @@ func isCertError(err error) bool {
 
 // netOutcome classifies a transport error. None of these are reported as dead.
 func netOutcome(err error) outcome {
-	if err != nil {
-		low := strings.ToLower(err.Error())
-		if strings.Contains(low, "blocked address") ||
-			strings.Contains(low, "unsupported scheme") ||
-			strings.Contains(low, "missing host") ||
-			strings.Contains(low, "no such host") && strings.Contains(low, "invalid") {
-			return outcome{kind: "limited", reason: ReasonBadURL, rank: 4}
-		}
+	if err == nil {
+		return outcome{kind: "unreachable", reason: ReasonConn, rank: 1, ms: 0}
+	}
+	low := strings.ToLower(err.Error())
+	if strings.Contains(low, "blocked address") ||
+		strings.Contains(low, "unsupported scheme") ||
+		strings.Contains(low, "missing host") ||
+		strings.Contains(low, "invalid url") ||
+		strings.Contains(low, "invalid port") {
+		return outcome{kind: "limited", reason: ReasonBadURL, rank: 4}
 	}
 	if isCertError(err) {
 		return outcome{kind: "unreachable", reason: ReasonTLS, rank: 1, ms: 0}
@@ -455,7 +453,7 @@ func fingerprintItems(list []item) string {
 }
 
 func judgeItems(list []item) outcome {
-	named, playable := 0, 0
+	named := 0
 	var links []string
 	for _, it := range list {
 		if strings.TrimSpace(it.Name) != "" {
@@ -463,11 +461,10 @@ func judgeItems(list []item) outcome {
 		}
 		links = append(links, extractLinks(it.Play+" "+it.Down+" "+it.URL)...)
 	}
-	playable = len(links)
 	if len(list) == 0 || named == 0 {
 		return outcome{kind: "limited", reason: ReasonEmpty, rank: 5, vods: len(list)}
 	}
-	if playable == 0 {
+	if len(links) == 0 {
 		return outcome{kind: "limited", reason: ReasonNoPlay, rank: 5, vods: len(list)}
 	}
 	// search stays 0 here: only the caller knows whether this response answered

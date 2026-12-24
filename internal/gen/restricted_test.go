@@ -65,7 +65,7 @@ func TestLiteSitesOfSeparatesBuckets(t *testing.T) {
 func TestIsAdultGroupNormalizesWhitespace(t *testing.T) {
 	cases := map[string]bool{"成人": true, " 成人 ": true, "18+": false, "综合": false, "": false, "NSFW": false}
 	for group, want := range cases {
-		if got := IsAdultGroup(group); got != want {
+		if got := model.IsAdultGroup(group); got != want {
 			t.Fatalf("IsAdultGroup(%q) = %v, want %v", group, got, want)
 		}
 	}
@@ -74,7 +74,7 @@ func TestIsAdultGroupNormalizesWhitespace(t *testing.T) {
 func TestIsR18GroupNormalizesWhitespace(t *testing.T) {
 	cases := map[string]bool{"18+": true, " 18+ ": true, "成人": false, "综合": false, "": false}
 	for group, want := range cases {
-		if got := IsR18Group(group); got != want {
+		if got := model.IsR18Group(group); got != want {
 			t.Fatalf("IsR18Group(%q) = %v, want %v", group, got, want)
 		}
 	}

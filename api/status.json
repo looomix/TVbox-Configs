@@ -255,10 +255,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://360zy.com/api.php/provide/vod?",
         "https://360zy.com/api.php/provide/vod/",
+        "https://360zy.com/api.php/provide/vod/?ac=list",
         "https://360zy.com/api.php/provide/vod/at/json",
-        "https://360zy.com/api.php/provide/vod/?ac=list"
+        "https://360zy.com/api.php/provide/vod?"
       ]
     },
     {
@@ -295,8 +295,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://cj.yayazy.net/api.php/provide/vod/?ac=list",
-        "https://cj.yayazy.net/api.php/provide/vod/"
+        "https://cj.yayazy.net/api.php/provide/vod/",
+        "https://cj.yayazy.net/api.php/provide/vod/?ac=list"
       ]
     },
     {
@@ -330,9 +330,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
+        "http://api.guangsuapi.com/api.php/provide/vod",
         "http://api.guangsuapi.com/api.php/provide/vod/",
-        "https://api.guangsuapi.com/api.php/provide/vod/",
-        "http://api.guangsuapi.com/api.php/provide/vod"
+        "https://api.guangsuapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -365,8 +365,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://tyyszyapi.com/api.php/provide/vod/at/?ac=list",
-        "https://tyyszyapi.com/api.php/provide/vod/"
+        "https://tyyszyapi.com/api.php/provide/vod/",
+        "https://tyyszyapi.com/api.php/provide/vod/at/?ac=list"
       ]
     },
     {
@@ -502,8 +502,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://bfzyapi.com/api.php/provide/vod/?ac=list",
-        "https://bfzyapi.com/api.php/provide/vod/"
+        "https://bfzyapi.com/api.php/provide/vod/",
+        "https://bfzyapi.com/api.php/provide/vod/?ac=list"
       ]
     },
     {
@@ -573,8 +573,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://jszyapi.com/api.php/provide/vod/?ac=list",
         "https://jszyapi.com/api.php/provide/vod/",
+        "https://jszyapi.com/api.php/provide/vod/?ac=list",
         "https://jszyapi.com/api.php/provide/vod/at/json",
         "https://jszyapi.com/api.php/provide/vod/from/jsm3u8"
       ]
@@ -607,8 +607,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://www.iqiyizyapi.com/api.php/provide/vod/at/xml/",
-        "https://iqiyizyapi.com/api.php/provide/vod/"
+        "https://iqiyizyapi.com/api.php/provide/vod/",
+        "https://www.iqiyizyapi.com/api.php/provide/vod/at/xml/"
       ]
     },
     {
@@ -645,9 +645,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/json",
+        "https://api.niuniuzy.me/api.php/provide/vod/",
         "https://api.niuniuzy.me/api.php/provide/vod/at/xml",
-        "https://api.niuniuzy.me/api.php/provide/vod/"
+        "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/json"
       ]
     },
     {
@@ -678,8 +678,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json",
-        "https://api.maoyanapi.top/api.php/provide/vod/"
+        "https://api.maoyanapi.top/api.php/provide/vod/",
+        "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json"
       ]
     },
     {
@@ -840,7 +840,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 209,
+      "priority": 207,
       "first_seen": "2026-12-16T05:47:44Z",
       "aliases": [
         "https://dbzy.tv/api.php/provide/vod/?ac=list"
@@ -943,9 +943,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
+        "https://jyzyapi.com/api.php/provide/vod",
         "https://jyzyapi.com/provide/vod/",
         "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml/",
-        "https://jyzyapi.com/api.php/provide/vod",
         "https://jyzyapi.com/provide/vod/from/jinyingyun"
       ]
     },
@@ -1043,11 +1043,11 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.1,
-      "priority": 222,
+      "priority": 220,
       "first_seen": "2026-12-16T05:47:44Z",
       "aliases": [
-        "https://p2100.net/api.php/provide/vod/?ac=list",
-        "https://p2100.net/api.php/provide/vod/"
+        "https://p2100.net/api.php/provide/vod/",
+        "https://p2100.net/api.php/provide/vod/?ac=list"
       ]
     },
     {
@@ -1118,9 +1118,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://www.mdzyapi.com/api.php/provide/vod/at/xml/",
+        "https://www.mdzyapi.com/api.php/provide/vod/",
         "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
-        "https://www.mdzyapi.com/api.php/provide/vod/"
+        "https://www.mdzyapi.com/api.php/provide/vod/at/xml/"
       ]
     },
     {
@@ -1151,8 +1151,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://lbapi9.com/api.php/provide/vod/at/xml/",
-        "https://lbapi9.com/api.php/provide/vod/"
+        "https://lbapi9.com/api.php/provide/vod/",
+        "https://lbapi9.com/api.php/provide/vod/at/xml/"
       ]
     },
     {
@@ -1216,10 +1216,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/",
-        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+        "https://ikunzyapi.com/api.php/provide/vod/",
         "https://ikunzyapi.com/api.php/provide/vod/at/xml",
-        "https://ikunzyapi.com/api.php/provide/vod/"
+        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/",
+        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json"
       ]
     },
     {
@@ -1475,7 +1475,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 11.6,
-      "priority": 168,
+      "priority": 166,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -1673,8 +1673,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://www.jingpinx.com/api.php/provide/vod/",
-        "http://www.jingpinx.com/api.php/provide/vod/?ac=list"
+        "http://www.jingpinx.com/api.php/provide/vod/?ac=list",
+        "https://www.jingpinx.com/api.php/provide/vod/"
       ]
     },
     {
@@ -1701,7 +1701,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 9.5,
-      "priority": 224,
+      "priority": 222,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -1761,7 +1761,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.3,
-      "priority": 220,
+      "priority": 218,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -1855,7 +1855,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 9.9,
-      "priority": 223,
+      "priority": 221,
       "first_seen": "2026-12-16T05:47:44Z",
       "aliases": [
         "https://www.xiangjiaozyw.com/api.php/provide/vod/at/xml/"
@@ -2012,7 +2012,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 175,
+      "priority": 173,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2039,7 +2039,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 176,
+      "priority": 174,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2066,7 +2066,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 177,
+      "priority": 175,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2094,7 +2094,7 @@
       "streak": 8,
       "success_rate": 0,
       "score": 4.1,
-      "priority": 228,
+      "priority": 0,
       "blacklisted": true,
       "first_seen": "2026-12-16T05:47:44Z"
     },
@@ -2122,7 +2122,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 189,
+      "priority": 187,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2149,7 +2149,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 193,
+      "priority": 191,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2176,7 +2176,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 205,
+      "priority": 203,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2203,7 +2203,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 213,
+      "priority": 211,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2230,7 +2230,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 214,
+      "priority": 212,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2257,7 +2257,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 215,
+      "priority": 213,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2284,7 +2284,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 172,
+      "priority": 170,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2317,9 +2317,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://api.apibdzy.com/api.php/provide/vod?ac=list",
+        "https://api.apibdzy.com/api.php/provide/vod/",
         "https://api.apibdzy.com/api.php/provide/vod/?ac=list",
-        "https://api.apibdzy.com/api.php/provide/vod/"
+        "https://api.apibdzy.com/api.php/provide/vod?ac=list"
       ]
     },
     {
@@ -2382,7 +2382,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 192,
+      "priority": 190,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -2628,10 +2628,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/",
+        "https://caiji.maotaizy.cc/api.php/provide/vod/",
         "https://caiji.maotaizy.cc/api.php/provide/vod/?ac=list",
-        "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/json",
-        "https://caiji.maotaizy.cc/api.php/provide/vod/"
+        "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/",
+        "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/json"
       ]
     },
     {
@@ -2763,10 +2763,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/xml/",
         "http://api.ffzyapi.com/api.php/provide/vod/?ac=list",
         "https://api.ffzyapi.com/api.php/provide/vod/",
-        "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/"
+        "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
+        "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/xml/"
       ]
     },
     {
@@ -2837,9 +2837,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/at/xml/",
         "http://api.xinlangapi.com/xinlangapi.php/provide/vod/",
-        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/"
+        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/at/xml/"
       ]
     },
     {
@@ -2870,9 +2870,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://subocaiji.com/api.php/provide/vod/from/subyun/at/json",
+        "https://subocaiji.com/api.php/provide/vod/",
         "https://subocaiji.com/api.php/provide/vod/?ac=list",
-        "https://subocaiji.com/api.php/provide/vod/"
+        "https://subocaiji.com/api.php/provide/vod/from/subyun/at/json"
       ]
     },
     {
@@ -2939,10 +2939,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/at/xml",
-        "https://api.ukuapi88.com/api.php/provide/vod/at/xmlsea",
         "https://api.ukuapi88.com/api.php/provide/vod/?ac=list",
-        "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/"
+        "https://api.ukuapi88.com/api.php/provide/vod/at/xmlsea",
+        "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/",
+        "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/at/xml"
       ]
     },
     {
@@ -3012,9 +3012,9 @@
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
         "http://cj.rycjapi.com/api.php/provide/vod",
-        "https://cj.rycjapi.com/api.php/provide/vod/at/xml/",
+        "https://cj.rycjapi.com/api.php/provide/vod/",
         "https://cj.rycjapi.com/api.php/provide/vod/?ac=list",
-        "https://cj.rycjapi.com/api.php/provide/vod/"
+        "https://cj.rycjapi.com/api.php/provide/vod/at/xml/"
       ]
     },
     {
@@ -3080,10 +3080,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://cj.lziapi.com/api.php/provide/vod/",
         "http://cj.lziapi.com/api.php/provide/vod/",
-        "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/at/xml/",
-        "https://cj.lziapi.com/api.php/provide/vod/?ac=list"
+        "https://cj.lziapi.com/api.php/provide/vod/",
+        "https://cj.lziapi.com/api.php/provide/vod/?ac=list",
+        "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/at/xml/"
       ]
     },
     {
@@ -3114,10 +3114,10 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
-        "https://suoniapi.com/api.php/provide/vod/at/xml/",
+        "https://suoniapi.com/api.php/provide/vod/",
         "https://suoniapi.com/api.php/provide/vod/?ac=list",
-        "https://suoniapi.com/api.php/provide/vod/from/snm3u8/",
-        "https://suoniapi.com/api.php/provide/vod/"
+        "https://suoniapi.com/api.php/provide/vod/at/xml/",
+        "https://suoniapi.com/api.php/provide/vod/from/snm3u8/"
       ]
     },
     {
@@ -3334,7 +3334,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 8.1,
-      "priority": 225,
+      "priority": 223,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -3427,7 +3427,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 202,
+      "priority": 200,
       "first_seen": "2026-12-16T06:18:34Z",
       "aliases": [
         "https://www.afasu.com/api/xml.php"
@@ -3804,8 +3804,8 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://tyyszy.com/api.php/provide/vod/?ac=list",
-        "https://tyyszy.com/api.php/provide/vod"
+        "https://tyyszy.com/api.php/provide/vod",
+        "https://tyyszy.com/api.php/provide/vod/?ac=list"
       ]
     },
     {
@@ -3949,8 +3949,8 @@
       "first_seen": "2026-12-16T06:18:34Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
-        "https://api.juliang.live/api/provide/vod/at/xml/",
-        "https://api.juliang.live/api/provide/vod"
+        "https://api.juliang.live/api/provide/vod",
+        "https://api.juliang.live/api/provide/vod/at/xml/"
       ]
     },
     {
@@ -4049,13 +4049,13 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 210,
+      "priority": 208,
       "first_seen": "2026-12-16T05:47:44Z",
       "aliases": [
-        "https://caiji.dbzy5.com/api.php/provide/vod/from/dbm3u8/at/xml/",
+        "https://caiji.dbzy5.com/api.php/provide/vod/at/json/",
         "https://caiji.dbzy5.com/api.php/provide/vod/at/xml/",
         "https://caiji.dbzy5.com/api.php/provide/vod/from/dbm3u8/at/json/",
-        "https://caiji.dbzy5.com/api.php/provide/vod/at/json/"
+        "https://caiji.dbzy5.com/api.php/provide/vod/from/dbm3u8/at/xml/"
       ]
     },
     {
@@ -4082,7 +4082,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 195,
+      "priority": 193,
       "first_seen": "2026-12-16T05:47:44Z",
       "aliases": [
         "https://api.wwzy.tv/api.php/provide/vod/"
@@ -4112,7 +4112,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 180,
+      "priority": 178,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4139,7 +4139,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 12.9,
-      "priority": 161,
+      "priority": 159,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -4166,7 +4166,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 187,
+      "priority": 185,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4193,7 +4193,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 206,
+      "priority": 204,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -4220,7 +4220,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 3.8,
-      "priority": 229,
+      "priority": 226,
       "first_seen": "2026-12-16T06:18:34Z",
       "aliases": [
         "https://api.apilyzy.com/api.php/provide/vod/"
@@ -4250,7 +4250,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 12.6,
-      "priority": 164,
+      "priority": 162,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4278,7 +4278,7 @@
       "streak": 8,
       "success_rate": 0,
       "score": 14.7,
-      "priority": 154,
+      "priority": 0,
       "blacklisted": true,
       "first_seen": "2026-12-16T05:47:44Z"
     },
@@ -4306,7 +4306,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 190,
+      "priority": 188,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4333,7 +4333,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 6.5,
-      "priority": 226,
+      "priority": 224,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4360,7 +4360,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 185,
+      "priority": 183,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4387,7 +4387,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 196,
+      "priority": 194,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4414,7 +4414,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 201,
+      "priority": 199,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4472,7 +4472,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.6,
-      "priority": 170,
+      "priority": 168,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4499,7 +4499,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 191,
+      "priority": 189,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4526,7 +4526,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 207,
+      "priority": 205,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4553,7 +4553,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 171,
+      "priority": 169,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4637,7 +4637,7 @@
       "streak": 3,
       "success_rate": 0,
       "score": 14.1,
-      "priority": 156,
+      "priority": 0,
       "blacklisted": true,
       "first_seen": "2026-12-16T06:18:34Z"
     },
@@ -4742,9 +4742,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
+        "http://sdzyapi.com/api.php/provide/vod/",
         "http://sdzyapi.com/api.php/provide/vod/?ac=list",
-        "https://sdzyapi.com/api.php/provide/vod/",
-        "http://sdzyapi.com/api.php/provide/vod/"
+        "https://sdzyapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -4906,7 +4906,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 13.9,
-      "priority": 157,
+      "priority": 155,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -4941,9 +4941,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-23T07:08:08Z",
       "aliases": [
+        "https://www.huyaapi.com/api.php/provide/vod",
         "https://www.huyaapi.com/api.php/provide/vod/",
-        "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-        "https://www.huyaapi.com/api.php/provide/vod"
+        "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8"
       ]
     },
     {
@@ -4974,9 +4974,9 @@
       "first_seen": "2026-12-16T05:47:44Z",
       "last_ok_at": "2026-12-16T06:18:34Z",
       "aliases": [
+        "http://cj.ffzyapi.com//api.php/provide/vod",
         "http://cj.ffzyapi.com/api.php/provide/vod/",
         "https://cj.ffzyapi.com/api.php/provide/vod",
-        "http://cj.ffzyapi.com//api.php/provide/vod",
         "https://cj.ffzyapi.com/api.php/provide/vod/"
       ]
     },
@@ -5060,7 +5060,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 188,
+      "priority": 186,
       "first_seen": "2026-12-16T05:47:44Z"
     },
     {
@@ -5087,7 +5087,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 197,
+      "priority": 195,
       "first_seen": "2026-12-16T06:18:34Z"
     },
     {
@@ -5523,7 +5523,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 204,
+      "priority": 202,
       "first_seen": "2026-12-23T06:15:42Z",
       "aliases": [
         "https://suonizy.com/api.php/provide/vod/?ac=list"
@@ -5587,7 +5587,7 @@
       "streak": 2,
       "success_rate": 0,
       "score": 13.6,
-      "priority": 159,
+      "priority": 157,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -5678,7 +5678,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 217,
+      "priority": 215,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -5828,7 +5828,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 12.4,
-      "priority": 167,
+      "priority": 165,
       "first_seen": "2026-12-23T06:15:42Z",
       "aliases": [
         "https://wolongzyw.com/api.php/provide/vod/?ac=list"
@@ -5858,7 +5858,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 179,
+      "priority": 177,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -5885,7 +5885,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 13.7,
-      "priority": 158,
+      "priority": 156,
       "first_seen": "2026-12-23T06:15:42Z",
       "aliases": [
         "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list"
@@ -5915,7 +5915,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 174,
+      "priority": 172,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6587,7 +6587,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 5.1,
-      "priority": 227,
+      "priority": 225,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6614,7 +6614,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 203,
+      "priority": 201,
       "first_seen": "2026-12-23T06:15:42Z",
       "aliases": [
         "https://ikunzy.net/api.php/provide/vod"
@@ -6644,7 +6644,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 173,
+      "priority": 171,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6704,7 +6704,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 186,
+      "priority": 184,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6731,7 +6731,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 181,
+      "priority": 179,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6758,7 +6758,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 178,
+      "priority": 176,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6785,7 +6785,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 212,
+      "priority": 210,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6812,7 +6812,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 200,
+      "priority": 198,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6839,7 +6839,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 182,
+      "priority": 180,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6866,7 +6866,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 184,
+      "priority": 182,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6893,7 +6893,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 12.6,
-      "priority": 165,
+      "priority": 163,
       "first_seen": "2026-12-23T06:15:42Z",
       "aliases": [
         "https://caiji.kczyapi.com/api.php/provide/vod/from/kcm3u8/"
@@ -6923,7 +6923,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 13.5,
-      "priority": 160,
+      "priority": 158,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6950,7 +6950,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 211,
+      "priority": 209,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -6977,7 +6977,7 @@
       "streak": 2,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 219,
+      "priority": 217,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7004,7 +7004,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 198,
+      "priority": 196,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7031,7 +7031,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.1,
-      "priority": 221,
+      "priority": 219,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7058,7 +7058,7 @@
       "streak": 2,
       "success_rate": 0,
       "score": 14.4,
-      "priority": 155,
+      "priority": 154,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7085,7 +7085,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 216,
+      "priority": 214,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7112,7 +7112,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 199,
+      "priority": 197,
       "first_seen": "2026-12-23T06:15:42Z",
       "aliases": [
         "https://json02.heimuer.xyz/api.php/provide/vod/"
@@ -7142,7 +7142,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 12.8,
-      "priority": 162,
+      "priority": 160,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7200,7 +7200,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 12.8,
-      "priority": 163,
+      "priority": 161,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7227,7 +7227,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 194,
+      "priority": 192,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7254,7 +7254,7 @@
       "streak": 2,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 218,
+      "priority": 216,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7281,7 +7281,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 183,
+      "priority": 181,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7308,7 +7308,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 10.5,
-      "priority": 208,
+      "priority": 206,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7367,7 +7367,7 @@
       "streak": 0,
       "success_rate": 0,
       "score": 11.3,
-      "priority": 169,
+      "priority": 167,
       "first_seen": "2026-12-23T06:15:42Z"
     },
     {
@@ -7394,7 +7394,7 @@
       "streak": 2,
       "success_rate": 0,
       "score": 12.4,
-      "priority": 166,
+      "priority": 164,
       "first_seen": "2026-12-23T06:15:42Z"
     }
   ]

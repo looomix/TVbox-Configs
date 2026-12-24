@@ -2,6 +2,9 @@ package feed
 
 import (
 	"encoding/base64"
+	"encoding/json"
+	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -159,5 +162,29 @@ func TestUsableURLRejectsNonHTTP(t *testing.T) {
 		if !usableURL(raw) {
 			t.Fatalf("usableURL(%q) should be true", raw)
 		}
+	}
+}
+
+func TestFeedCandidatesHandlesRefsHeads(t *testing.T) {
+	raw := "https://raw.githubusercontent.com/owner/repo/refs/heads/main/path/list.json"
+	want := []string{
+		raw,
+		"https://gh-proxy.com/" + raw,
+		"https://gcore.jsdelivr.net/gh/owner/repo@main/path/list.json",
+	}
+	if got := feedCandidates(raw); !reflect.DeepEqual(got, want) {
+		t.Fatalf("feedCandidates(refs/heads) = %v, want %v", got, want)
+	}
+}
+
+func TestRepairJSONKeepsCommasInsideStrings(t *testing.T) {
+	in := `[{"name":"a,}","url":"https://a.example.com/api.php/provide/vod",},]`
+	repaired := string(repairJSON([]byte(in)))
+	if !strings.Contains(repaired, `"a,}"`) {
+		t.Fatalf("trailing-comma repair corrupted string: %s", repaired)
+	}
+	var v any
+	if err := json.Unmarshal([]byte(repaired), &v); err != nil {
+		t.Fatalf("repaired JSON invalid: %v (%s)", err, repaired)
 	}
 }

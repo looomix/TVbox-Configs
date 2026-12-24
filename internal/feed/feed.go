@@ -5,6 +5,7 @@
 package feed
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -103,14 +104,24 @@ func feedCandidates(raw string) []string {
 		return out
 	}
 	segs := strings.Split(strings.Trim(u.Path, "/"), "/")
-	if len(segs) >= 4 {
-		// https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>
-		owner, repo, branch := segs[0], segs[1], segs[2]
-		path := strings.Join(segs[3:], "/")
-		if owner != "" && repo != "" && branch != "" && path != "" {
-			out = append(out, "https://gh-proxy.com/"+raw)
-			out = append(out, fmt.Sprintf("https://gcore.jsdelivr.net/gh/%s/%s@%s/%s", owner, repo, branch, path))
-		}
+	if len(segs) < 4 {
+		return out
+	}
+	owner, repo := segs[0], segs[1]
+	rest := segs[2:]
+	// raw.githubusercontent.com accepts refs/heads/<branch>/<path> in addition
+	// to the short <branch>/<path> form; normalize before building jsDelivr.
+	if len(rest) >= 4 && rest[0] == "refs" && (rest[1] == "heads" || rest[1] == "tags") {
+		rest = rest[2:]
+	}
+	if len(rest) < 2 {
+		return out
+	}
+	branch := rest[0]
+	path := strings.Join(rest[1:], "/")
+	if owner != "" && repo != "" && branch != "" && path != "" {
+		out = append(out, "https://gh-proxy.com/"+raw)
+		out = append(out, fmt.Sprintf("https://gcore.jsdelivr.net/gh/%s/%s@%s/%s", owner, repo, branch, path))
 	}
 	return out
 }
@@ -123,22 +134,14 @@ func Fetch(rawURL string, timeout time.Duration) ([]model.Source, error) {
 		timeout = 40 * time.Second
 	}
 	candidates := feedCandidates(rawURL)
-	// Leave room for fallbacks: divide the overall timeout across candidates,
-	// with a sensible floor so TLS handshakes still have a chance.
-	per := timeout / time.Duration(len(candidates))
-	if per < 6*time.Second {
-		per = 6 * time.Second
-	}
-	if per > timeout {
-		per = timeout
-	}
+	deadline := time.Now().Add(timeout)
 	// #nosec G402 -- a public source list carries no secret. Refusing an
 	// otherwise readable list only because its certificate expired would drop
 	// every source behind it.
-	client := safehttp.NewClient(per, true, false)
+	client := safehttp.NewClient(0, true, false)
 
 	var lastErr error
-	for _, candidate := range candidates {
+	for ci, candidate := range candidates {
 		if !usableURL(candidate) {
 			lastErr = fmt.Errorf("invalid feed url %q", candidate)
 			continue
@@ -148,11 +151,36 @@ func Fetch(rawURL string, timeout time.Duration) ([]model.Source, error) {
 			continue
 		}
 		for attempt := 0; attempt < 2; attempt++ {
-			if attempt > 0 {
-				time.Sleep(500 * time.Millisecond)
+			left := time.Until(deadline)
+			if left <= 0 {
+				lastErr = context.DeadlineExceeded
+				break
 			}
-			req, err := http.NewRequest(http.MethodGet, candidate, nil)
+			if attempt > 0 {
+				if left <= 600*time.Millisecond {
+					break
+				}
+				time.Sleep(500 * time.Millisecond)
+				left = time.Until(deadline)
+				if left <= 0 {
+					lastErr = context.DeadlineExceeded
+					break
+				}
+			}
+			// Budget the remaining time across remaining candidates and retries
+			// so one slow mirror cannot consume the whole feed budget.
+			steps := (len(candidates)-ci)*2 - attempt
+			if steps < 1 {
+				steps = 1
+			}
+			per := left / time.Duration(steps)
+			if per < 500*time.Millisecond {
+				per = left
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), per)
+			req, err := http.NewRequestWithContext(ctx, http.MethodGet, candidate, nil)
 			if err != nil {
+				cancel()
 				lastErr = err
 				break
 			}
@@ -160,11 +188,13 @@ func Fetch(rawURL string, timeout time.Duration) ([]model.Source, error) {
 			req.Header.Set("Accept", "text/plain,application/json,*/*")
 			resp, err := client.Do(req)
 			if err != nil {
+				cancel()
 				lastErr = err
 				continue
 			}
 			body, readErr := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
 			resp.Body.Close()
+			cancel()
 			if readErr != nil {
 				lastErr = readErr
 				continue
@@ -179,6 +209,9 @@ func Fetch(rawURL string, timeout time.Duration) ([]model.Source, error) {
 				break
 			}
 			return items, nil
+		}
+		if time.Until(deadline) <= 0 {
+			break
 		}
 	}
 	if lastErr == nil {
@@ -197,10 +230,12 @@ func Parse(data []byte) []model.Source {
 	// Upstream lists are sometimes Base64-wrapped JSON/TXT.
 	if decoded, ok := decodeBase64(trimmed); ok {
 		decodedText := strings.TrimSpace(strings.TrimPrefix(string(decoded), "\ufeff"))
-		if items, ok := parseStructured([]byte(decodedText)); ok {
+		if items, ok := parseStructured([]byte(decodedText)); ok && len(items) > 0 {
 			return items
 		}
-		return parseLines(decodedText)
+		if items := parseLines(decodedText); len(items) > 0 {
+			return items
+		}
 	}
 	return parseLines(text)
 }
@@ -369,15 +404,18 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 		return out
 	}
 
-	switch v := root.(type) {
-	case []any:
-		raw := make([]json.RawMessage, 0, len(v))
-		for _, e := range v {
+	rawElems := func(arr []any) []json.RawMessage {
+		raw := make([]json.RawMessage, 0, len(arr))
+		for _, e := range arr {
 			if b, err := json.Marshal(e); err == nil {
 				raw = append(raw, b)
 			}
 		}
-		return fromItems(raw), true
+		return raw
+	}
+	switch v := root.(type) {
+	case []any:
+		return fromItems(rawElems(v)), true
 	case string:
 		// Some feeds are a JSON string wrapping a Base64 or text list.
 		decoded, ok := decodeBase64(v)
@@ -433,24 +471,12 @@ func parseJSON(data []byte) ([]model.Source, bool) {
 		// arrays under sites / list / sources / data
 		for _, name := range []string{"sites", "list", "sources", "data"} {
 			if arr, ok := v[name].([]any); ok {
-				raw := make([]json.RawMessage, 0, len(arr))
-				for _, e := range arr {
-					if b, err := json.Marshal(e); err == nil {
-						raw = append(raw, b)
-					}
-				}
-				return fromItems(raw), true
+				return fromItems(rawElems(arr)), true
 			}
 		}
 		// config wrappers such as {"api_sites": {...}} already covered above
 		if arr, ok := v["api_sites"].([]any); ok {
-			raw := make([]json.RawMessage, 0, len(arr))
-			for _, e := range arr {
-				if b, err := json.Marshal(e); err == nil {
-					raw = append(raw, b)
-				}
-			}
-			return fromItems(raw), true
+			return fromItems(rawElems(arr)), true
 		}
 	}
 	return nil, false
@@ -506,11 +532,30 @@ func repairJSON(data []byte) []byte {
 		b.WriteByte(c)
 	}
 	out := b.String()
-	// Drop trailing commas before a closing brace/bracket (whitespace allowed).
+	// Drop trailing commas before a closing brace/bracket (whitespace allowed),
+	// skipping string literals so values containing ",}" stay intact.
 	var cleaned strings.Builder
 	cleaned.Grow(len(out))
+	inStr, escaped = false, false
 	for i := 0; i < len(out); i++ {
-		if out[i] == ',' {
+		c := out[i]
+		if inStr {
+			cleaned.WriteByte(c)
+			if escaped {
+				escaped = false
+			} else if c == '\\' {
+				escaped = true
+			} else if c == '"' {
+				inStr = false
+			}
+			continue
+		}
+		if c == '"' {
+			inStr = true
+			cleaned.WriteByte(c)
+			continue
+		}
+		if c == ',' {
 			j := i + 1
 			for j < len(out) && (out[j] == ' ' || out[j] == '\t' || out[j] == '\r' || out[j] == '\n') {
 				j++
@@ -519,7 +564,7 @@ func repairJSON(data []byte) []byte {
 				continue
 			}
 		}
-		cleaned.WriteByte(out[i])
+		cleaned.WriteByte(c)
 	}
 	return []byte(cleaned.String())
 }

@@ -1,39 +1,39 @@
-name: Broken source report
-description: Report a video source that fails to search or play in your client
-title: "[Broken source] "
+name: 失效源报告
+description: 报告在客户端中无法搜索或播放的视频源
+title: "[失效源] "
 labels: ["broken-source"]
 body:
   - type: markdown
     attributes:
-      value: Please run `./bin/tvboxgen -why <name-or-API>` or check `api/status.json` before submitting.
+      value: 提交前请先运行 `./bin/tvboxgen -why <名称或API>` 或查看 `api/status.json`。
   - type: input
     id: source
     attributes:
-      label: Source name or API URL
-      placeholder: "e.g. Example Resources https://example.com/api.php/provide/vod"
+      label: 源名称或 API 地址
+      placeholder: "例如：示例资源 https://example.com/api.php/provide/vod"
     validations:
       required: true
   - type: dropdown
     id: client
     attributes:
-      label: Client
+      label: 使用的客户端
       options:
         - TVBox / YSC
         - MoonTV / LunaTV
         - LibreTV / EchoTV
         - OuonnkiTV / KVideo
-        - Other
+        - 其他
     validations:
       required: true
   - type: textarea
     id: detail
     attributes:
-      label: Symptoms and reproduction steps
-      description: Search failure, empty list, playback failure, certificate error or timeout?
+      label: 故障现象与复现步骤
+      description: 是搜索失败、列表为空、播放失败、证书错误还是超时？
     validations:
       required: true
   - type: input
     id: network
     attributes:
-      label: Network environment
-      placeholder: "e.g. China Telecom Guangdong / Hong Kong / overseas"
+      label: 网络环境
+      placeholder: "例如：广东电信 / 香港 / 海外"

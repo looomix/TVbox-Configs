@@ -1,3 +1,3 @@
-# Restricted content (adult)
+# 受限内容（成人）
 
-This directory contains explicit adult source indexes kept separate from 18+ and general lists. By accessing it you confirm that you are of legal age in your jurisdiction. This project only generates configuration text; it hosts no media.
+本目录包含与 18+ 及综合列表隔离的成人源索引。访问本目录即表示你确认已年满所在司法辖区的法定年龄。本项目仅生成配置文本，不托管任何媒体内容。

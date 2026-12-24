@@ -1,27 +1,27 @@
-name: Submit a source
-description: Recommend a public CMS video endpoint
-title: "[New source] "
+name: 提交新源
+description: 推荐一个公开的 CMS 视频接口
+title: "[新源] "
 labels: ["source-submission"]
 body:
   - type: input
     id: name
     attributes:
-      label: Source name
-      placeholder: "At most 30 characters"
+      label: 源名称
+      placeholder: "不超过 30 个字"
     validations:
       required: true
   - type: input
     id: api
     attributes:
-      label: API URL
-      description: Only public http/https Apple CMS provide/vod endpoints are accepted; no private networks, jar plugins or private-account APIs.
+      label: API 地址
+      description: 仅接受公开 http/https 的苹果 CMS provide/vod 接口；不接受私网地址、jar 插件或需私有账号的 API。
       placeholder: "https://example.com/api.php/provide/vod"
     validations:
       required: true
   - type: dropdown
     id: group
     attributes:
-      label: Group
+      label: 分组
       options:
         - 综合
         - 动漫
@@ -39,7 +39,7 @@ body:
   - type: checkboxes
     id: confirm
     attributes:
-      label: Confirmation
+      label: 确认事项
       options:
-        - label: I confirm this endpoint is publicly accessible and contains no illegal content (restricted groups must comply with local law).
+        - label: 我确认该接口可公开访问且不含违法内容（受限分组需符合当地法律法规）。
           required: true
