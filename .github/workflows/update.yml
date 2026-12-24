@@ -2,8 +2,8 @@ name: 更新订阅
 
 on:
   schedule:
-    # 每天北京时间 06:00 自动更新
-    - cron: '0 22 * * *'
+    # 约每 15 天自动更新（每月 1 日、16 日、31 日 UTC 16:00，即北京时间次日 00:00）
+    - cron: '0 16 */15 * *'
   workflow_dispatch:
 
 permissions:
