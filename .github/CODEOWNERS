@@ -1,7 +1,0 @@
-# 默认代码所有者：仓库维护者会自动被请求审查
-* @looomix
-
-# 工作流与安全相关变更需要维护者审查
-/.github/ @looomix
-/internal/safehttp/ @looomix
-/SECURITY.md @looomix

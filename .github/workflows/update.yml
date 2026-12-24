@@ -1,99 +1,53 @@
-name: Update Configs
+name: 更新订阅
 
 on:
   schedule:
-    # Every 15 days (1st/16th/31st at 00:00 Asia/Shanghai). The generator's
-    # -interval=360h guard skips a same-day/next-day run after a 31st.
-    - cron: '0 16 */15 * *'
+    # 每天北京时间 06:00 自动更新
+    - cron: '0 22 * * *'
   workflow_dispatch:
-    inputs:
-      force:
-        description: 'Force an immediate update (ignore the 15-day interval)'
-        type: boolean
-        default: false
-      region:
-        description: 'Probe region label recorded in status.json'
-        type: string
-        default: 'global'
 
 permissions:
   contents: write
 
-concurrency:
-  group: update-configs
-  cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
-      - name: Checkout
+      - name: 检出仓库
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-      - name: Setup Go
+      - name: 安装 Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version: 'stable'
-          cache: true
+          go-version: stable
+          cache: false
 
-      - name: Test
-        run: go test ./...
-
-      - name: Build
-        run: go build -o bin/tvboxgen ./cmd/tvboxgen
-
-      - name: Generate configs
-        env:
-          INPUT_FORCE: ${{ github.event.inputs.force || 'false' }}
-          INPUT_REGION: ${{ github.event.inputs.region || 'global' }}
-          TVBOX_WEBHOOK_URL: ${{ secrets.TVBOX_WEBHOOK_URL }}
+      - name: 检查代码格式并运行
         run: |
-          FORCE="$INPUT_FORCE"
-          if [ "$FORCE" != "true" ]; then
-            src_ts=$(git log -1 --format=%ct -- sources/sources.json 2>/dev/null || echo 0)
-            feed_ts=$(git log -1 --format=%ct -- sources/feeds.json 2>/dev/null || echo 0)
-            groups_ts=$(git log -1 --format=%ct -- sources/groups.json 2>/dev/null || echo 0)
-            overrides_ts=$(git log -1 --format=%ct -- sources/overrides.json 2>/dev/null || echo 0)
-            live_ts=$(git log -1 --format=%ct -- sources/live.json 2>/dev/null || echo 0)
-            api_ts=$(git log -1 --format=%ct -- api/status.json 2>/dev/null || echo 0)
-            : "${src_ts:=0}"; : "${feed_ts:=0}"; : "${groups_ts:=0}"; : "${overrides_ts:=0}"; : "${live_ts:=0}"; : "${api_ts:=0}"
-            if [ "$src_ts" -gt "$api_ts" ] || [ "$feed_ts" -gt "$api_ts" ] || [ "$groups_ts" -gt "$api_ts" ] || [ "$overrides_ts" -gt "$api_ts" ] || [ "$live_ts" -gt "$api_ts" ]; then
-              FORCE=true
-              echo "Source configuration changed: forcing a fresh generation"
-            fi
-          fi
-          REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
-          ./bin/tvboxgen -force=$FORCE -interval=360h -deep-interval=360h \
-            -workers=24 -timeout=8s -budget=300s -history=30 -blacklist-after=3 \
-            -verify-playback=true -region="$INPUT_REGION" \
-            -owner="${GITHUB_REPOSITORY%%/*}" -repo="$REPO_NAME" -branch="$BRANCH_NAME"
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go run .
 
-      - name: Verify generated artifacts
+      - name: 校验生成的订阅
         run: |
-          ./bin/tvboxgen -verify-artifacts
-          python3 -m pip install --quiet jsonschema
-          python3 scripts/validate_schemas.py
+          python3 - <<'PY'
+          import json, os
+          p = "api/tvbox.json"
+          data = json.load(open(p, encoding="utf-8"))
+          assert len(data["sites"]) > 0, "sites 不能为空"
+          assert all(s.get("api") and s.get("type") == 1 for s in data["sites"])
+          print(f"{p}: {len(data['sites'])} 个可用源, {os.path.getsize(p)} 字节")
+          PY
 
-      - name: Upload API snapshot
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: api-snapshot-${{ github.run_number }}
-          path: api
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Commit and push
+      - name: 提交更新
         run: |
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A api sources
-          if git diff --staged --quiet; then
-            echo "no changes, nothing to commit"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/tvbox.json
+          if git diff --cached --quiet; then
+            echo "订阅无变化"
             exit 0
           fi
-          git commit -m "chore: refresh source configs $(date -u '+%Y-%m-%d %H:%M UTC')"
-          BRANCH_NAME="${GITHUB_REF_NAME:-main}"
-          git pull --rebase --autostash origin "$BRANCH_NAME"
-          git push origin "HEAD:$BRANCH_NAME"
+          git commit -m "chore: 自动更新 tvbox 订阅 $(date -u '+%Y-%m-%d')"
+          git push

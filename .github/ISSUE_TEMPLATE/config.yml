@@ -1,8 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: 文档与常见问题
-    url: https://github.com/looomix/TVbox-Configs/blob/main/docs/FAQ.md
-    about: 订阅导入、客户端兼容性与自建问题请先阅读文档。
-  - name: 私下报告安全漏洞
-    url: https://github.com/looomix/TVbox-Configs/security/advisories/new
-    about: 请勿在公开 Issue 中披露未修复的安全问题。
