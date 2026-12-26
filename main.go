@@ -18,7 +18,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -43,29 +42,6 @@ var allowedGroups = map[string]bool{
 }
 
 var flags = []string{"youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv", "mgtv", "wasu", "bilibili"}
-
-var restrictedWords = []string{
-	"成人", "18+", "🔞", "nsfw", "porn", "【黄】", "黄片", "色情", "情色",
-	"黑料", "白嫖", "麻豆", "番号", "无码", "女优", "里番", "杏吧", "色a-v",
-	"老色", "色逼", "jkun", "slapibf", "mdzyapi", "ddapi", "jingpinx", "kxgav",
-	"aosikazy", "bhziyuan", "155api", "vnzyz", "pgxdy", "xingba", "apilsbzy",
-	"danaizi", "zuidapi", "thzy1", "heiliao", "apiyutu", "玉兔", "美少女", "msnii",
-}
-
-// traditionalReplacer 将站名中常见的繁体字统一为简体。
-var traditionalReplacer = strings.NewReplacer(
-	"風", "风", "紅", "红", "資", "资", "視", "视", "鷹", "鹰", "盡", "尽",
-	"無", "无", "點", "点", "採", "采", "鏡", "镜", "網", "网", "動", "动",
-	"愛", "爱", "樂", "乐", "電", "电", "龍", "龙", "極", "极", "質", "质",
-	"優", "优", "庫", "库", "線", "线", "劇", "剧", "場", "场", "飛", "飞",
-)
-
-// nameAliases 用于修正无法靠统一规则归并的特殊站名，键为清洗后的小写名称。
-var nameAliases = map[string]string{
-	"优质库1080": "优质资源",
-	"暴風":      "暴风资源",
-	"艾旦":      "爱蛋资源",
-}
 
 type feed struct {
 	Name string `json:"name"`
@@ -520,9 +496,6 @@ func prepare(list []source) []source {
 	out := make([]source, 0, len(list))
 	seen := make(map[string]int, len(list))
 	for _, s := range list {
-		if isRestricted(s.Name, s.Group, s.API) {
-			continue
-		}
 		s.Name = cleanName(s.Name)
 		s.Group = normalizeGroup(s.Group)
 		if s.Group == "" || isRestricted(s.Name, s.Group, s.API) {
@@ -603,150 +576,6 @@ func cleanName(name string) string {
 	}, name)
 }
 
-// canonicalName 将上游杂乱站名清洗为统一的“<品牌>资源”，并提取原有线路编号。
-func canonicalName(raw, api string) (string, int) {
-	s := stripBrackets(raw)
-	var b strings.Builder
-	space := false
-	for _, r := range s {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			if space && b.Len() > 0 {
-				b.WriteByte(' ')
-			}
-			space = false
-			b.WriteRune(r)
-		} else if unicode.IsSpace(r) {
-			space = true
-		}
-	}
-	tokens := strings.Fields(b.String())
-	if len(tokens) > 1 && tokens[0] == "影视" {
-		tokens = tokens[1:]
-	}
-	joined := strings.Join(tokens, "")
-	joined = traditionalReplacer.Replace(joined)
-	for _, suffix := range []string{"zyk", "api"} {
-		joined = trimSuffixFold(joined, suffix)
-	}
-	if joined == "" {
-		joined = fallbackBrand(api)
-	}
-	if alias, ok := nameAliases[strings.ToLower(joined)]; ok {
-		return alias, 0
-	}
-	base, variant := splitVariant(joined)
-	return canonicalBase(base), variant
-}
-
-func canonicalBase(s string) string {
-	if i := strings.Index(s, "资源"); i >= 0 {
-		s = s[:i]
-	}
-	for {
-		trimmed := false
-		for _, suffix := range []string{"采集", "点播", "影视", "影集", "动漫", "镜像", "站", "网"} {
-			if strings.HasSuffix(s, suffix) && len(s) > len(suffix) {
-				s = strings.TrimSuffix(s, suffix)
-				trimmed = true
-				break
-			}
-		}
-		if !trimmed {
-			break
-		}
-	}
-	s = trimLatinTag(s)
-	if alias, ok := nameAliases[strings.ToLower(s)]; ok {
-		return alias
-	}
-	if s == "" {
-		s = "未知"
-	}
-	return s + "资源"
-}
-
-func stripBrackets(s string) string {
-	pairs := map[rune]rune{'[': ']', '【': '】', '(': ')', '（': '）', '{': '}', '［': '］'}
-	var closing rune
-	var b strings.Builder
-	for _, r := range s {
-		if closing != 0 {
-			if r == closing {
-				closing = 0
-			}
-			continue
-		}
-		if c, ok := pairs[r]; ok {
-			closing = c
-			continue
-		}
-		b.WriteRune(r)
-	}
-	return b.String()
-}
-
-func trimSuffixFold(s, suffix string) string {
-	if len(s) > len(suffix) && strings.EqualFold(s[len(s)-len(suffix):], suffix) {
-		return s[:len(s)-len(suffix)]
-	}
-	return s
-}
-
-func splitVariant(s string) (string, int) {
-	for i, suffix := range []string{"一号", "二号", "三号", "四号", "五号", "六号", "七号", "八号", "九号"} {
-		if strings.HasSuffix(s, suffix) && len(s) > len(suffix) {
-			return strings.TrimSuffix(s, suffix), i + 1
-		}
-	}
-	end := len(s)
-	for end > 0 && s[end-1] >= '0' && s[end-1] <= '9' {
-		end--
-	}
-	if end == len(s) || end == 0 {
-		return s, 0
-	}
-	n, err := strconv.Atoi(s[end:])
-	if err != nil || n <= 0 || n > 99 {
-		return s, 0
-	}
-	return s[:end], n
-}
-
-// trimLatinTag 去掉中文品牌后附带的纯英文线路标签，如“无尽CC”“无尽NET”。
-func trimLatinTag(s string) string {
-	i := len(s)
-	for i > 0 && ((s[i-1] >= 'a' && s[i-1] <= 'z') || (s[i-1] >= 'A' && s[i-1] <= 'Z')) {
-		i--
-	}
-	if len(s)-i < 2 || i == 0 {
-		return s
-	}
-	for _, r := range s[:i] {
-		if unicode.Is(unicode.Han, r) {
-			return s[:i]
-		}
-	}
-	return s
-}
-
-func fallbackBrand(api string) string {
-	host := hostLabel(api)
-	parts := strings.Split(host, ".")
-	if len(parts) >= 2 {
-		host = parts[len(parts)-2]
-	}
-	host = strings.Map(func(r rune) rune {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			return r
-		}
-		return -1
-	}, host)
-	if host == "" {
-		return "未知"
-	}
-	return host
-}
-
 func normalizeGroup(group string) string {
 	group = strings.TrimSpace(group)
 	if group == "成人" || group == "18+" || group == "18+ 成人" {
@@ -760,7 +589,7 @@ func normalizeGroup(group string) string {
 
 func isRestricted(name, group, api string) bool {
 	text := strings.ToLower(name + " " + group + " " + api)
-	for _, word := range restrictedWords {
+	for _, word := range []string{"成人", "18+", "🔞", "nsfw", "porn"} {
 		if strings.Contains(text, word) {
 			return true
 		}
@@ -840,23 +669,20 @@ func probe(ctx context.Context, api string) (int, bool) {
 }
 
 func buildConfig(results []result, lives []live) *tvboxConfig {
+	nameCount := make(map[string]int, len(results))
+	for _, r := range results {
+		nameCount[r.source.Name]++
+	}
 	usedNames := make(map[string]bool, len(results))
 	usedKeys := make(map[string]bool, len(results))
 	sites := make([]site, 0, len(results))
 	for _, r := range results {
-		base, variant := canonicalName(r.source.Name, r.source.API)
-		name := base
-		if variant > 0 {
-			name = fmt.Sprintf("%s%d", base, variant)
+		name := r.source.Name
+		if nameCount[name] > 1 {
+			name = fmt.Sprintf("%s (%s)", name, hostLabel(r.source.API))
 		}
-		if usedNames[name] {
-			for n := 2; ; n++ {
-				candidate := fmt.Sprintf("%s%d", base, n)
-				if !usedNames[candidate] {
-					name = candidate
-					break
-				}
-			}
+		for n := 2; usedNames[name]; n++ {
+			name = fmt.Sprintf("%s (%s %d)", r.source.Name, hostLabel(r.source.API), n)
 		}
 		usedNames[name] = true
 
