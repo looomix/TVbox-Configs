@@ -55,7 +55,10 @@
     {
       "name": "clun PG",
       "url": "https://clun.top/jsm.json"
-    }
+    },
+    {
+      "name": "clun 18+",
+      "url": "https://clun.top/fun.json"
   ],
   "extra": [],
   "lives": [
